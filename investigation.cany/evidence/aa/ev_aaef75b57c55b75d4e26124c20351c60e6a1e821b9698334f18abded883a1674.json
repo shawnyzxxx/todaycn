@@ -1,0 +1,901 @@
+{
+  "id": "ev_aaef75b57c55b75d4e26124c20351c60e6a1e821b9698334f18abded883a1674",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": true,
+    "limit": 60,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "^--|today|Today|electron|Electron"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x140013778",
+        "references": [
+          {
+            "from": "0x140001206",
+            "function": "sub_140001140"
+          },
+          {
+            "from": "0x14000223a",
+            "function": "sub_1400020f0"
+          },
+          {
+            "from": "0x140002e05",
+            "function": "sub_140002d80"
+          },
+          {
+            "from": "0x140006349",
+            "function": "sub_140005db0"
+          },
+          {
+            "from": "0x14000662e",
+            "function": "sub_140005db0"
+          },
+          {
+            "from": "0x140009b61",
+            "function": "sub_1400099ae"
+          },
+          {
+            "from": "0x140013c30",
+            "function": null
+          },
+          {
+            "from": "0x140013cb0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-active"
+      },
+      {
+        "address": "0x1400137c8",
+        "references": [
+          {
+            "from": "0x140001233",
+            "function": "sub_140001140"
+          },
+          {
+            "from": "0x140002267",
+            "function": "sub_1400020f0"
+          },
+          {
+            "from": "0x140002814",
+            "function": "sub_140002550"
+          },
+          {
+            "from": "0x14000290d",
+            "function": "sub_1400028c0"
+          },
+          {
+            "from": "0x140013c50",
+            "function": null
+          },
+          {
+            "from": "0x140013cc0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "TodayLegacy.exe"
+      },
+      {
+        "address": "0x1400137e8",
+        "references": [
+          {
+            "from": "0x14000127b",
+            "function": "sub_140001140"
+          },
+          {
+            "from": "0x1400022bb",
+            "function": "sub_1400020f0"
+          },
+          {
+            "from": "0x1400029f0",
+            "function": "sub_1400028c0"
+          },
+          {
+            "from": "0x1400042ff",
+            "function": "sub_1400042c0"
+          },
+          {
+            "from": "0x140013c58",
+            "function": null
+          },
+          {
+            "from": "0x140013cc8",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-legacy-public"
+      },
+      {
+        "address": "0x140013818",
+        "references": [
+          {
+            "from": "0x140004ac5",
+            "function": "sub_140004940"
+          },
+          {
+            "from": "0x140013c60",
+            "function": null
+          },
+          {
+            "from": "0x140013ce8",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "TodayUpdateHost.exe"
+      },
+      {
+        "address": "0x140013840",
+        "references": [
+          {
+            "from": "0x140003f77",
+            "function": "sub_140003950"
+          },
+          {
+            "from": "0x140005280",
+            "function": "sub_140005160"
+          },
+          {
+            "from": "0x140013c68",
+            "function": null
+          },
+          {
+            "from": "0x140013cf0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "TodayUpdateUI.exe"
+      },
+      {
+        "address": "0x140013868",
+        "references": [
+          {
+            "from": "0x1400025bd",
+            "function": "sub_140002550"
+          },
+          {
+            "from": "0x140002e19",
+            "function": "sub_140002d80"
+          },
+          {
+            "from": "0x140003b55",
+            "function": "sub_140003950"
+          },
+          {
+            "from": "0x1400051b2",
+            "function": "sub_140005160"
+          },
+          {
+            "from": "0x140005c08",
+            "function": "sub_140005bd0"
+          },
+          {
+            "from": "0x140009bc4",
+            "function": "sub_1400099ae"
+          },
+          {
+            "from": "0x140013c70",
+            "function": null
+          },
+          {
+            "from": "0x140013cd0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-update-attempts"
+      },
+      {
+        "address": "0x1400138e0",
+        "references": [
+          {
+            "from": "0x140002c10",
+            "function": "sub_140002a90"
+          },
+          {
+            "from": "0x14000308b",
+            "function": "sub_14000301f"
+          },
+          {
+            "from": "0x140004d1f",
+            "function": "sub_140004cb0"
+          },
+          {
+            "from": "0x140013c98",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-in-use"
+      },
+      {
+        "address": "0x140013900",
+        "references": [
+          {
+            "from": "0x1400021cc",
+            "function": "sub_1400020f0"
+          },
+          {
+            "from": "0x1400022fe",
+            "function": "sub_1400020f0"
+          },
+          {
+            "from": "0x14000249c",
+            "function": "sub_140002390"
+          },
+          {
+            "from": "0x140002bae",
+            "function": "sub_140002a90"
+          },
+          {
+            "from": "0x1400044fe",
+            "function": "sub_1400043f0"
+          },
+          {
+            "from": "0x1400097f1",
+            "function": "sub_1400095c0"
+          },
+          {
+            "from": "0x140013d08",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "TodayCN.runtime.exe"
+      },
+      {
+        "address": "0x140013950",
+        "references": [
+          {
+            "from": "0x1400011e6",
+            "function": "sub_140001140"
+          },
+          {
+            "from": "0x1400012bd",
+            "function": "sub_140001140"
+          },
+          {
+            "from": "0x140001756",
+            "function": "sub_1400015a0"
+          },
+          {
+            "from": "0x14000217c",
+            "function": "sub_1400020f0"
+          },
+          {
+            "from": "0x14000245d",
+            "function": "sub_140002390"
+          },
+          {
+            "from": "0x14000298b",
+            "function": "sub_1400028c0"
+          },
+          {
+            "from": "0x140002b5a",
+            "function": "sub_140002a90"
+          },
+          {
+            "from": "0x140004356",
+            "function": "sub_1400042c0"
+          },
+          {
+            "from": "0x1400044b6",
+            "function": "sub_1400043f0"
+          },
+          {
+            "from": "0x140004a77",
+            "function": "sub_140004940"
+          },
+          {
+            "from": "0x14000741c",
+            "function": "sub_140005db0"
+          },
+          {
+            "from": "0x140007552",
+            "function": "sub_1400074f0"
+          },
+          {
+            "from": "0x14000b124",
+            "function": "sub_14000b0b1"
+          },
+          {
+            "from": "0x140013d30",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "TodayCN.exe"
+      },
+      {
+        "address": "0x1400139a0",
+        "references": [
+          {
+            "from": "0x140007cb9",
+            "function": "sub_140007b40"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Uninstall Today"
+      },
+      {
+        "address": "0x1400139c0",
+        "references": [
+          {
+            "from": "0x140003a43",
+            "function": "sub_140003950"
+          },
+          {
+            "from": "0x140007cd3",
+            "function": "sub_140007b40"
+          },
+          {
+            "from": "0x1400082ce",
+            "function": "sub_140007f70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today"
+      },
+      {
+        "address": "0x1400139e8",
+        "references": [
+          {
+            "from": "0x140008245",
+            "function": "sub_140007f70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today AI"
+      },
+      {
+        "address": "0x140013a18",
+        "references": [
+          {
+            "from": "0x1400082ed",
+            "function": "sub_140007f70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140013a28",
+        "references": [
+          {
+            "from": "0x140003d4b",
+            "function": "sub_140003950"
+          },
+          {
+            "from": "0x14000830c",
+            "function": "sub_140007f70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "TodayCN"
+      },
+      {
+        "address": "0x140013d38",
+        "references": [
+          {
+            "from": "0x1400060ec",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-upgrade-launch-id="
+      },
+      {
+        "address": "0x140013df0",
+        "references": [
+          {
+            "from": "0x1400055c5",
+            "function": "sub_14000558e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "\\Today"
+      },
+      {
+        "address": "0x140014130",
+        "references": [
+          {
+            "from": "0x140004214",
+            "function": "sub_140004210"
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-update.lock"
+      },
+      {
+        "address": "0x140014330",
+        "references": [
+          {
+            "from": "0x1400013f0",
+            "function": "sub_1400013a9"
+          },
+          {
+            "from": "0x14000172a",
+            "function": "sub_1400015a0"
+          },
+          {
+            "from": "0x14000ad53",
+            "function": "sub_14000ac71"
+          },
+          {
+            "from": "0x14000b0dd",
+            "function": "sub_14000b0b1"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--antivirus-quarantined="
+      },
+      {
+        "address": "0x1400143c0",
+        "references": [
+          {
+            "from": "0x1400014d6",
+            "function": "sub_1400013a9"
+          },
+          {
+            "from": "0x1400064b0",
+            "function": "sub_140005db0"
+          },
+          {
+            "from": "0x140006c1c",
+            "function": "sub_140005db0"
+          },
+          {
+            "from": "0x140006f41",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-startup-bootstrap-failure %ls %lld %lld %ls %ls %lu %ls %ls %ls%ls"
+      },
+      {
+        "address": "0x1400144e8",
+        "references": [
+          {
+            "from": "0x1400016ee",
+            "function": "sub_1400015a0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--missing-installation-files"
+      },
+      {
+        "address": "0x1400147c8",
+        "references": [
+          {
+            "from": "0x140001f8e",
+            "function": "sub_1400015a0"
+          },
+          {
+            "from": "0x14000b34e",
+            "function": "sub_14000b0b1"
+          }
+        ],
+        "section": ".rdata",
+        "text": "https://c574d8f63d1b583a86443eaa5bd16f11@sentry.todayai.cn/2"
+      },
+      {
+        "address": "0x140014838",
+        "references": [
+          {
+            "from": "0x1400039a0",
+            "function": "sub_140003950"
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-latest"
+      },
+      {
+        "address": "0x140014980",
+        "references": [
+          {
+            "from": "0x14000356d",
+            "function": "sub_14000301f"
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-update-failures"
+      },
+      {
+        "address": "0x1400149b0",
+        "references": [
+          {
+            "from": "0x140003711",
+            "function": "sub_14000301f"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today-work-*"
+      },
+      {
+        "address": "0x1400149d0",
+        "references": [
+          {
+            "from": "0x140003824",
+            "function": "sub_14000301f"
+          }
+        ],
+        "section": ".rdata",
+        "text": ".today-retired-*.exe"
+      },
+      {
+        "address": "0x140014a00",
+        "references": [
+          {
+            "from": "0x140005e17",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-startup-bootstrap-failure "
+      },
+      {
+        "address": "0x140014a48",
+        "references": [
+          {
+            "from": "0x140005e3a",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-ensure-sandbox-acl "
+      },
+      {
+        "address": "0x140014a80",
+        "references": [
+          {
+            "from": "0x140005fd5",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-collect "
+      },
+      {
+        "address": "0x140014aa8",
+        "references": [
+          {
+            "from": "0x140006018",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--reclaim-previous"
+      },
+      {
+        "address": "0x140014ad0",
+        "references": [
+          {
+            "from": "0x1400061df",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-update-recovery-only"
+      },
+      {
+        "address": "0x140014b10",
+        "references": [
+          {
+            "from": "0x140006216",
+            "function": "sub_140005db0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-update-recover "
+      },
+      {
+        "address": "0x140014eb8",
+        "references": [
+          {
+            "from": "0x14000ad73",
+            "function": "sub_14000ac71"
+          },
+          {
+            "from": "0x14000ada7",
+            "function": "sub_14000ac71"
+          },
+          {
+            "from": "0x14000b55c",
+            "function": "sub_14000b550"
+          }
+        ],
+        "section": ".rdata",
+        "text": "--today-startup-dialog-report"
+      },
+      {
+        "address": "0x140015080",
+        "references": [
+          {
+            "from": "0x14000b7f0",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015098",
+        "references": [
+          {
+            "from": "0x14000b7fb",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today quit unexpectedly"
+      },
+      {
+        "address": "0x1400150d0",
+        "references": [
+          {
+            "from": "0x14000b80d",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015120",
+        "references": [
+          {
+            "from": "0x14000b806",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today encountered an unexpected error and closed. Please restart the application and try again."
+      },
+      {
+        "address": "0x1400151f2",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today"
+      },
+      {
+        "address": "0x140015200",
+        "references": [
+          {
+            "from": "0x14000b82a",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Open Today from its installation folder"
+      },
+      {
+        "address": "0x14001526a",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x1400152be",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today"
+      },
+      {
+        "address": "0x14001531c",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today"
+      },
+      {
+        "address": "0x140015330",
+        "references": [
+          {
+            "from": "0x14000b835",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "This Today executable appears to have been moved or copied out of its installation folder, so required runtime files are missing.\n\nOpen Today from its original installation folder (or create a shortcut to it), or click the link below to open the download page and reinstall the latest version."
+      },
+      {
+        "address": "0x140015580",
+        "references": [
+          {
+            "from": "0x14000b852",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x1400155b0",
+        "references": [
+          {
+            "from": "0x14000b859",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today startup file blocked by security software"
+      },
+      {
+        "address": "0x140015618",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015740",
+        "references": [
+          {
+            "from": "0x14000b87a",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "A required Today file (%ls) is missing while other installation files are still intact. This usually means antivirus or security software quarantined it.\n\nOpen your antivirus quarantine (such as Windows Security) to restore and trust Today, or click the link below to download and reinstall the latest version (your local data is preserved)."
+      },
+      {
+        "address": "0x1400159f8",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015ac2",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015b20",
+        "references": [
+          {
+            "from": "0x14000b8b4",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today's startup executable is missing while other installation files are still intact. This usually means antivirus or security software quarantined it.\n\nOpen your antivirus quarantine (such as Windows Security) to restore and trust Today, or click the link below to download and reinstall the latest version (your local data is preserved)."
+      },
+      {
+        "address": "0x140015dd0",
+        "references": [
+          {
+            "from": "0x14000b8c3",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015de8",
+        "references": [
+          {
+            "from": "0x14000b8ce",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today could not start"
+      },
+      {
+        "address": "0x140015e20",
+        "references": [
+          {
+            "from": "0x14000b8e0",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015e66",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015eae",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today"
+      },
+      {
+        "address": "0x140015f18",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140015f66",
+        "references": [],
+        "section": ".rdata",
+        "text": "Today"
+      },
+      {
+        "address": "0x140015f80",
+        "references": [
+          {
+            "from": "0x14000b8d9",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today installation files are missing, damaged, or blocked by security software.\n\nIf you moved or copied the Today executable out of its installation folder, open Today from that folder, or create a shortcut to launch it from another location.\n\nYou can also check your antivirus quarantine, or click the link below to download and reinstall the latest version of Today."
+      },
+      {
+        "address": "0x140016268",
+        "references": [
+          {
+            "from": "0x14000b8ef",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      },
+      {
+        "address": "0x140016280",
+        "references": [
+          {
+            "from": "0x14000b8fa",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today is updating"
+      },
+      {
+        "address": "0x1400162a8",
+        "references": [
+          {
+            "from": "0x14000b90c",
+            "function": "sub_14000b790"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Today "
+      }
+    ],
+    "total": 79
+  },
+  "summary": "79 strings match \"^--|today|Today|electron|Electron\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 60,
+    "total": 79,
+    "next_offset": 60
+  },
+  "locations": [],
+  "links": []
+}

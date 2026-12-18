@@ -1,0 +1,252 @@
+{
+  "id": "ev_3e9d6670523571822a0fe1f0d14e41615690cd83367bff97a5af85063fdf4acc",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 80,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "settings|config|json|asar|api|model|key"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x140013928",
+        "references": [
+          {
+            "from": "0x140013d18",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "resources\\app.asar"
+      },
+      {
+        "address": "0x140013e30",
+        "references": [
+          {
+            "from": "0x140005750",
+            "function": "sub_14000558e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "%ls\\launch-%ls.json"
+      },
+      {
+        "address": "0x14001697c",
+        "references": [
+          {
+            "from": "0x140016d38",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "apikey"
+      },
+      {
+        "address": "0x140016988",
+        "references": [
+          {
+            "from": "0x140016d40",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "api_key"
+      },
+      {
+        "address": "0x140016990",
+        "references": [
+          {
+            "from": "0x140016d48",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "api-key"
+      },
+      {
+        "address": "0x1400169b0",
+        "references": [
+          {
+            "from": "0x140016d68",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "private_key"
+      },
+      {
+        "address": "0x1400169c0",
+        "references": [
+          {
+            "from": "0x140016d70",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "private-key"
+      },
+      {
+        "address": "0x1400169d0",
+        "references": [
+          {
+            "from": "0x140016d78",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "privatekey"
+      },
+      {
+        "address": "0x140017098",
+        "references": [
+          {
+            "from": "0x14000e3dd",
+            "function": "sub_14000e200"
+          }
+        ],
+        "section": ".rdata",
+        "text": "https://%.*s%.*s/api/%s/envelope/"
+      },
+      {
+        "address": "0x1400170c0",
+        "references": [
+          {
+            "from": "0x14000e40a",
+            "function": "sub_14000e200"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Sentry sentry_version=7, sentry_client=today-early-launch/1, sentry_key=%.*s"
+      },
+      {
+        "address": "0x1400171f0",
+        "references": [
+          {
+            "from": "0x14000cd5e",
+            "function": "sub_14000ca20"
+          },
+          {
+            "from": "0x14000ea12",
+            "function": "sub_14000e440"
+          }
+        ],
+        "section": ".rdata",
+        "text": "{\"event_id\":\"%s\"}\n{\"type\":\"log\",\"item_count\":1,\"content_type\":\"application/vnd.sentry.items.log+json\",\"length\":"
+      },
+      {
+        "address": "0x14001a76e",
+        "references": [],
+        "section": ".rdata",
+        "text": "RegCloseKey"
+      },
+      {
+        "address": "0x14001a77c",
+        "references": [],
+        "section": ".rdata",
+        "text": "RegEnumKeyExW"
+      },
+      {
+        "address": "0x14001a78c",
+        "references": [],
+        "section": ".rdata",
+        "text": "RegOpenKeyExW"
+      },
+      {
+        "address": "0x14001a80c",
+        "references": [],
+        "section": ".rdata",
+        "text": "ADVAPI32.dll"
+      },
+      {
+        "address": "0x14001ad0a",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-string-l1-1-0.dll"
+      },
+      {
+        "address": "0x14001ad2c",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-convert-l1-1-0.dll"
+      },
+      {
+        "address": "0x14001ad4e",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-stdio-l1-1-0.dll"
+      },
+      {
+        "address": "0x14001ad6e",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-math-l1-1-0.dll"
+      },
+      {
+        "address": "0x14001ad8e",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-heap-l1-1-0.dll"
+      },
+      {
+        "address": "0x14001aeee",
+        "references": [],
+        "section": ".rdata",
+        "text": "_configure_wide_argv"
+      },
+      {
+        "address": "0x14001afc2",
+        "references": [],
+        "section": ".rdata",
+        "text": "_configthreadlocale"
+      },
+      {
+        "address": "0x14001b05a",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-runtime-l1-1-0.dll"
+      },
+      {
+        "address": "0x14001b07c",
+        "references": [],
+        "section": ".rdata",
+        "text": "api-ms-win-crt-locale-l1-1-0.dll"
+      },
+      {
+        "address": "0x14009e3b0",
+        "references": [],
+        "section": ".rsrc",
+        "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">\r\n  <trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n    <security>\r\n      <requestedPrivileges>\r\n        <requestedExecutionLevel level=\"asInvoker\" uiAccess=\"false\" />\r\n      </requestedPrivileges>\r\n    </security>\r\n  </trustInfo>\r\n  <dependency>\r\n    <dependentAssembly>\r\n      <assemblyIdentity type=\"win32\" name=\"Microsoft.Windows.Common-Controls\" version=\"6.0.0.0\" processorArchitecture=\"*\" publicKeyToken=\"6595b64144ccf1df\" language=\"*\" />\r\n    </dependentAssembly>\r\n  </dependency>\r\n  <compatibility xmlns=\"urn:schemas-microsoft-com:compatibility.v1\">\r\n    <application>\r\n      <!-- Windows 10 and Windows 11 -->\r\n      <supportedOS Id=\"{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}\" />\r\n      <!-- Windows 8.1 -->\r\n      <supportedOS Id=\"{1f676c76-80e1-4239-95bb-83d0f6d0da78}\" />\r\n      <!-- Windows 8 -->\r\n      <supportedOS Id=\"{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}\" />\r\n      <!-- Windows 7 -->\r\n      <supportedOS Id=\"{35138b9a-5d96-4fbd-8e2d-a2440225f93a}\" />\r\n    </application>\r\n  </compatibility>\r\n  <application xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n    <windowsSettings>\r\n      <longPathAware xmlns=\"http://schemas.microsoft.com/SMI/2016/WindowsSettings\">true</longPathAware>\r\n    </windowsSettings>\r\n  </application>\r\n</assembly>\r\n"
+      }
+    ],
+    "total": 25
+  },
+  "summary": "25 strings match \"settings|config|json|asar|api|model|key\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 25,
+    "total": 25
+  },
+  "locations": [],
+  "links": []
+}

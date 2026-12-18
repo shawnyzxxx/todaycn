@@ -1,0 +1,45 @@
+{
+  "id": "ev_caf18c14bdbe5440bee0740af4179d2f945e841687e918a95ea99c4a2df1830e",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1400020f0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x1400020f0",
+    "function": "FUN_1400020f0",
+    "pseudo_code": "\r\nundefined8 FUN_1400020f0(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  undefined8 uVar2;\r\n  \r\n  if ((param_1 != 0) && (iVar1 = FUN_140004210(), iVar1 == 0)) {\r\n    if (DAT_14002c130 == 0) {\r\n      iVar1 = FUN_140001070(&DAT_14007c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130,L\".today-active\");\r\n      if (-1 < iVar1) {\r\n        iVar1 = FUN_14000b6d0(&DAT_14007c180);\r\n        if (iVar1 == 0) {\r\n          return 0;\r\n        }\r\n        iVar1 = FUN_140001070(&DAT_14007c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130,L\"TodayLegacy.exe\");\r\n        if (-1 < iVar1) {\r\n          iVar1 = FUN_14000b6d0(&DAT_14007c180);\r\n          if (iVar1 == 0) {\r\n            return 0;\r\n          }\r\n          iVar1 = FUN_1400042c0();\r\n          if (iVar1 != 0) {\r\n            return 1;\r\n          }\r\n          iVar1 = FUN_140001070(&DAT_14007c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130,\r\n                                L\".today-legacy-public\");\r\n          if (-1 < iVar1) {\r\n            iVar1 = FUN_14000b6d0(&DAT_14007c180);\r\n            if (iVar1 == 0) {\r\n              return 0;\r\n            }\r\n            iVar1 = FUN_140001070(&DAT_14002c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130,\r\n                                  L\"TodayCN.runtime.exe\");\r\n            if (-1 < iVar1) {\r\n              iVar1 = FUN_14000b5d0(&DAT_14002c180);\r\n              if (iVar1 != 0) {\r\n                return 1;\r\n              }\r\n              uVar2 = FUN_1400074f0(&DAT_14001c130);\r\n              return uVar2;\r\n            }\r\n            SetLastError(0xce);\r\n            uVar2 = FUN_1400074f0(&DAT_14001c130);\r\n            return uVar2;\r\n          }\r\n        }\r\n      }\r\n    }\r\n    else {\r\n      iVar1 = FUN_140001070(&DAT_14007c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130,L\"versions\");\r\n      if ((-1 < iVar1) &&\r\n         (iVar1 = FUN_140001070(&DAT_14006c180,0x8000,L\"%ls\\\\%ls\",&DAT_14007c180,&DAT_14002c130),\r\n         -1 < iVar1)) {\r\n        iVar1 = FUN_140001070(&DAT_14002c180,0x8000,L\"%ls\\\\%ls\",&DAT_14006c180,L\"TodayCN.exe\");\r\n        if (iVar1 < 0) {\r\n          SetLastError(0xce);\r\n        }\r\n        else {\r\n          iVar1 = FUN_14000b6d0(&DAT_14002c180);\r\n          if (iVar1 != 0) {\r\n            return 1;\r\n          }\r\n        }\r\n        iVar1 = FUN_140001070(&DAT_14002c180,0x8000,L\"%ls\\\\%ls\",&DAT_14006c180,\r\n                              L\"TodayCN.runtime.exe\");\r\n        if (-1 < iVar1) {\r\n          iVar1 = FUN_14000b5d0(&DAT_14002c180);\r\n          if (iVar1 != 0) {\r\n            return 1;\r\n          }\r\n          uVar2 = FUN_1400074f0(&DAT_14006c180);\r\n          return uVar2;\r\n        }\r\n        SetLastError(0xce);\r\n        uVar2 = FUN_1400074f0(&DAT_14006c180);\r\n        return uVar2;\r\n      }\r\n    }\r\n    SetLastError(0xce);\r\n  }\r\n  return 0;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_1400020f0(int param_1);"
+  },
+  "summary": "Pseudo-C for FUN_1400020f0 from the Deep engine (84 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1400020f0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

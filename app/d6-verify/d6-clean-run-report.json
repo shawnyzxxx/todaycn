@@ -1,0 +1,19 @@
+{
+  "clean_dir": "C:\\Users\\28446\\AppData\\Local\\Temp\\todaycn-d6-clean-20261217-171609",
+  "clean_dir_file_count": 1,
+  "clean_dir_files": "todaycn.exe",
+  "src_exe_hash": "AF1E0A37565044E9F6B0C2C56FEE300CCD5350735D051AE51D90E3C347E1291B",
+  "clean_exe_hash": "AF1E0A37565044E9F6B0C2C56FEE300CCD5350735D051AE51D90E3C347E1291B",
+  "process_pid": 20596,
+  "alive_samples": "t=200ms alive | t=400ms alive | t=600ms alive | t=800ms alive | t=1000ms alive | t=1200ms alive | t=1400ms alive",
+  "dead_before_exit_flag": false,
+  "zero_window_probe_raw": "[17:16:15.713] LOOP 1/20 todaycn_visible=0 peak=0\r\n[17:16:15.890] LOOP 2/20 todaycn_visible=0 peak=0\r\n[17:16:16.042] LOOP 3/20 todaycn_visible=0 peak=0\r\n[17:16:16.134] LOOP 4/20 todaycn_visible=0 peak=0\r\n[17:16:16.242] LOOP 5/20 todaycn_visible=0 peak=0\r\n[17:16:16.371] LOOP 6/20 todaycn_visible=0 peak=0\r\n[17:16:16.475] LOOP 7/20 todaycn_visible=0 peak=0\r\n[17:16:16.585] LOOP 8/20 todaycn_visible=0 peak=0\r\n[17:16:16.683] LOOP 9/20 todaycn_visible=0 peak=0\r\n[17:16:16.788] LOOP 10/20 todaycn_visible=0 peak=0\r\n[17:16:16.910] LOOP 11/20 todaycn_visible=0 peak=0\r\n[17:16:17.047] LOOP 12/20 todaycn_visible=0 peak=0\r\n[17:16:17.192] LOOP 13/20 todaycn_visible=0 peak=0\r\n[17:16:17.290] LOOP 14/20 todaycn_visible=0 peak=0\r\n[17:16:17.398] LOOP 15/20 todaycn_visible=0 peak=0\r\n[17:16:17.498] LOOP 16/20 todaycn_visible=0 peak=0\r\n[17:16:17.632] LOOP 17/20 todaycn_visible=0 peak=0\r\n[17:16:17.730] LOOP 18/20 todaycn_visible=0 peak=0\r\n[17:16:17.894] LOOP 19/20 todaycn_visible=0 peak=0\r\n[17:16:18.004] LOOP 20/20 todaycn_visible=0 peak=0\r\n[2026-12-17 17:16:15.252] LOOP_DONE peak_todaycn_visible=0\r\n[2026-12-17 17:16:15.252] LOOP_VERDICT=PASS",
+  "process_exited": true,
+  "exit_code": 0,
+  "png_exists": true,
+  "png_size_bytes": 191811,
+  "png_dimensions": "1195x799",
+  "center_pixel": "255,255,255",
+  "leftover_todaycn_processes": 0,
+  "leftover_cleaned": false
+}

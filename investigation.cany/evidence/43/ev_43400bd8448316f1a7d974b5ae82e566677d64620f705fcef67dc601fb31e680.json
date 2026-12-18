@@ -1,0 +1,39 @@
+{
+  "id": "ev_43400bd8448316f1a7d974b5ae82e566677d64620f705fcef67dc601fb31e680",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_functions_search",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "save_png"
+  },
+  "result": {
+    "functions": 0,
+    "imports": 0,
+    "matches": [],
+    "total": 0
+  },
+  "summary": "0 functions and 0 imports match \"save_png\".",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [],
+  "links": []
+}

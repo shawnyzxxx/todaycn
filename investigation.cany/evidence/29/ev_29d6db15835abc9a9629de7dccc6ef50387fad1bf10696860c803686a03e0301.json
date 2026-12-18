@@ -1,0 +1,45 @@
+{
+  "id": "ev_29d6db15835abc9a9629de7dccc6ef50387fad1bf10696860c803686a03e0301",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140005520"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x140005520",
+    "function": "FUN_140005520",
+    "pseudo_code": "\r\n/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\r\n\r\nundefined8 FUN_140005520(char *param_1,LPCVOID param_2,DWORD param_3)\r\n\r\n{\r\n  ulonglong uVar1;\r\n  char cVar2;\r\n  ulonglong uVar3;\r\n  int iVar4;\r\n  BOOL BVar5;\r\n  DWORD DVar6;\r\n  WCHAR *pWVar7;\r\n  HANDLE pvVar8;\r\n  longlong lVar9;\r\n  wchar_t *pwVar10;\r\n  short sVar11;\r\n  longlong lVar12;\r\n  wchar_t *pwVar13;\r\n  undefined8 uVar14;\r\n  int iVar16;\r\n  undefined1 auStackY_cb8 [32];\r\n  DWORD local_c78 [2];\r\n  _FILETIME local_c70;\r\n  undefined8 local_c68;\r\n  undefined4 uStack_c60;\r\n  undefined4 uStack_c5c;\r\n  HANDLE local_c58;\r\n  LPCVOID local_c50;\r\n  wchar_t *local_c48 [3];\r\n  _BY_HANDLE_FILE_INFORMATION local_c30;\r\n  short local_bf8 [48];\r\n  undefined1 local_b98 [160];\r\n  WCHAR local_af8 [392];\r\n  WCHAR local_7e8 [488];\r\n  WCHAR local_418 [488];\r\n  ulonglong local_48;\r\n  undefined8 uVar15;\r\n  \r\n  local_48 = DAT_14001c040 ^ (ulonglong)auStackY_cb8;\r\n  local_c58 = (HANDLE)0xffffffffffffffff;\r\n  local_c68._0_4_ = 0xffffffff;\r\n  local_c68._4_4_ = 0xffffffff;\r\n  uStack_c60 = 0xffffffff;\r\n  uStack_c5c = 0xffffffff;\r\n  local_c50 = param_2;\r\n  iVar4 = SHGetFolderPathW(0,0x1c,0,0);\r\n  if (iVar4 < 0) {\r\n    return 0;\r\n  }\r\n  uVar15 = 0;\r\n  uVar14 = 0;\r\n  FUN_140001070(local_b98,0x50,L\"\\\\upgrade-%ls\",&DAT_14001c0e0);\r\n  local_c48[0] = L\"\\\\Today\";\r\n  local_c48[1] = L\"\\\\InstallerDiagnostics\";\r\n  local_c48[2] = (wchar_t *)local_b98;\r\n  iVar4 = 0;\r\nLAB_140005600:\r\n  pWVar7 = local_af8;\r\n  lVar12 = 0x184;\r\n  do {\r\n    if (*pWVar7 == L'\\0') {\r\nLAB_14000588f:\r\n      if (lVar12 != 0) {\r\n        pwVar10 = local_c48[iVar4];\r\n        lVar9 = 0x7ffffffe;\r\n        pwVar13 = local_af8 + (0x184 - lVar12);\r\n        goto LAB_1400058c7;\r\n      }\r\n      break;\r\n    }\r\n    if (pWVar7[1] == L'\\0') {\r\n      lVar12 = lVar12 + -1;\r\n      goto LAB_14000588f;\r\n    }\r\n    if (pWVar7[2] == L'\\0') {\r\n      lVar12 = lVar12 + -2;\r\n      goto LAB_14000588f;\r\n    }\r\n    if (pWVar7[3] == L'\\0') {\r\n      lVar12 = lVar12 + -3;\r\n      goto LAB_14000588f;\r\n    }\r\n    pWVar7 = pWVar7 + 4;\r\n    lVar12 = lVar12 + -4;\r\n  } while (lVar12 != 0);\r\n  iVar16 = -0x7ff8ffa9;\r\n  goto LAB_140005652;\r\n  while( true ) {\r\n    *pwVar13 = *pwVar10;\r\n    pwVar10 = pwVar10 + 1;\r\n    pwVar13 = pwVar13 + 1;\r\n    lVar9 = lVar9 + -1;\r\n    lVar12 = lVar12 + -1;\r\n    if (lVar12 == 0) break;\r\nLAB_1400058c7:\r\n    if ((lVar9 == 0) || (*pwVar10 == L'\\0')) break;\r\n  }\r\n  pwVar10 = pwVar13 + -1;\r\n  if (lVar12 != 0) {\r\n    pwVar10 = pwVar13;\r\n  }\r\n  *pwVar10 = L'\\0';\r\n  iVar16 = -0x7ff8ff86;\r\n  if (lVar12 != 0) {\r\n    iVar16 = 0;\r\n  }\r\nLAB_140005652:\r\n  if (iVar16 < 0) goto LAB_14000593b;\r\n  BVar5 = CreateDirectoryW(local_af8,(LPSECURITY_ATTRIBUTES)0x0);\r\n  if ((BVar5 != 0) || (DVar6 = GetLastError(), DVar6 == 0xb7)) {\r\n    pvVar8 = CreateFileW(local_af8,0x80,1,(LPSECURITY_ATTRIBUTES)0x0,3,0x2200000,(HANDLE)0x0);\r\n    if (pvVar8 == (HANDLE)0xffffffffffffffff) {\r\n      (&local_c68)[iVar4] = 0xffffffffffffffff;\r\n      uVar15 = uVar14;\r\n      goto LAB_14000593b;\r\n    }\r\n    BVar5 = GetFileInformationByHandle(pvVar8,&local_c30);\r\n    if ((BVar5 != 0) && ((local_c30.dwFileAttributes & 0x410) == 0x10)) {\r\n      iVar16 = iVar4 + 1;\r\n      (&local_c68)[iVar4] = pvVar8;\r\n      iVar4 = iVar16;\r\n      if (2 < iVar16) goto code_r0x0001400056f4;\r\n      goto LAB_140005600;\r\n    }\r\n    CloseHandle(pvVar8);\r\n  }\r\n  (&local_c68)[iVar4] = 0xffffffffffffffff;\r\n  uVar15 = uVar14;\r\n  goto LAB_14000593b;\r\ncode_r0x0001400056f4:\r\n  GetSystemTimeAsFileTime(&local_c70);\r\n  cVar2 = *param_1;\r\n  uVar3 = 0;\r\n  while ((cVar2 != '\\0' && (uVar1 = uVar3 + 1, uVar1 < 0x30))) {\r\n    sVar11 = 0x2d;\r\n    if (param_1[uVar3] != '_') {\r\n      sVar11 = (short)param_1[uVar3];\r\n    }\r\n    local_bf8[uVar3] = sVar11;\r\n    cVar2 = param_1[uVar1];\r\n    uVar3 = uVar1;\r\n  }\r\n  if (0x5f < uVar3 * 2) {\r\n                    /* WARNING: Subroutine does not return */\r\n    FUN_1400103e0();\r\n  }\r\n  local_bf8[uVar3] = 0;\r\n  iVar4 = FUN_140001070(local_418,0x1e4,L\"%ls\\\\launch-%ls.json\",local_af8);\r\n  if (-1 < iVar4) {\r\n    DAT_14001c12c = DAT_14001c12c + 1;\r\n    GetCurrentProcessId();\r\n    iVar4 = FUN_140001070(local_7e8,0x1e4,L\"%ls\\\\launch-%08lx%08lx-%lu-%u.tmp\",local_af8);\r\n    if ((-1 < iVar4) &&\r\n       (pvVar8 = CreateFileW(local_7e8,0x40000000,0,(LPSECURITY_ATTRIBUTES)0x0,1,0x200000,\r\n                             (HANDLE)0x0), uVar15 = uVar14, pvVar8 != (HANDLE)0xffffffffffffffff)) {\r\n      local_c78[0] = 0;\r\n      BVar5 = WriteFile(pvVar8,local_c50,param_3,local_c78,(LPOVERLAPPED)0x0);\r\n      if ((BVar5 == 0) ||\r\n         ((local_c78[0] != param_3 || (BVar5 = FlushFileBuffers(pvVar8), BVar5 == 0)))) {\r\n        CloseHandle(pvVar8);\r\n      }\r\n      else {\r\n        CloseHandle(pvVar8);\r\n        BVar5 = MoveFileExW(local_7e8,local_418,9);\r\n        if (BVar5 != 0) {\r\n          uVar15 = 1;\r\n          goto LAB_14000593b;\r\n        }\r\n      }\r\n      DeleteFileW(local_7e8);\r\n    }\r\n  }\r\nLAB_14000593b:\r\n  if (local_c58 != (HANDLE)0xffffffffffffffff) {\r\n    CloseHandle(local_c58);\r\n  }\r\n  if ((HANDLE)CONCAT44(uStack_c5c,uStack_c60) != (HANDLE)0xffffffffffffffff) {\r\n    CloseHandle((HANDLE)CONCAT44(uStack_c5c,uStack_c60));\r\n  }\r\n  if ((HANDLE)CONCAT44(local_c68._4_4_,(undefined4)local_c68) != (HANDLE)0xffffffffffffffff) {\r\n    CloseHandle((HANDLE)CONCAT44(local_c68._4_4_,(undefined4)local_c68));\r\n  }\r\n  return uVar15;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_140005520(char *param_1,LPCVOID param_2,DWORD param_3);"
+  },
+  "summary": "Pseudo-C for FUN_140005520 from the Deep engine (186 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140005520"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

@@ -1,0 +1,216 @@
+{
+  "id": "ev_cd55ccfaef1dd04ae3067ed7fbb56298b797e3dc91ca6feb2344ab0b8d07aedf",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_pe_resources_list",
+  "params": {
+    "max_entries": 16384,
+    "path": null
+  },
+  "result": {
+    "entries": [
+      {
+        "codepage": 0,
+        "file_offset": 111264,
+        "language": 1033,
+        "name": "410",
+        "rva": "0x9e2a0",
+        "sha256": "1a840a781533eb4565dad6157716c7f81afee02398bab878237e04f1897349d7",
+        "size": 272,
+        "type": "RT_DIALOG"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 143264,
+        "language": 1033,
+        "name": "1",
+        "rva": "0xa5fa0",
+        "sha256": "b581c05f8463e5bab5e645d65b4c5fbc981f1d66977c2aec2df48f0f451324c1",
+        "size": 104,
+        "type": "RT_GROUP_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 112928,
+        "language": 1033,
+        "name": "1",
+        "rva": "0x9e920",
+        "sha256": "f9a2484139e49842a6ca85a23e680ffb2e0a2937b1d250e714239a600ca3b79f",
+        "size": 1113,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 114048,
+        "language": 1033,
+        "name": "2",
+        "rva": "0x9ed80",
+        "sha256": "c3a864835547d46bc8fe72b9759b7da0e29bf5bb4203e6e419f6640bf7c529c8",
+        "size": 1480,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 115528,
+        "language": 1033,
+        "name": "3",
+        "rva": "0x9f348",
+        "sha256": "36e68d20c8b1e29019564a76be331be64ff6cf528ef744d8bb5c1d6968db1d77",
+        "size": 1980,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 117512,
+        "language": 1033,
+        "name": "4",
+        "rva": "0x9fb08",
+        "sha256": "647f4542c826a166ff90f7cd51231f3ca1d64a977844e223c2e76e78c312205c",
+        "size": 2777,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 120296,
+        "language": 1033,
+        "name": "5",
+        "rva": "0xa05e8",
+        "sha256": "43fde7f50000af54a38faf2fd36bef62ecfe6c7a652f7333f94644b0bcc9c7e9",
+        "size": 3564,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 123864,
+        "language": 1033,
+        "name": "6",
+        "rva": "0xa13d8",
+        "sha256": "ed1585f33c72f78f55de7cea5462117d6021318db581ca27ec8208c639ec8c1c",
+        "size": 6402,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 130272,
+        "language": 1033,
+        "name": "7",
+        "rva": "0xa2ce0",
+        "sha256": "ea7593726795cd2d7724e87cd67e179d71377f7e0f0282c677b876544da496ea",
+        "size": 12991,
+        "type": "RT_ICON"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 111536,
+        "language": 1033,
+        "name": "1",
+        "rva": "0x9e3b0",
+        "sha256": "e35edfdc1ad1285d98f4d7979c459003addfb9f63afd763204cc1e5f3876ed2d",
+        "size": 1385,
+        "type": "RT_MANIFEST"
+      },
+      {
+        "codepage": 0,
+        "file_offset": 143368,
+        "language": 1033,
+        "name": "1",
+        "rva": "0xa6008",
+        "sha256": "4bb2844a006c369b5cb2f3e49dadd9da78f3225d55cfea6a1b613760ee19199c",
+        "size": 772,
+        "type": "RT_VERSION"
+      }
+    ],
+    "icon_groups": [
+      {
+        "icons": [
+          {
+            "bit_count": 32,
+            "bytes": 1113,
+            "height": 16,
+            "icon_id": 1,
+            "width": 16
+          },
+          {
+            "bit_count": 32,
+            "bytes": 1480,
+            "height": 24,
+            "icon_id": 2,
+            "width": 24
+          },
+          {
+            "bit_count": 32,
+            "bytes": 1980,
+            "height": 32,
+            "icon_id": 3,
+            "width": 32
+          },
+          {
+            "bit_count": 32,
+            "bytes": 2777,
+            "height": 48,
+            "icon_id": 4,
+            "width": 48
+          },
+          {
+            "bit_count": 32,
+            "bytes": 3564,
+            "height": 64,
+            "icon_id": 5,
+            "width": 64
+          },
+          {
+            "bit_count": 32,
+            "bytes": 6402,
+            "height": 128,
+            "icon_id": 6,
+            "width": 128
+          },
+          {
+            "bit_count": 32,
+            "bytes": 12991,
+            "height": 256,
+            "icon_id": 7,
+            "width": 256
+          }
+        ],
+        "name": "1"
+      }
+    ],
+    "manifest": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">\r\n  <trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n    <security>\r\n      <requestedPrivileges>\r\n        <requestedExecutionLevel level=\"asInvoker\" uiAccess=\"false\" />\r\n      </requestedPrivileges>\r\n    </security>\r\n  </trustInfo>\r\n  <dependency>\r\n    <dependentAssembly>\r\n      <assemblyIdentity type=\"win32\" name=\"Microsoft.Windows.Common-Controls\" version=\"6.0.0.0\" processorArchitecture=\"*\" publicKeyToken=\"6595b64144ccf1df\" language=\"*\" />\r\n    </dependentAssembly>\r\n  </dependency>\r\n  <compatibility xmlns=\"urn:schemas-microsoft-com:compatibility.v1\">\r\n    <application>\r\n      <!-- Windows 10 and Windows 11 -->\r\n      <supportedOS Id=\"{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}\" />\r\n      <!-- Windows 8.1 -->\r\n      <supportedOS Id=\"{1f676c76-80e1-4239-95bb-83d0f6d0da78}\" />\r\n      <!-- Windows 8 -->\r\n      <supportedOS Id=\"{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}\" />\r\n      <!-- Windows 7 -->\r\n      <supportedOS Id=\"{35138b9a-5d96-4fbd-8e2d-a2440225f93a}\" />\r\n    </application>\r\n  </compatibility>\r\n  <application xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n    <windowsSettings>\r\n      <longPathAware xmlns=\"http://schemas.microsoft.com/SMI/2016/WindowsSettings\">true</longPathAware>\r\n    </windowsSettings>\r\n  </application>\r\n</assembly>\r\n",
+    "truncated": false,
+    "version": {
+      "file_version": "1.29.1.0",
+      "product_version": "1.29.1.0",
+      "strings": {
+        "CompanyName": "Today AI",
+        "FileDescription": "Today Update Host",
+        "FileVersion": "1.29.1",
+        "InternalName": "TodayUpdateHost",
+        "LegalCopyright": "Copyright (c) 2026 Today AI. All rights reserved.",
+        "OriginalFilename": "TodayUpdateHost.exe",
+        "ProductName": "Today",
+        "ProductVersion": "1.29.1"
+      }
+    }
+  },
+  "summary": "11 resources, 1 icon groups, product \"Today\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 11,
+    "total": 11
+  },
+  "locations": [],
+  "links": []
+}

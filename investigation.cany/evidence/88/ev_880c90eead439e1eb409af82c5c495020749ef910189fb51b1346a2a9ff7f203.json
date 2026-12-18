@@ -1,0 +1,45 @@
+{
+  "id": "ev_880c90eead439e1eb409af82c5c495020749ef910189fb51b1346a2a9ff7f203",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14000e200"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14000e200",
+    "function": "FUN_14000e200",
+    "pseudo_code": "\r\nundefined8 FUN_14000e200(byte *param_1,undefined8 param_2,undefined8 param_3)\r\n\r\n{\r\n  byte *pbVar1;\r\n  byte bVar2;\r\n  int iVar3;\r\n  byte *pbVar4;\r\n  size_t sVar5;\r\n  byte *_Str;\r\n  char *pcVar6;\r\n  longlong lVar7;\r\n  byte *pbVar8;\r\n  byte *pbVar9;\r\n  \r\n  if (((param_1 != (byte *)0x0) && (iVar3 = strncmp((char *)param_1,\"https://\",8), iVar3 == 0)) &&\r\n     (pbVar1 = param_1 + 8, param_1[8] != 0)) {\r\n    bVar2 = *param_1;\r\n    pbVar4 = param_1;\r\n    while (bVar2 != 0) {\r\n      bVar2 = *pbVar4;\r\n      if (bVar2 < 0x21) {\r\n        return 0;\r\n      }\r\n      if (bVar2 == 0x5c) {\r\n        return 0;\r\n      }\r\n      if (bVar2 == 0x23) {\r\n        return 0;\r\n      }\r\n      pbVar4 = pbVar4 + 1;\r\n      bVar2 = *pbVar4;\r\n    }\r\n    sVar5 = strlen((char *)param_1);\r\n    if (sVar5 < 0x401) {\r\n      pbVar4 = (byte *)FUN_140011390(pbVar1,0x40);\r\n      _Str = (byte *)FUN_140011390(pbVar1,0x2f);\r\n      if (((pbVar4 != (byte *)0x0) && (_Str != (byte *)0x0)) &&\r\n         ((pbVar4 < _Str &&\r\n          ((pbVar4 != pbVar1 && (pbVar8 = pbVar1, (longlong)pbVar4 - (longlong)pbVar1 < 0x81)))))) {\r\n        for (; pbVar8 < pbVar4; pbVar8 = pbVar8 + 1) {\r\n          iVar3 = isalnum((uint)*pbVar8);\r\n          if (((iVar3 == 0) && (*pbVar8 != 0x5f)) && (*pbVar8 != 0x2d)) {\r\n            return 0;\r\n          }\r\n        }\r\n        if (((longlong)_Str - (longlong)pbVar4) - 2U < 0x100) {\r\n          for (pbVar8 = pbVar4 + 1; pbVar8 < _Str; pbVar8 = pbVar8 + 1) {\r\n            iVar3 = isalnum((uint)*pbVar8);\r\n            if (((iVar3 == 0) && (1 < (byte)(*pbVar8 - 0x2d))) && (*pbVar8 != 0x3a)) {\r\n              return 0;\r\n            }\r\n          }\r\n          pcVar6 = strpbrk((char *)_Str,\"?#\\\\\");\r\n          if ((pcVar6 == (char *)0x0) && (lVar7 = FUN_140011560(_Str,&DAT_140017090), lVar7 == 0)) {\r\n            lVar7 = FUN_140011420(_Str,0x2f);\r\n            pbVar8 = (byte *)(lVar7 + 1);\r\n            if ((*(char *)(lVar7 + 1) != '\\0') &&\r\n               (sVar5 = strlen((char *)pbVar8), pbVar9 = pbVar8, sVar5 < 0x21)) {\r\n              while (iVar3 = isdigit((uint)*pbVar9), iVar3 != 0) {\r\n                pbVar9 = pbVar9 + 1;\r\n                if (*pbVar9 == 0) {\r\n                  FUN_140005360(param_2,0x800,\"https://%.*s%.*s/api/%s/envelope/\",\r\n                                (int)((longlong)_Str - (longlong)pbVar4) + -1,pbVar4 + 1,\r\n                                ((int)pbVar8 - (int)_Str) + -1,_Str,pbVar8);\r\n                  FUN_140005360(param_3,0x100,\r\n                                \"Sentry sentry_version=7, sentry_client=today-early-launch/1, sentry_key=%.*s\"\r\n                                ,(longlong)pbVar4 - (longlong)pbVar1 & 0xffffffff,pbVar1);\r\n                  return 1;\r\n                }\r\n              }\r\n            }\r\n          }\r\n        }\r\n      }\r\n    }\r\n  }\r\n  return 0;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_14000e200(byte *param_1,undefined8 param_2,undefined8 param_3);"
+  },
+  "summary": "Pseudo-C for FUN_14000e200 from the Deep engine (80 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14000e200"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

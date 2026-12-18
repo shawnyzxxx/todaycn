@@ -1,0 +1,55 @@
+{
+  "id": "ev_e921d9fbcf8c1619d91438123bbbccd46aecc9cf920386823d595f6c495d5774",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_strings_browse",
+  "params": {
+    "address": "0x14001697c",
+    "limit": 1,
+    "offset": 0,
+    "section": null
+  },
+  "result": {
+    "strings": [
+      {
+        "address": "0x14001697c",
+        "encoding": "ascii",
+        "file_offset": 88444,
+        "references": 1,
+        "section": ".rdata",
+        "text": "apikey"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings (showing 1).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "strings are read from data sections; text built at run time or stored compressed isn't listed"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14001697c"
+    }
+  ],
+  "links": []
+}

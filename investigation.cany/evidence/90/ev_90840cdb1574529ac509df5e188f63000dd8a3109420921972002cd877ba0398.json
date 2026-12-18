@@ -1,0 +1,176 @@
+{
+  "id": "ev_90840cdb1574529ac509df5e188f63000dd8a3109420921972002cd877ba0398",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "core_overview_show",
+  "params": {},
+  "result": {
+    "architecture": "x86_64",
+    "bits": 64,
+    "counts": {
+      "basic_blocks": 4762,
+      "cross_references": 5617,
+      "exports": 0,
+      "functions": 346,
+      "functions_with_generated_names": 284,
+      "imports": 193,
+      "instructions": 22200,
+      "jump_tables": 0,
+      "strings": 1254,
+      "symbols": 0
+    },
+    "discovered_by": {
+      "call": 99,
+      "code_pointer": 1,
+      "entry_point": 1,
+      "function_starts": 245
+    },
+    "endianness": "little",
+    "entry_point": "0x140010900",
+    "file": "TodayCN.exe",
+    "format": "pe",
+    "image_base": "0x140000000",
+    "info": {
+      "linker_version": "14.52",
+      "rich_header": "present (built with Microsoft tools)",
+      "subsystem": "windows-gui",
+      "timestamp": "1796507466"
+    },
+    "kind": "executable",
+    "libraries": [
+      "ADVAPI32.dll",
+      "GDI32.dll",
+      "KERNEL32.dll",
+      "SHELL32.dll",
+      "USER32.dll",
+      "WINHTTP.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "ole32.dll"
+    ],
+    "mitigations": {
+      "canary": false,
+      "code_signature": null,
+      "control_flow_guard": true,
+      "encrypted": null,
+      "fortify": null,
+      "high_entropy_va": true,
+      "no_seh": false,
+      "nx": true,
+      "pie": true,
+      "relro": null,
+      "stripped": true
+    },
+    "section_count": 6,
+    "segments": [
+      {
+        "end": "0x140012bb0",
+        "entropy": 6.246527671813965,
+        "kind": "code",
+        "name": ".text",
+        "perms": "r-x",
+        "size": 72624,
+        "start": "0x140001000"
+      },
+      {
+        "end": "0x14001b09e",
+        "entropy": 4.790619373321533,
+        "kind": "rodata",
+        "name": ".rdata",
+        "perms": "r--",
+        "size": 32926,
+        "start": "0x140013000"
+      },
+      {
+        "end": "0x14009c330",
+        "entropy": 0.6922616362571716,
+        "kind": "data",
+        "name": ".data",
+        "perms": "rw-",
+        "size": 525104,
+        "start": "0x14001c000"
+      },
+      {
+        "end": "0x14009db88",
+        "entropy": 5.006722450256348,
+        "kind": "rodata",
+        "name": ".pdata",
+        "perms": "r--",
+        "size": 2952,
+        "start": "0x14009d000"
+      },
+      {
+        "end": "0x1400a6310",
+        "entropy": 7.737541675567627,
+        "kind": "rodata",
+        "name": ".rsrc",
+        "perms": "r--",
+        "size": 33552,
+        "start": "0x14009e000"
+      },
+      {
+        "end": "0x1400a71e0",
+        "entropy": 5.0150065422058105,
+        "kind": "other",
+        "name": ".reloc",
+        "perms": "r--",
+        "size": 480,
+        "start": "0x1400a7000"
+      }
+    ],
+    "toolchain_hints": [
+      {
+        "category": "compiler",
+        "evidence": "Rich header",
+        "id": "msvc",
+        "label": "Microsoft Visual C++ toolchain",
+        "strength": "strong"
+      }
+    ],
+    "warnings": []
+  },
+  "summary": "PE (Windows) executable for x86_64 with 346 functions, 1254 strings, 193 imports from 14 libraries.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "indirect_jumps_unresolved",
+      "message": "12 indirect jumps could not be resolved; code they reach may be missing"
+    },
+    {
+      "code": "stripped_binary",
+      "message": "no local symbols: most function names are generated (sub_…)"
+    },
+    {
+      "code": "static_analysis_only",
+      "message": "functions reached only through computed pointers or at run time may be missing; absence is not proof"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140010900",
+      "label": "entry point"
+    }
+  ],
+  "links": []
+}

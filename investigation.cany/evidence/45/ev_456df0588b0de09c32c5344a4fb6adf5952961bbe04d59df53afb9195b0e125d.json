@@ -1,0 +1,245 @@
+{
+  "id": "ev_456df0588b0de09c32c5344a4fb6adf5952961bbe04d59df53afb9195b0e125d",
+  "subject": {
+    "kind": "folder",
+    "name": "Today CN"
+  },
+  "operation": "app_folder_explain",
+  "params": {
+    "max_depth": 4,
+    "max_entries": 4000,
+    "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN"
+  },
+  "result": {
+    "bundle": null,
+    "candidates": [
+      {
+        "markers": [
+          {
+            "count": 1,
+            "marker": "app_asar",
+            "means": "the packed web app Electron loads",
+            "paths": [
+              "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar"
+            ],
+            "weight": "strong"
+          },
+          {
+            "count": 2,
+            "marker": "asar",
+            "means": "a packed web app in Electron's archive format",
+            "paths": [
+              "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar",
+              "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar"
+            ],
+            "weight": "medium"
+          }
+        ],
+        "next": [
+          {
+            "args": {
+              "input_path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\app.asar"
+            },
+            "tool": "js_app_map",
+            "why": "map the app's JavaScript, IPC and routes"
+          },
+          {
+            "args": {
+              "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\app.asar"
+            },
+            "tool": "core_archive_show",
+            "why": "list what's in the packed app"
+          }
+        ],
+        "runtime": "electron",
+        "score": 8,
+        "secondary": false,
+        "strength": "strong",
+        "title": "Electron (a web app in a desktop shell)"
+      },
+      {
+        "markers": [
+          {
+            "count": 2,
+            "marker": "assembly_exe",
+            "means": "a file whose PE header declares .NET code",
+            "paths": [
+              "TodayUpdateUI.exe",
+              "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayUpdateUI.exe"
+            ],
+            "weight": "strong"
+          }
+        ],
+        "next": [
+          {
+            "args": {
+              "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayUpdateUI.exe"
+            },
+            "tool": "managed_assembly_show",
+            "why": "what .NET it targets and what it depends on"
+          }
+        ],
+        "runtime": "dotnet",
+        "score": 5,
+        "secondary": false,
+        "strength": "strong",
+        "title": ".NET (C# and similar languages)"
+      },
+      {
+        "markers": [
+          {
+            "count": 1,
+            "marker": "modules",
+            "means": "JavaScript packages",
+            "paths": [
+              "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked/node_modules"
+            ],
+            "weight": "medium"
+          }
+        ],
+        "next": [
+          {
+            "args": {
+              "input_path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN"
+            },
+            "tool": "js_app_map",
+            "why": "map the app's JavaScript, IPC and routes"
+          }
+        ],
+        "runtime": "node",
+        "score": 3,
+        "secondary": true,
+        "strength": "medium",
+        "title": "Node.js (JavaScript run outside a browser)"
+      },
+      {
+        "markers": [
+          {
+            "count": 11,
+            "marker": "program",
+            "means": "a program in a machine's own code",
+            "paths": [
+              "TodayCN.exe",
+              "TodayUpdateHost.exe",
+              "TodayUpdateUI.exe",
+              "Uninstall TodayCN.exe",
+              "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayCN.exe"
+            ],
+            "weight": "weak"
+          }
+        ],
+        "next": [
+          {
+            "args": {
+              "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayCN.exe"
+            },
+            "tool": "core_target_triage",
+            "why": "what the program is and what it does"
+          },
+          {
+            "args": {
+              "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayCN.exe"
+            },
+            "tool": "native_rust_binary_show",
+            "why": "whether it was written in Rust"
+          }
+        ],
+        "runtime": "native",
+        "score": 1,
+        "secondary": true,
+        "strength": "weak",
+        "title": "Native code (no bigger runtime recognised for this)"
+      }
+    ],
+    "folder": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN",
+    "game": null,
+    "next_steps": [
+      {
+        "args": {
+          "input_path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\app.asar"
+        },
+        "tool": "js_app_map",
+        "why": "map the app's JavaScript, IPC and routes"
+      },
+      {
+        "args": {
+          "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\app.asar"
+        },
+        "tool": "core_archive_show",
+        "why": "list what's in the packed app"
+      },
+      {
+        "args": {
+          "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayUpdateUI.exe"
+        },
+        "tool": "managed_assembly_show",
+        "why": "what .NET it targets and what it depends on"
+      },
+      {
+        "args": {
+          "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayCN.exe"
+        },
+        "tool": "core_target_triage",
+        "why": "what the program is and what it does"
+      },
+      {
+        "args": {
+          "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayCN.exe"
+        },
+        "tool": "native_rust_binary_show",
+        "why": "whether it was written in Rust"
+      }
+    ],
+    "walk": {
+      "bytes_read": 781232,
+      "capped": true,
+      "entries": 55,
+      "files_looked_inside": 18,
+      "folders": 11,
+      "folders_not_walked": [
+        "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked/node_modules"
+      ],
+      "links_not_followed": 0,
+      "max_depth": 4,
+      "max_entries": 4000
+    }
+  },
+  "summary": "Today CN: looks built on Electron (a web app in a desktop shell); .NET (C# and similar languages).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "presence_not_proof",
+      "message": "A file being in the folder doesn't prove the app runs it: it may be unused, left over from an update, or there for another reason. Nothing was started, so these are inferences."
+    },
+    {
+      "code": "small_reads_only",
+      "message": "Only names, the ends of some files and the start of the main programs were read. The app's contents weren't unpacked or analysed; next_steps says what to run for that."
+    },
+    {
+      "code": "walk_capped",
+      "message": "max_entries (4000) or max_depth (4) stopped the walk, so what's further in wasn't seen. Raise them to see more."
+    },
+    {
+      "code": "folders_counted_not_walked",
+      "message": "1 folder(s) of packages were noted but not walked: versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked/node_modules."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 55
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ev_be0955ec7993cd0820bbe2173b00b198bdcabcd01876aa0687deaaa29d13d118",
+  "subject": {
+    "kind": "asar",
+    "sha256": "b251ea432340e8ec5ee6fd28222910e23d56427a4eb23e4e2846888d6d40c4ee",
+    "name": "app.asar"
+  },
+  "operation": "core_archive_extract",
+  "params": {
+    "max_bytes": 4294967296,
+    "max_files": 100000,
+    "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\app.asar"
+  },
+  "result": {
+    "bytes_written": 46303579,
+    "contradictions": [],
+    "files_written": 1896,
+    "output_directory": "C:\\Users\\28446\\AppData\\Local\\Temp\\craft-anything-extract-be040eb73a51abf6",
+    "skipped": []
+  },
+  "summary": "Extracted 1896 files (46303579 bytes) from app.asar into C:\\Users\\28446\\AppData\\Local\\Temp\\craft-anything-extract-be040eb73a51abf6.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "nested_not_extracted",
+      "message": "Archives inside the archive are written as files, not unpacked; run core_archive_extract on them."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1896,
+    "total": 1896
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "C:\\Users\\28446\\AppData\\Local\\Temp\\craft-anything-extract-be040eb73a51abf6",
+      "label": "output folder"
+    }
+  ],
+  "links": []
+}

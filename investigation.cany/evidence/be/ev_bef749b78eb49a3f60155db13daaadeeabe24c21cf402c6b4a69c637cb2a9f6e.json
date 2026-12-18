@@ -1,0 +1,86 @@
+{
+  "id": "ev_bef749b78eb49a3f60155db13daaadeeabe24c21cf402c6b4a69c637cb2a9f6e",
+  "subject": {
+    "kind": "asar",
+    "sha256": "b251ea432340e8ec5ee6fd28222910e23d56427a4eb23e4e2846888d6d40c4ee",
+    "name": "app.asar"
+  },
+  "operation": "core_evidence_browse",
+  "params": {
+    "show": {
+      "field_names": true,
+      "kind": "rows",
+      "limit": 50,
+      "list": "routes"
+    },
+    "source": {
+      "evidence_id": "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8",
+      "kind": "saved"
+    }
+  },
+  "result": {
+    "coverage": {
+      "at_end": true,
+      "examined": 3,
+      "next_offset": null,
+      "status": "page",
+      "total": 3
+    },
+    "from_evidence": "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8",
+    "from_tool": "js_app_map",
+    "shown": {
+      "field_names": [
+        "line",
+        "method",
+        "module",
+        "path",
+        "source"
+      ],
+      "items": [
+        {
+          "line": 228107,
+          "method": null,
+          "module": "dist/app/app/index.js",
+          "path": "/media",
+          "source": "router-config"
+        },
+        {
+          "line": 228112,
+          "method": null,
+          "module": "dist/app/app/index.js",
+          "path": "/run/media",
+          "source": "router-config"
+        },
+        {
+          "line": 228117,
+          "method": null,
+          "module": "dist/app/app/index.js",
+          "path": "/mnt",
+          "source": "router-config"
+        }
+      ],
+      "list": "routes",
+      "offset": 0,
+      "total": 3
+    }
+  },
+  "summary": "Part of js_app_map evidence (page).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [],
+  "links": [
+    "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+  ]
+}

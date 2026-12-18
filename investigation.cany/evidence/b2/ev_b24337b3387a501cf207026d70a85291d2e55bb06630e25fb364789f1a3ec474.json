@@ -1,0 +1,45 @@
+{
+  "id": "ev_b24337b3387a501cf207026d70a85291d2e55bb06630e25fb364789f1a3ec474",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140004210"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x140004210",
+    "function": "FUN_140004210",
+    "pseudo_code": "\r\nbool FUN_140004210(void)\r\n\r\n{\r\n  int iVar1;\r\n  DWORD DVar2;\r\n  HANDLE hObject;\r\n  \r\n  iVar1 = FUN_140001070(&DAT_14007c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130,L\".today-update.lock\");\r\n  if (iVar1 < 0) {\r\n    SetLastError(0xce);\r\n    return true;\r\n  }\r\n  hObject = CreateFileW((LPCWSTR)&DAT_14007c180,0x80000000,7,(LPSECURITY_ATTRIBUTES)0x0,3,0x200000,\r\n                        (HANDLE)0x0);\r\n  if (hObject != (HANDLE)0xffffffffffffffff) {\r\n    CloseHandle(hObject);\r\n    return false;\r\n  }\r\n  DVar2 = GetLastError();\r\n  return DVar2 != 2;\r\n}\r\n\r\n",
+    "signature": "bool FUN_140004210(void);"
+  },
+  "summary": "Pseudo-C for FUN_140004210 from the Deep engine (23 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140004210"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

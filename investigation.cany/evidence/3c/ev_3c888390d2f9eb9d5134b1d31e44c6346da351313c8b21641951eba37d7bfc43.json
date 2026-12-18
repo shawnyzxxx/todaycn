@@ -1,0 +1,42 @@
+{
+  "id": "ev_3c888390d2f9eb9d5134b1d31e44c6346da351313c8b21641951eba37d7bfc43",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_bytes_show",
+  "params": {
+    "address": "0x140013d70",
+    "length": 32
+  },
+  "result": {
+    "address": "0x140013d70",
+    "ascii": "d...................d...........",
+    "file_offset": 77168,
+    "hex": "64000000fa000000f4010000e80300000000000064000000c800000090010000",
+    "length": 32
+  },
+  "summary": "32 bytes at 0x140013d70.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 32,
+    "total": 32
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140013d70"
+    }
+  ],
+  "links": []
+}

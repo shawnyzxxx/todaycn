@@ -1,0 +1,27 @@
+[package]
+name = "todaycn"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.28"
+egui = "0.28"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+png = "0.17"
+ureq = { version = "2", default-features = false, features = ["native-tls", "json"] }
+# TASK-11 方案 A（ADR-0017）：离屏渲染零窗口截图直接依赖。
+# 四个包均在既有 Cargo.lock 传递树中（eframe 已引用），零新增下载。
+egui_glow = "0.28"
+glutin = "0.31"
+glutin-winit = "0.4"
+winit = "0.29"
+glow = "0.13"
+# glutin 0.31 使用 raw-window-handle 0.5 接口取 HWND（winit 0.29 同时实现 0.5/0.6 两版 trait）。
+rwh_05 = { package = "raw-window-handle", version = "0.5", features = ["std"] }
+winreg = "0.56.0"
+tray-icon = "0.19"
+chrono = "0.4"
+
+[profile.release]
+opt-level = 2

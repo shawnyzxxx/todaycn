@@ -1,0 +1,84 @@
+{
+  "revision": 7,
+  "brief": {
+    "question": "What does TodayCN.exe do, and how do I rebuild its core features as a private, local-first Windows desktop app whose data stays on the machine and whose model calls go to a third-party API the user configures?",
+    "purpose": "The person wants their own rebuild of this app: same core features, local data, pluggable third-party model API.",
+    "targets": [
+      "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\TodayCN.exe"
+    ],
+    "constraints": [
+      "Rust + eframe/egui desktop app in app/",
+      "no running dev servers",
+      "data stored locally",
+      "third-party API for the model",
+      "deep mode: decompile before estimating"
+    ],
+    "done_when": "A working eframe/egui app in app/ that reproduces the original's core features with a MECHANICS.md and mechanics.json backed by decompiled evidence, plus a --screenshot option."
+  },
+  "plan": [
+    {
+      "title": "Open the program and list its strings",
+      "status": "done",
+      "why": "found the app's own words, features and settings"
+    },
+    {
+      "title": "Read the code behind the main features",
+      "status": "done",
+      "why": "asar extracted, Next.js pages and strings mined, layout read by OCR"
+    },
+    {
+      "title": "Write MECHANICS.md and mechanics.json",
+      "status": "done",
+      "why": "the sheet the rebuild is written from"
+    },
+    {
+      "title": "Build the egui app in app/",
+      "status": "done",
+      "why": "the deliverable"
+    },
+    {
+      "title": "Add --screenshot and verify it saves a picture",
+      "status": "done",
+      "why": "verified exit 0, non-blank 1216x808 PNG, three runs"
+    },
+    {
+      "title": "Build until it succeeds and check the result",
+      "status": "done",
+      "why": "clean build, no warnings"
+    }
+  ],
+  "hypotheses": [],
+  "findings": [
+    {
+      "id": "fnd_1",
+      "statement": "TodayCN.exe is an Electron shell (Chromium window titled \"Today\", app.asar package today-desktop-cn 1.29.1) whose UI is a Next.js web app shipped in resources/web-runtimes/prod.asar (5148 files). Its features are a chat companion with profile/diary, briefing, memory and scheduled tasks; data and model calls go through a server, so a private rebuild must replace that with local storage plus a user-configured third-party API.",
+      "evidence_ids": [
+        "ev_3fce431d8608f4d165fae3fc0ac7fb9e7ba7ae266988a9c84a0662b4a2959d98",
+        "ev_be0955ec7993cd0820bbe2173b00b198bdcabcd01876aa0687deaaa29d13d118",
+        "ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522",
+        "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_2",
+      "statement": "The original window is 1195x799 px, titled \"Today\", product name \"Today\": a three-column layout with a conversation rail (separator at x=594), a right detail panel with tabs 任务 / 记忆 / profile name, task cards carrying a \"每天 14:36\" schedule badge and an on/off switch, and a \"+ 灵感\" composer button. Sampled colours: page #f5f5f5, rail #fbfbfa, cards #ffffff, accent #2069cc, muted #8c928e.",
+      "evidence_ids": [
+        "ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a",
+        "ev_cd55ccfaef1dd04ae3067ed7fbb56298b797e3dc91ca6feb2344ab0b8d07aedf"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_3",
+      "statement": "The rebuild in app/ (Rust + eframe/egui) compiles with no warnings and reproduces the three-column layout, tabs, task cards with schedule and switch, memory list, profile page, composer and inspiration chips in Chinese. `--screenshot out.png` opens unfocused, draws, saves a 1216x808 PNG and exits 0; verified non-blank by pixel scan and OCR, and repeated three times successfully. Data lives in one local JSON file; the model call is a POST to a user-set OpenAI-compatible {base_url}/chat/completions with a Bearer key.",
+      "evidence_ids": [
+        "ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a",
+        "ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "handoff": "DONE. app/ builds clean and --screenshot works (verified 3x, non-blank 1216x808 PNG, exit 0).\n\nBuilt: app/src/main.rs (UI: three columns, tabs 任务/记忆/profile, task cards with schedule + switch, memory list, profile page, composer, 灵感 chips, settings window for base_url/key/model), app/src/store.rs (all data in one local JSON beside the exe), app/src/api.rs (POST {base_url}/chat/completions, Bearer key, off-thread), app/MECHANICS.md, app/mechanics.json.\n\nTOOLCHAIN TRAPS (important for the next agent):\n- Rust is installed via Tsinghua mirror, gnu toolchain. cargo is at C:\\Users\\28446\\.cargo\\bin\\cargo.exe — invoke it with the FULL path. `set PATH=...&cargo build` fails with \"command line too long\" because the inherited PATH is enormous.\n- The rust-mingw component ships an INCOMPLETE MinGW (no as.exe/cc1.exe, and re-adding the component does not fix it). A full winlibs MinGW was extracted to C:\\mingw64winlibs\\mingw64\\bin and app/.cargo/config.toml pins it as linker/ar with a minimal [env] PATH. Do not delete that folder or those config keys.\n- crtbegin.o/crtend.o were hand-made as 20-byte empty COFF objects in the toolchain's self-contained dir.\n- GitHub is unreachable; use mirror.nju.edu.cn for GitHub releases, and the tuna sparse index for crates (already in config.toml).\n- Console is GBK: write output to files and read with build_file_read. `build_command_run` exit codes can be stale — use shoot.cmd (start /wait) to get a true exit code because a bare `cmd& echo %ERRORLEVEL%` reports the echo's.\n- A standalone .ps1 with a path argument works; passing absolute paths with spaces to `powershell -File` can mangle them, so hardcode paths inside scripts.\n\nSCREENSHOT MECHANICS: capture happens INSIDE App::update (looking for egui::Event::Screenshot), not on a background thread — a thread missed the event. After 120 frames it sends ViewportCommand::Screenshot, retries up to 60 times, 30 s deadline.\n\nREMAINING KNOWN GAPS (real but non-blocking): the task scheduler is calendar-suggestive only (the \"每天 14:36\" badge is decrypted/estimated, no real timer fires tasks); there is no 日记 page yet; the chat thread is one conversation, no thread list; layout is estimated from one screenshot so it is close but not pixel-exact. mechanics.json marks estimates with \"estimated\": true where applicable.",
+  "updated": "2026-12-07T16:44:45Z"
+}

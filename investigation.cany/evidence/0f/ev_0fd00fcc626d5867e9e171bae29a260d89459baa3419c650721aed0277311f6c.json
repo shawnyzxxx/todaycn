@@ -1,0 +1,72 @@
+{
+  "id": "ev_0fd00fcc626d5867e9e171bae29a260d89459baa3419c650721aed0277311f6c",
+  "subject": {
+    "kind": "text",
+    "sha256": "fcdc0be01bc0b5514da54a2721d7a8233e6712807b67c57a18a9ab7d800bcf03",
+    "name": "main.rs"
+  },
+  "operation": "native_bytes_find",
+  "params": {
+    "encoding": "utf8",
+    "limit": 50,
+    "offset": 0,
+    "path": "C:\\Users\\28446\\Documents\\Craft Anything\\todaycn\\app\\src\\main.rs",
+    "pattern": null,
+    "text": "now_parts"
+  },
+  "result": {
+    "file_size": 38862,
+    "limit": 50,
+    "match_cap_reached": false,
+    "matches": [
+      {
+        "bytes": "6e6f775f7061727473",
+        "file_offset": 36509,
+        "file_offset_hex": "0x8e9d",
+        "length": 9,
+        "matched": "utf8"
+      }
+    ],
+    "native_container": null,
+    "offset": 0,
+    "path": "C:\\Users\\28446\\Documents\\Craft Anything\\todaycn\\app\\src\\main.rs",
+    "searched_for": [
+      {
+        "kind": "utf8",
+        "length": 9
+      }
+    ],
+    "total_matches": 1
+  },
+  "summary": "1 match(es) for utf8 in main.rs; showing 1 from #0.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "file_bytes_only",
+      "message": "The file's bytes are searched as stored: compressed, encrypted or packed regions and data built at run time are not seen, so no match is not proof of absence."
+    },
+    {
+      "code": "no_addresses",
+      "message": "This file is not a readable ELF, PE or Mach-O program, so matches carry file offsets only."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "file_offset",
+      "value": "0x8e9d"
+    }
+  ],
+  "links": []
+}

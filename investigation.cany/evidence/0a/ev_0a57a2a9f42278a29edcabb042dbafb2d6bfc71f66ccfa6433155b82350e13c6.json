@@ -1,0 +1,48 @@
+{
+  "id": "ev_0a57a2a9f42278a29edcabb042dbafb2d6bfc71f66ccfa6433155b82350e13c6",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_xrefs_list",
+  "params": {
+    "address": "0x14001393c",
+    "limit": 200,
+    "offset": 0
+  },
+  "result": {
+    "address": "0x14001393c",
+    "name": null,
+    "references_from": [],
+    "references_to": [],
+    "total_to": 0
+  },
+  "summary": "0x14001393c is referenced from 0 places and refers to 0.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "static_references",
+      "message": "references made through computed pointers at run time are not seen"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14001393c"
+    }
+  ],
+  "links": []
+}

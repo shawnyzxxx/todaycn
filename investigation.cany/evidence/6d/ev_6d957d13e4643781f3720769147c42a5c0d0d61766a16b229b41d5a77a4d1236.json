@@ -1,0 +1,53 @@
+{
+  "id": "ev_6d957d13e4643781f3720769147c42a5c0d0d61766a16b229b41d5a77a4d1236",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_data_show",
+  "params": {
+    "address": "0x140013d00",
+    "type": "pointer"
+  },
+  "result": {
+    "address": "0x140013d00",
+    "name": null,
+    "references_to": 0,
+    "section": ".rdata",
+    "type": "pointer",
+    "value": {
+      "target": {
+        "address": "0x1400138c8",
+        "points_to": "string",
+        "text": "ffmpeg.dll"
+      },
+      "value": "0x1400138c8"
+    }
+  },
+  "summary": "0x140013d00 looks like pointer.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "no_type_recovery",
+      "message": "the clean-room engine doesn't recover declared types; this reads the bytes and infers what they look like"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140013d00"
+    }
+  ],
+  "links": []
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ev_dc9a0e769c639fd94f96929a6feeb67015e7ff13fd47b51e898b5650c59ef788",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140002550"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x140002550",
+    "function": "FUN_140002550",
+    "pseudo_code": "\r\n/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\r\n\r\nundefined8 FUN_140002550(undefined8 *param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  DWORD DVar2;\r\n  size_t sVar3;\r\n  longlong lVar4;\r\n  uint uVar5;\r\n  ulonglong uVar6;\r\n  longlong lVar7;\r\n  WCHAR *pWVar8;\r\n  WCHAR *pWVar9;\r\n  undefined1 auStackY_f8 [32];\r\n  WCHAR local_c8 [40];\r\n  undefined1 local_78 [96];\r\n  ulonglong local_18;\r\n  \r\n  local_18 = DAT_14001c040 ^ (ulonglong)auStackY_f8;\r\n  if (param_1 != (undefined8 *)0x0) {\r\n    *param_1 = 0;\r\n  }\r\n  if (DAT_14002c130 == 0) goto LAB_1400027c3;\r\n  local_c8[0] = L'\\0';\r\n  local_c8[0x19] = L'\\0';\r\n  local_c8[0x1a] = L'\\0';\r\n  local_c8[0x1b] = L'\\0';\r\n  local_c8[0x1c] = L'\\0';\r\n  local_c8[0x1d] = 0;\r\n  local_c8[1] = L'\\0';\r\n  local_c8[2] = L'\\0';\r\n  local_c8[3] = L'\\0';\r\n  local_c8[4] = L'\\0';\r\n  local_c8[5] = L'\\0';\r\n  local_c8[6] = L'\\0';\r\n  local_c8[7] = L'\\0';\r\n  local_c8[8] = L'\\0';\r\n  local_c8[9] = L'\\0';\r\n  local_c8[10] = L'\\0';\r\n  local_c8[0xb] = L'\\0';\r\n  local_c8[0xc] = L'\\0';\r\n  local_c8[0xd] = L'\\0';\r\n  local_c8[0xe] = L'\\0';\r\n  local_c8[0xf] = L'\\0';\r\n  local_c8[0x10] = L'\\0';\r\n  local_c8[0x11] = L'\\0';\r\n  local_c8[0x12] = L'\\0';\r\n  local_c8[0x13] = L'\\0';\r\n  local_c8[0x14] = L'\\0';\r\n  local_c8[0x15] = L'\\0';\r\n  local_c8[0x16] = L'\\0';\r\n  local_c8[0x17] = L'\\0';\r\n  local_c8[0x18] = L'\\0';\r\n  local_c8[0x1e] = L'\\0';\r\n  local_c8[0x1f] = L'\\0';\r\n  local_c8[0x20] = L'\\0';\r\n  local_c8[0x21] = 0;\r\n  local_c8[0x22] = L'\\0';\r\n  local_c8[0x23] = L'\\0';\r\n  local_c8[0x24] = L'\\0';\r\n  local_c8[0x25] = L'\\0';\r\n  iVar1 = FUN_140001070(&DAT_14003c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130);\r\n  if (iVar1 < 0) {\r\nLAB_1400027b8:\r\n    DVar2 = 0xce;\r\n  }\r\n  else {\r\n    DVar2 = GetFileAttributesW((LPCWSTR)&DAT_14003c180);\r\n    if (DVar2 == 0xffffffff) goto LAB_1400027c3;\r\n    if ((DVar2 & 0x410) == 0x10) {\r\n      pWVar9 = &DAT_14002c130;\r\n      iVar1 = FUN_140001070(local_78,0x30,L\"%ls.ini\",&DAT_14002c130);\r\n      if (iVar1 < 0) goto LAB_1400027c3;\r\n      iVar1 = FUN_140001070(&DAT_14005c180,0x8000,L\"%ls\\\\%ls\",&DAT_14003c180);\r\n      if (iVar1 < 0) goto LAB_1400027b8;\r\n      DVar2 = GetFileAttributesW((LPCWSTR)&DAT_14005c180);\r\n      if (DVar2 == 0xffffffff) goto LAB_1400027c3;\r\n      if ((DVar2 & 0x410) == 0) {\r\n        GetPrivateProfileStringW(L\"update\",L\"previous\",L\"\",local_c8,0x26,(LPCWSTR)&DAT_14005c180);\r\n        sVar3 = wcslen(local_c8);\r\n        if (sVar3 == 0x24) {\r\n          uVar6 = 0;\r\n          do {\r\n            uVar5 = (uint)uVar6;\r\n            if ((uVar5 < 0x18) && ((0x842100U >> (uVar5 & 0x1f) & 1) != 0)) {\r\n              if (local_c8[uVar6] != L'-') goto LAB_1400027c3;\r\n            }\r\n            else if ((9 < (ushort)(local_c8[uVar6] + L'￐')) &&\r\n                    (5 < (ushort)(local_c8[uVar6] + L'ﾟ'))) goto LAB_1400027c3;\r\n            uVar6 = (ulonglong)(uVar5 + 1);\r\n          } while (uVar5 + 1 < 0x24);\r\n          iVar1 = _wcsicmp(local_c8,&DAT_14002c130);\r\n          if (((iVar1 != 0) && (iVar1 = FUN_140005bd0(local_c8), iVar1 != 0)) &&\r\n             (iVar1 = FUN_140002a90(local_c8), iVar1 != 0)) {\r\n            lVar7 = 0x7ffffffe;\r\n            pWVar8 = local_c8;\r\n            lVar4 = 0x25;\r\n            do {\r\n              if ((lVar7 == 0) || (*pWVar8 == L'\\0')) break;\r\n              *pWVar9 = *pWVar8;\r\n              pWVar8 = pWVar8 + 1;\r\n              pWVar9 = pWVar9 + 1;\r\n              lVar7 = lVar7 + -1;\r\n              lVar4 = lVar4 + -1;\r\n            } while (lVar4 != 0);\r\n            pWVar8 = pWVar9 + -1;\r\n            if (lVar4 != 0) {\r\n              pWVar8 = pWVar9;\r\n            }\r\n            *pWVar8 = L'\\0';\r\n            if (param_1 == (undefined8 *)0x0) {\r\n              return 1;\r\n            }\r\n            *param_1 = \"previous_journal\";\r\n            return 1;\r\n          }\r\n        }\r\n        goto LAB_1400027c3;\r\n      }\r\n    }\r\n    DVar2 = 0xd;\r\n  }\r\n  SetLastError(DVar2);\r\nLAB_1400027c3:\r\n  iVar1 = FUN_140004e00(1);\r\n  if (iVar1 != 0) {\r\n    if (param_1 == (undefined8 *)0x0) {\r\n      return 1;\r\n    }\r\n    *param_1 = \"versions_verified_scan\";\r\n    return 1;\r\n  }\r\n  if ((param_2 != 0) && (iVar1 = FUN_140004e00(0), iVar1 != 0)) {\r\n    if (param_1 == (undefined8 *)0x0) {\r\n      return 1;\r\n    }\r\n    *param_1 = \"versions_payload_scan\";\r\n    return 1;\r\n  }\r\n  iVar1 = FUN_140001070(&DAT_14002c180,0x8000,L\"%ls\\\\%ls\",&DAT_14001c130);\r\n  if (iVar1 < 0) {\r\n    DVar2 = 0xce;\r\n  }\r\n  else {\r\n    DVar2 = GetFileAttributesW((LPCWSTR)&DAT_14002c180);\r\n    if (DVar2 == 0xffffffff) {\r\n      return 0;\r\n    }\r\n    if ((DVar2 & 0x410) == 0) {\r\n      DAT_14002c130 = 0;\r\n      if (param_1 == (undefined8 *)0x0) {\r\n        DAT_14002c130 = 0;\r\n        return 1;\r\n      }\r\n      *param_1 = \"legacy_fallback\";\r\n      return 1;\r\n    }\r\n    DVar2 = 0xd;\r\n  }\r\n  SetLastError(DVar2);\r\n  return 0;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_140002550(undefined8 *param_1,int param_2);"
+  },
+  "summary": "Pseudo-C for FUN_140002550 from the Deep engine (165 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140002550"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

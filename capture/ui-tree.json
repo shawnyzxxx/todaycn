@@ -1,0 +1,166 @@
+{
+  "nodes": [
+    {
+      "class": "Chrome_WidgetWin_1",
+      "depth": 0,
+      "frame": {
+        "h": 808,
+        "w": 1216,
+        "x": 352,
+        "y": 120
+      },
+      "role": "Window",
+      "title": "Today"
+    },
+    {
+      "class": "Intermediate D3D Window",
+      "depth": 1,
+      "enabled": false,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "RootView",
+      "depth": 1,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane",
+      "title": "Today"
+    },
+    {
+      "class": "NonClientView",
+      "depth": 2,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "WinFrameView",
+      "depth": 3,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "WinCaptionButtonContainer",
+      "depth": 4,
+      "frame": {
+        "h": 31,
+        "w": 137,
+        "x": 1423,
+        "y": 121
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "WinCaptionButton",
+      "depth": 5,
+      "frame": {
+        "h": 31,
+        "w": 45,
+        "x": 1423,
+        "y": 121
+      },
+      "role": "Button",
+      "title": "最小化"
+    },
+    {
+      "class": "WinCaptionButton",
+      "depth": 5,
+      "frame": {
+        "h": 31,
+        "w": 46,
+        "x": 1468,
+        "y": 121
+      },
+      "role": "Button",
+      "title": "最大化"
+    },
+    {
+      "class": "WinCaptionButton",
+      "depth": 5,
+      "frame": {
+        "h": 31,
+        "w": 46,
+        "x": 1514,
+        "y": 121
+      },
+      "role": "Button",
+      "title": "关闭"
+    },
+    {
+      "class": "ClientView",
+      "depth": 4,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "View",
+      "depth": 5,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "View",
+      "depth": 6,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "View",
+      "depth": 7,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    },
+    {
+      "class": "View",
+      "depth": 7,
+      "frame": {
+        "h": 800,
+        "w": 1200,
+        "x": 360,
+        "y": 120
+      },
+      "role": "Pane"
+    }
+  ],
+  "truncated": false,
+  "windows": 1
+}

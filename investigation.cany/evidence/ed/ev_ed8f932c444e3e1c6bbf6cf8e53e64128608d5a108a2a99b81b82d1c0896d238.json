@@ -1,0 +1,371 @@
+{
+  "id": "ev_ed8f932c444e3e1c6bbf6cf8e53e64128608d5a108a2a99b81b82d1c0896d238",
+  "subject": {
+    "kind": "asar",
+    "sha256": "b251ea432340e8ec5ee6fd28222910e23d56427a4eb23e4e2846888d6d40c4ee",
+    "name": "app.asar"
+  },
+  "operation": "core_evidence_browse",
+  "params": {
+    "show": {
+      "field_names": true,
+      "kind": "rows",
+      "limit": 40,
+      "list": "windows"
+    },
+    "source": {
+      "evidence_id": "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8",
+      "kind": "saved"
+    }
+  },
+  "result": {
+    "coverage": {
+      "at_end": true,
+      "examined": 16,
+      "next_offset": null,
+      "status": "page",
+      "total": 16
+    },
+    "from_evidence": "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8",
+    "from_tool": "js_app_map",
+    "shown": {
+      "field_names": [
+        "binding",
+        "class",
+        "findings",
+        "line",
+        "loads",
+        "module",
+        "options_from",
+        "preload",
+        "preload_as_written",
+        "web_preferences"
+      ],
+      "items": [
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 274073,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 274168,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 274385,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 274767,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 274928,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "devTools": false,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "loadingView",
+          "class": "WebContentsView",
+          "findings": [],
+          "line": 275234,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "backgroundThrottling": "dynamic",
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "transparent": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "view",
+          "class": "WebContentsView",
+          "findings": [
+            "webPreferences are computed at run time; their values could not be read statically"
+          ],
+          "line": 276407,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "webPreferences": "dynamic"
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [
+            "webPreferences are computed at run time; their values could not be read statically"
+          ],
+          "line": 276419,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "webPreferences": "dynamic"
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 277484,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "sandbox": true,
+            "session": "dynamic",
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "this.view",
+          "class": "WebContentsView",
+          "findings": [
+            "webPreferences are computed at run time; their values could not be read statically"
+          ],
+          "line": 279774,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "webPreferences": "dynamic"
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 282088,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "sandbox": true,
+            "session": "dynamic",
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 283192,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "backgroundThrottling": false,
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "today-desktop-meeting-reminder-menu",
+            "sandbox": true,
+            "spellcheck": false,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 283705,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "backgroundThrottling": false,
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "today-desktop-meeting-reminder",
+            "sandbox": true,
+            "spellcheck": false,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 284219,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 284452,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        },
+        {
+          "binding": "window",
+          "class": "BrowserWindow",
+          "findings": [],
+          "line": 290378,
+          "loads": [],
+          "module": "dist/app/app/index.js",
+          "options_from": null,
+          "preload": null,
+          "preload_as_written": null,
+          "web_preferences": {
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "partition": "dynamic",
+            "sandbox": true,
+            "spellcheck": false,
+            "webSecurity": true,
+            "webviewTag": false
+          }
+        }
+      ],
+      "list": "windows",
+      "offset": 0,
+      "total": 16
+    }
+  },
+  "summary": "Part of js_app_map evidence (page).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 16,
+    "total": 16
+  },
+  "locations": [],
+  "links": [
+    "ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ev_2d8ec58ebc7008ab7be74ae7589fa659181b4deb7a0ff450ce2312109cbb3919",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_find",
+  "params": {
+    "address": "0x140013d18"
+  },
+  "result": {
+    "address": "0x140013d18",
+    "function": null,
+    "reason": "not in executable code"
+  },
+  "summary": "0x140013d18 isn't inside a known function.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "not_found",
+      "message": "the address may be in code the engine didn't discover (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140013d18"
+    }
+  ],
+  "links": []
+}

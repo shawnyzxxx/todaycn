@@ -1,0 +1,42 @@
+{
+  "id": "ev_37fb3d88a4d5148ebc0b1135cb9409bcaed30e4a4074e309e2e6b7d0ea6b6023",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": true,
+    "limit": 80,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "user-data-dir|window-size|always-on|disable-|enable-|no-sandbox|preload|js-flags|remote-debug"
+  },
+  "result": {
+    "matches": [],
+    "total": 0
+  },
+  "summary": "0 strings match \"user-data-dir|window-size|always-on|disable-|enable-|no-sandbox|preload|js-flags|remote-debug\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [],
+  "links": []
+}

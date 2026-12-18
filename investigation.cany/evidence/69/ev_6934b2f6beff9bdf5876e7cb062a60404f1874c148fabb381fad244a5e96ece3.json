@@ -1,0 +1,45 @@
+{
+  "id": "ev_6934b2f6beff9bdf5876e7cb062a60404f1874c148fabb381fad244a5e96ece3",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14000b550"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14000b550",
+    "function": "FUN_14000b550",
+    "pseudo_code": "\r\nundefined8 FUN_14000b550(wchar_t *param_1)\r\n\r\n{\r\n  int iVar1;\r\n  LPWSTR lpCmdLine;\r\n  LPWSTR *hMem;\r\n  int local_res10 [6];\r\n  \r\n  iVar1 = wcsncmp(param_1,L\"--today-startup-dialog-report\",0x1d);\r\n  if (((iVar1 == 0) && ((ushort)param_1[0x1d] < 0x21)) &&\r\n     ((0x100000201U >> ((ulonglong)(ushort)param_1[0x1d] & 0x3f) & 1) != 0)) {\r\n    lpCmdLine = GetCommandLineW();\r\n    hMem = CommandLineToArgvW(lpCmdLine,local_res10);\r\n    if (hMem != (LPWSTR *)0x0) {\r\n      FUN_14000ae80(local_res10[0],hMem);\r\n      LocalFree(hMem);\r\n    }\r\n    return 1;\r\n  }\r\n  return 0;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_14000b550(wchar_t *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_14000b550 from the Deep engine (23 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14000b550"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

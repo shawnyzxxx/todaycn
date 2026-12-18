@@ -1,0 +1,16 @@
+[source.crates-io]
+replace-with = "tuna"
+
+[source.tuna]
+registry = "sparse+https://mirrors.tuna.tsinghua.edu.cn/crates.io-index/"
+
+[net]
+git-fetch-with-cli = true
+
+[target.x86_64-pc-windows-gnu]
+linker = "C:\\mingw64winlibs\\mingw64\\bin\\x86_64-w64-mingw32-gcc.exe"
+ar = "C:\\mingw64winlibs\\mingw64\\bin\\ar.exe"
+
+[env]
+PATH = { value = "C:\\mingw64winlibs\\mingw64\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem", force = false }
+CARGO_HTTP_TIMEOUT = { value = "1800", force = false }

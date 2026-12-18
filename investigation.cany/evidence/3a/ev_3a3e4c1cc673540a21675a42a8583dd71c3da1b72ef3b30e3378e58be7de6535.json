@@ -1,0 +1,2690 @@
+{
+  "id": "ev_3a3e4c1cc673540a21675a42a8583dd71c3da1b72ef3b30e3378e58be7de6535",
+  "subject": {
+    "kind": "directory",
+    "sha256": "01ca6a790e41a6f32d22c6cc18f029bea58cda87abb055fdb8d4614c1ea32ba2",
+    "name": "Today CN"
+  },
+  "operation": "core_archive_show",
+  "params": {
+    "if_tampered": true,
+    "limit": 300,
+    "max_depth": 3,
+    "max_entries": 200000,
+    "max_total_bytes": 4294967296,
+    "offset": 0,
+    "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN"
+  },
+  "result": {
+    "by_kind": {
+      "asar": 2,
+      "binary": 346,
+      "css": 124,
+      "directory": 1041,
+      "gif": 2,
+      "html": 25,
+      "javascript": 4914,
+      "jpeg": 5,
+      "json": 920,
+      "native-addon": 2,
+      "pdf": 1,
+      "pe": 21,
+      "png": 49,
+      "source-map": 183,
+      "svg": 112,
+      "text": 159,
+      "typescript": 410,
+      "unpacked": 2,
+      "wasm": 4,
+      "zip": 38
+    },
+    "containers": [
+      {
+        "entries": 2105,
+        "header_bytes": 490152,
+        "kind": "asar",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/",
+        "rejected_names": [],
+        "truncated": false
+      },
+      {
+        "entries": 5967,
+        "header_bytes": 1412139,
+        "kind": "asar",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/",
+        "rejected_names": [],
+        "truncated": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/-0abxRJDI4CIo6kyLvJsZpBxRFK7J2A01lwQiNZLQOsaDPSgZhusycm1v2FkgXQv.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/-HbhIideF8gUzceuced9lMq-jjS0mDJdBr6TPG5l6imOvDRz7ZcuYOEhMbt_Hu38.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/0QyYDIz64ZGBY5U6PhQoYl53VN2CiT99xOKF8gvM61iViCpYNaw1_Fk7-adK1c8p.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/1eblBR8KEedrbFw07RNPkdVIDgJiXQ4Fq0PGnZgu_CD_zwWhuuqspLxmU8sqqPGQ.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/1rVgHT4ST7EWeJkorEzCDNHTQOOii-jcMBn-OQ_ut_uYl9wDjxJjILRLtJ1Ijtp_.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/2jwBPpMz5ft-lQAJ1_QrzcawVedOBsMkjjP9zEPAy8Sc3Y6WV88yGcvxhLe2sz4Q.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/3EGXvdrpnjiTnuwtizEA4Fzrh4P4_uViM5YwRkTcQZqQG5sgf1cq4t8E-cZ7xX74.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/8ZNK0YNkGuIzJzJswtUuvpe5eg0uPmTWIlMvra2cAnBdb1JvxtHBrB-rStHqZGi5.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/8wjfDGRrxcSIjup2Y_TShsy4WwTuyp0uK924pSOjsiWqMyCQOh0P1-NI5sGAdHoQ.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/D4iHNZMZ6UAiFdsk5whdF5gXYNp3ImIN2vTUdNHyctl_5govmCyyOUTAZLdwv8qx.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/DNB1a__J2stDLkiripEootBaLlPZC7YqNxGHKzbp_3irthwaVelg_QkNX3bqMZ8I.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/DovdojEGNjn_HWEmOApwu9r6vOnRp82d7e9derSL4YQsA_RFKAUXnweY13MHzWql.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/EMNtecSa_YxnS403zXH4znUnAbEhf9VBKGiSxJm25L36zJaDh0lDgxAq7C2fBc2Q.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/EnRsEYrE_EO-4HDN6be7qPMlcHPXfSpUPD16lo5qKsUujHCsAH-Lp4fthiDffz9T.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/Hj4WZQSKiom5IB05VRDwUCDfcdFcRGkQt5eIZEndnqKRDm3Cl5NqQR87nh8Bo9yn.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/JG8AnpC-b4_u2tkiqwkuI8SicxvwYEmANhIYCW9GigE8HokwOQmwzK8zg4tI8cA9.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/LTCyLVBy4s3GjVDvyoboVDXuDgiWP685v7IBNA-Tfcms72XA47t6KQcAwiOEnxIe.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/N5uP2Sr_pQJZdWCxfYvX2dCy7r9hDK0pwFAEDl7HI38VaUDO4iBP_N_ogb2cZcXm.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/POUxGIstjQJoqEF8FCLe4j1DSNChuYJVbbNJAHvMdU7HOwhwBS9X5NN9YoG0fn6j.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/Q2s3ADsHKMkTv9D0ObZQeBbTMCGCEo0nk_8KuphJJInL5Mx4BIp7ZU7tLAkpjxcT.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/RPepV_EqjV6ig7otVakCsJC8w25WQ_bFSE8ejk8tjlhIay9nEwAxNOj8Ms3Z5wc_.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/Spq9OwDDAE_OSZZjj-HH-lbV3bUQa4jc7GVmrYcqj-D12RDvKNx5FLHTrEUi7FT3.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/Ut3oHYG640qd3wJGzBdDu5yUMO-swMeLZHkM5kJSKRK_w0XFQu_QlCjOeGJWdtAs.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/WVPik9FAK6iSrC9Dd6p6l-rVTiEj18WDOKeDLDTiv7D_KjzIflAc-XrGmwoGHyKF.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/aPgzTV4ec9ii3jYgVAKQviqPZFd2Zs8IE0hj0s3DkL7qRR48NNitrzqiFZfccefY.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/aj5tiLEiojlpFruKvPfa9DioU-OvnSYzNElmCxFo0DrCGlttip6_37-p5WcCvbnf.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/bM5mdthYckW5hK--Orcl1KppmwjpaECmNrzqWSo_87sQBN6ndoDud8Ks2s8AK0Io.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/jncAQgyb9srrNcex2XlaP5Cr9IjG6LS5QxVn7EOMeaqDBlQlnHoRt5RnABzYqxWt.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/kt7f5jYri3JUxGr-e5M0UK6pSBDkcP3cMeOQtlCy6G87AW_GHC_-MqSDLq4hm1kD.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/l-d5iZMKXvuAy3cKtmb_CZL8MB8NSLen2Q4Sy5MYX36aGaGafcpuoTEii4PaeLd0.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/s1uXLFHy7n_SmlDagS4qxA8qz3EVkv-R6JiLXrJWFxiBkjbwQUsY-m2UGAdDJH5v.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/soNGoM2lauWGGqxkh6jJyhZEOz0VQgUTix3ZeW-_mcqPIXhWR7s0s9IWPL_HwtPZ.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/uoP8vAt6w1VIGdoSsq7jwvRO24_J7xf2SVKa89gFVwYaaGfN4YRtl_9zwgLnEiUd.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/vhC272ho3Zl8k2eTsEyhO_FTqmOvENqtTuykDKwu_HaW7FxrllaB_2PEoba8_iog.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 4,
+        "entries": 4,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/xCpQ_8nGSsOMIGtlaJjOMTlwN-OXx1iOTgYEHgePkUnEtRQf5zjtOy13gfd6hLbl.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/xfWlGdfAatSBw04dk6ydkDMjgPkQH5dC9nTf9ZhU5dzVge5IJDxJdkaxEbYtJ0YI.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/yg7-z3fN9d28F76-VvBk3KJFbK6EesZX8BN9j9F8XZNXcdNXlCAjSh0qSmAouH4I.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes/prod.asar!/packages/today-widget-runtime/src/testing/tckb/zhYoJ_yx6CrZJCIgViil5gMypdMx3mZuM9IHwvEg_s_v4zZui_tqyj6KinFhRgYV.tckb!/",
+        "truncated": false,
+        "zip64": false
+      }
+    ],
+    "content_id": "inv_01ca6a790e41a6f32d22c6cc18f029bea58cda87abb055fdb8d4614c1ea32ba2",
+    "contradictions": [],
+    "entries": [
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": ".today-update-attempts",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/locales",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/installer-hash",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/tools",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/web-runtimes",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/tools/windows",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked/node_modules",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked/node_modules/@napi-rs",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar.unpacked/node_modules/@napi-rs/lzma-win32-x64-msvc",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": ".today-active",
+        "sha256": "5a896e212cb835a014795120a12cbee02d6ea8f52005129be900fa3f48f573e2",
+        "size": 37
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": ".today-host-v1",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": ".today-latest",
+        "sha256": "5a896e212cb835a014795120a12cbee02d6ea8f52005129be900fa3f48f573e2",
+        "size": 37
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": ".today-public-prepared",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": ".today-update-attempts/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce.ini",
+        "sha256": "130b5a1f6174c312eebfc55028bbb37f4d5a89def6addcd6be8866a98dd717d4",
+        "size": 515
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": ".today-update.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "TodayCN.exe",
+        "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+        "size": 160520
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "TodayUpdateHost.exe",
+        "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+        "size": 160520
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "TodayUpdateUI.exe",
+        "sha256": "9e87c83df9272ea863005bcbdb5e206899fd035d0ed995c81a6bcfdcb9c41398",
+        "size": 81160
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "Uninstall TodayCN.exe",
+        "sha256": "139280970d88d376a9ebc9fe08b56d3363cf3c9905da5808ebb0c53d3f3832e9",
+        "size": 260248
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/.today-in-use",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/LICENSE.electron.txt",
+        "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+        "size": 1096
+      },
+      {
+        "depth": 0,
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/LICENSES.chromium.html",
+        "sha256": "c971fa90cb787337e9df73773f3b43cd5621f035e53cded439bd927b3b759e0c",
+        "size": 20313960
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayCN.exe",
+        "sha256": "c3300aceeea504b4f13c18e2fc305185a451c9241ca445736a52ea499b6859f1",
+        "size": 230664
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayCN.runtime.exe",
+        "sha256": "8ef25acc3a43fc2a26170cec0ad79d98297e8fbe60285b96863f172b3470fca4",
+        "size": 239515912
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayInstallerReporter.exe",
+        "sha256": "ebdf41c553a2c0fa4a1fc6463a23ce6feae9e664229b657b0e02ca242a2ef02f",
+        "size": 125192
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayUpdateHost.exe",
+        "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+        "size": 160520
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/TodayUpdateUI.exe",
+        "sha256": "9e87c83df9272ea863005bcbdb5e206899fd035d0ed995c81a6bcfdcb9c41398",
+        "size": 81160
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/Uninstall TodayCN.exe",
+        "sha256": "139280970d88d376a9ebc9fe08b56d3363cf3c9905da5808ebb0c53d3f3832e9",
+        "size": 260248
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/chrome_100_percent.pak",
+        "sha256": "d76fe8fa3a14cd73e4c858746e2ab2d2fa6f2df38a906fa5814b50a8a895fc96",
+        "size": 119905
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/chrome_200_percent.pak",
+        "sha256": "b74ad439f3d3762657f3ba533a6af3ac63315c838ed46519891366f43d834a0e",
+        "size": 197089
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/dxcompiler.dll",
+        "role": "native-library",
+        "sha256": "4d7a6c6f0dcefbbff3b0424e88be5e33bf3093490e122e952cbef7171d73ff17",
+        "size": 25625864
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/dxil.dll",
+        "role": "native-library",
+        "sha256": "77e039c905030a641e53658a008b74e90635a5ea9b6b79eabd0f2003bdfca59a",
+        "size": 1509760
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/ffmpeg.dll",
+        "role": "native-library",
+        "sha256": "914554eb96eef091dfc13b6ba4185e009fe44d7b2e11740504448ec534d0f75a",
+        "size": 3076872
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/icudtl.dat",
+        "sha256": "67c332a252ae56e300213753784e4256b201a6bd5156db9eb87a6afda20215f2",
+        "size": 10875024
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/libEGL.dll",
+        "role": "native-library",
+        "sha256": "d1243053919b3e0e130e0063a7544f1e17cb84b528380f9ba707592de45e8943",
+        "size": 483592
+      },
+      {
+        "depth": 0,
+        "kind": "pe",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/libGLESv2.dll",
+        "role": "native-library",
+        "sha256": "661e2b7f16247a53658b0d5ddd8b65f1a2c8c42da6f83bd597c047f6288a8b25",
+        "size": 8085256
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/locales/en-US.pak",
+        "sha256": "74404352908184e834397df60b238f23462e77d69ac4136b4f20af2db6191436",
+        "size": 566095
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/locales/ja.pak",
+        "sha256": "89178f1acd5af747dde41399ba0c1e229eb53e2800d4b15ea2d9f3358e69edd3",
+        "size": 815509
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/locales/zh-CN.pak",
+        "sha256": "e2c2d278e66e1cd806f707259fabf8fed43f0e2e04edb23e4808c46fb872d8d7",
+        "size": 571748
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/locales/zh-TW.pak",
+        "sha256": "f4c2f92b0de0326377b7d441fab0fe7441ab3d09c188c530445c210a88377234",
+        "size": 564374
+      },
+      {
+        "depth": 0,
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources.pak",
+        "sha256": "b88115979b34be771ce2547a550cc46cb11fa19882e02f54f84a5471fa94f9f3",
+        "size": 7236872
+      },
+      {
+        "depth": 0,
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app-update.yml",
+        "sha256": "e0bffacdb1475267dca465f55576b2a37e366089bede6293e4b7d478fe3c7d5e",
+        "size": 186
+      },
+      {
+        "depth": 0,
+        "kind": "asar",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar",
+        "role": "electron-archive",
+        "sha256": "b251ea432340e8ec5ee6fd28222910e23d56427a4eb23e4e2846888d6d40c4ee",
+        "size": 45074571
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/app",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/app/index.js",
+        "role": "script",
+        "sha256": "5314d5e435e1aaab530846d28055917f29bf2adfe44533d6df0498f5745c1a96",
+        "size": 11913100
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/account-public-config.d.mts",
+        "sha256": "2e4ce63a3bb27793033e70477b1ba1c98fc0847361e457ef12635c1b72788593",
+        "size": 424
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/account-public-config.mjs",
+        "role": "script",
+        "sha256": "2a03355a8c9ebca952959b19d26c06b4b1bd22da3af93b2d7ca8102070675b5c",
+        "size": 515
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/account.js",
+        "role": "script",
+        "sha256": "d13d878d6e940c53da4715044b5876fe5a7c90a34cb02dd78569b0b3d359ba81",
+        "size": 2287
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/api.js",
+        "role": "script",
+        "sha256": "68b54a707039a1521c61402d895174e21d9f79877e0eb2b72c692d98e214e1cb",
+        "size": 433
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/build.js",
+        "role": "script",
+        "sha256": "1eaedaab158c4204b7419bc77bdc1b7ef58c07604c801a370b5a7ab03a09e446",
+        "size": 548
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/cloud-public-config.d.mts",
+        "sha256": "07c629ba224ebea83b71827db2d842eccf76af57378c36d047be29204d9055e6",
+        "size": 1114
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/cloud-public-config.mjs",
+        "role": "script",
+        "sha256": "8f3e59cf789d32cecdd1152990a33859abf4219dabfa4197cf9f801ffe641f47",
+        "size": 1526
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/deep-link-public-config.d.mts",
+        "sha256": "9f647f03baaa67aa156d89f1d660beeb97d490b36baa6e59fc4c0ff96dcde61d",
+        "size": 491
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/deep-link-public-config.mjs",
+        "role": "script",
+        "sha256": "21a7f828280e3491c70f66b239dd8415124d98086062015f4cf86b7355f16d65",
+        "size": 482
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/deep-link.js",
+        "role": "script",
+        "sha256": "aaeec294ad19c2b8c308fef0abc1524ec1ba89aa3e77982308d42b6ea83368b6",
+        "size": 2349
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/device.js",
+        "role": "script",
+        "sha256": "8a04944e11b88a7473ab14e6ffb529d3855be823dafbf9cef7aa772e89e0fff4",
+        "size": 244
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/ipc.js",
+        "role": "script",
+        "sha256": "63de98061c9408c629d4a618b11d12c3006329dfb70907da225c8d06a9e32fb9",
+        "size": 72
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/linux-dev.d.mts",
+        "sha256": "b84ce95401c143240b81c382d82aa844db708ba52ba7ac7518b154455c8c80f0",
+        "size": 81
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/linux-dev.mjs",
+        "role": "script",
+        "sha256": "da84e5c7dd98b444bccc74e344b79b9f506a3f3f5d270f3e13cbeda39d50695e",
+        "size": 159
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/node-inspection.d.mts",
+        "sha256": "f8e8036a32b73ff76309b1890da2258e53719d9b00544ce6a8c62ba5dda8f097",
+        "size": 463
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/node-inspection.mjs",
+        "role": "script",
+        "sha256": "18dc8d0b7159bc24ff4217a11e771e42541d016d1e2cd591910f244632677606",
+        "size": 539
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/user-data-public-config.d.mts",
+        "sha256": "c23c74ea4e5b906aa673c305ea9b941f5c19dc209616f3020cd0f9f91cd060fc",
+        "size": 620
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/user-data-public-config.mjs",
+        "role": "script",
+        "sha256": "fd8ef03e66d480ff74a3159cdd5601063b3103171622c873a6e62e4e4a6036b5",
+        "size": 771
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/consts/web-runtime.js",
+        "role": "script",
+        "sha256": "bca32d9e51803b79e8bf163b9c5eafb4b92660ab4ad996605b6cc5b7dc3d4fc8",
+        "size": 342
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main/index.js",
+        "role": "script",
+        "sha256": "a664885264d07eb38d5f6f3087d3f01a800f74237cedd99c68ae5b350e63fba9",
+        "size": 1948
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main/utils",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main/utils/app-crash-monitor.js",
+        "role": "script",
+        "sha256": "dfc5d7bf838d79b4096982cf767fb86185a18ab275d80360329bf7c59dafba3f",
+        "size": 5964
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main/utils/early-launch.js",
+        "role": "script",
+        "sha256": "42315ba6aea0005eb1b175f3223c7273d2259bc8e88e1004828acfd692ab6fa7",
+        "size": 2311
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main/utils/index.js",
+        "role": "script",
+        "sha256": "c91be948fef48df361bf5cc41bbae58b6da4201b751260574405e9d1d3430a7a",
+        "size": 135
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/main/utils/native-diagnostic-temporary-directory.js",
+        "role": "script",
+        "sha256": "f51094340367480e7286b83d53f483d18c94352d738e33d729e5849b6c10840b",
+        "size": 582
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/debug-api.js",
+        "role": "script",
+        "sha256": "105be9bf55c6d4427fa987579e43c7035f19c26e18fb06e3cf09a3f7e297c475",
+        "size": 1872
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/deep-link-debug-api.js",
+        "role": "script",
+        "sha256": "4d54d9c848b9b3105e56fd14d616d2055256f72c1ac983f5a663b9407437700b",
+        "size": 164
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/desktop-update-api",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/desktop-update-api/index.js",
+        "role": "script",
+        "sha256": "9e3f12102c7e1ac4e7da5237499b217efca3c866b749e0346fbf688e8f5a67aa",
+        "size": 324
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/error-page",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/error-page/consts.js",
+        "role": "script",
+        "sha256": "85ba37bea73e4cf97c1e336956042a717c96c4601b4afec191f6d945265840c0",
+        "size": 132
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/error-page/copy.js",
+        "role": "script",
+        "sha256": "fd19b408ad2976e03a1f26ce5f89900f383d5db06337572d0808b46eb6219ab5",
+        "size": 360
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/error-page/index.js",
+        "role": "script",
+        "sha256": "f68eedf71228432c3c4b6927522c9ac88053c54991fad0e31fd5ffad3f8e7359",
+        "size": 100
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/error-page/type.js",
+        "role": "script",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "size": 11
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/error-page/utils.js",
+        "role": "script",
+        "sha256": "809e6e27a29246db7dd09bf383231580bf6d1687ca6eebaec6d3d5f56d6383a2",
+        "size": 1175
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/log-upload-api.js",
+        "role": "script",
+        "sha256": "7ff3727365c54a1b8b7e61c8026cff1c0b226cce0334fdec0ce8251a954b585e",
+        "size": 508
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/logs-debug-api.js",
+        "role": "script",
+        "sha256": "1d6d1e029d23f56de00cff7c4f74ee8624395839fbbb9d4f98c70fb659629f72",
+        "size": 542
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/meeting-reminder-api",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/meeting-reminder-api/index.js",
+        "role": "script",
+        "sha256": "91ce5f35ffe3811ab5de0428b79f0d583b292d1c87be39ebb4fc2effb559c34c",
+        "size": 159
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/meeting-reminder-menu-api",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/meeting-reminder-menu-api/index.js",
+        "role": "script",
+        "sha256": "5dc28926c937f20693980d2d3ab2ddd48f25a9278a0ca26977054eaf8c69b81e",
+        "size": 85
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/memory-diagnostics",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/memory-diagnostics/protocol.js",
+        "role": "script",
+        "sha256": "c79057027a2e14f59c44ab4acba9670557f5420a7dbf9b4d2ed2f624cd62366f",
+        "size": 2461
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/record-debug-api",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/record-debug-api/consts.js",
+        "role": "script",
+        "sha256": "f1fa3d8a4a66a641dc008f47bbcb0ebef646e60f8827c9e19f9f74e4e594e2b3",
+        "size": 162
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/record-debug-api/type.js",
+        "role": "script",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "size": 11
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/recording-capsule-api.js",
+        "role": "script",
+        "sha256": "ba45dcc0301aa0b24d981f33f3f9d5560e990aaa9110ce16d377402d017e0c3f",
+        "size": 1428
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/recording-capsule-presentation.js",
+        "role": "script",
+        "sha256": "d1f0948ccec845d683a4d96ca1a4acd003529a2f0d32ab03d8582a9dc3b9126d",
+        "size": 1106
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/rpc-debug-api.js",
+        "role": "script",
+        "sha256": "1a029f37dd062d8050cf589a7a962dca63544b9a0fc36a7e02e84c160f7b60fa",
+        "size": 286
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/socket-debug-api.js",
+        "role": "script",
+        "sha256": "92cc6561aa05216947893a61c3a8f99cf3d8efde204c585e1f2f21b42fa53279",
+        "size": 435
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/today-demo-document",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/today-demo-document/index.js",
+        "role": "script",
+        "sha256": "a99cf4051b683ea2dea745ea702fa4e3e9e4f4c14bc2245cd1634e96a4a81513",
+        "size": 325
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/tool-permissions-api.js",
+        "role": "script",
+        "sha256": "f8a7be62bdaee88076f539216ec44b7d12d5c773f67f516faf1d678107ebbefa",
+        "size": 504
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/modules/tools-debug-api.js",
+        "role": "script",
+        "sha256": "4d3846648b82f7622c2979dca20655f37b0ab013077ab7fab3b47c0f76e001b4",
+        "size": 404
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/application-dock",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/application-dock/index.js",
+        "role": "script",
+        "sha256": "f5d9fb8b577e1b2ffb87133884cadcdab6fbd5cccfea8ca987759f10c2229e05",
+        "size": 377
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/error",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/error/consts.js",
+        "role": "script",
+        "sha256": "93076ff9e1e8cec769b5e30414ea38dfb88a52067ab351630cd71ac72911554f",
+        "size": 255
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/error/index.js",
+        "role": "script",
+        "sha256": "d2d1158e010e4d52463b460237ffaf7775358da50291c51dbbacabeb7fac6339",
+        "size": 1801
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/error/type.js",
+        "role": "script",
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "size": 11
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/error/utils.js",
+        "role": "script",
+        "sha256": "2c6bcf487b69078b19bb8539a17b7283cb3846ef67f6a181a50800afcc23a8f1",
+        "size": 706
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/index.js",
+        "role": "script",
+        "sha256": "adc002d08b80d86e6cddb1d452075098db659f9d0ac4a418415c190c0a0ad276",
+        "size": 885184
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/node-inspection.d.mts",
+        "sha256": "2d1a79f7a46bf4f2e6da04eb37fba02db7a53744361c3991e60b34533d3dbc2b",
+        "size": 2378
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/node-inspection.mjs",
+        "role": "script",
+        "sha256": "744ca8ba8be38612c2bde062e206f97d6db54f10534ebcb008d0455fe2ced5b8",
+        "size": 6515
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/node-network",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/node-network/index.js",
+        "role": "script",
+        "sha256": "6cc5eaa87d6a8bb9d077e5a7626230a8819ac89fd061d8b18d6d12860cc8d302",
+        "size": 1717
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/proxy-environment.d.mts",
+        "sha256": "8f327f0a95c7e077763269427bd1f55f4a19e30e665f77124d917f88e54de992",
+        "size": 965
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/proxy-environment.mjs",
+        "role": "script",
+        "sha256": "54498cb3cdc8cbbb579f345fb7424ce57c1033703bb65e7a2d27033fa693dd7a",
+        "size": 2918
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/public-executable.js",
+        "role": "script",
+        "sha256": "061a6e1dd85a5da7630cf6a0b4f3244e61dc19551c8862b55e672e0faba5db78",
+        "size": 1389
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/utils/windows-update-trial.js",
+        "role": "script",
+        "sha256": "716a302e5d1eae2cc591222fe23dc4acc604ff5f87689a26d6b3e7446eb5830f",
+        "size": 2661
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/web-runtime-host.cjs",
+        "role": "script",
+        "sha256": "3d04545cd635b521c1c1e003c75e2a5f73f2a7a01f11ae94cfe349b98a28794a",
+        "size": 1866534
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/app/windows-launch-evidence.cjs",
+        "role": "script",
+        "sha256": "7bb959e0f1ba5c9e0b42455a52bf30acfd27282343deb5aa5eb576cc68757eef",
+        "size": 2366
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/index.html",
+        "sha256": "5129b970c015531ff5dfbf6487f735a422ed542ee1daa60d702cbd509b400d77",
+        "size": 424
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/preload.cjs",
+        "role": "script",
+        "sha256": "9d004b2baa79956c4d8dd592ebcb75a7c4db42915ad091cb6dae40af9c3dd003",
+        "size": 15240
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/css/index.css",
+        "sha256": "edcd2559957be2ff2369a2f1b4c198903f6a85b227debb161e2696b905e92e01",
+        "size": 37306
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/js/878.js",
+        "role": "script",
+        "sha256": "dbd2115bc70d1a4b960fe195265040939a5a0eb4fcb611a417d9a669f497ff97",
+        "size": 59823
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/js/index.js",
+        "role": "script",
+        "sha256": "63fd776312849a005e22bc669c0651c7656f6ddb1269aece365c5830ba43c8dc",
+        "size": 941790
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "07324e1f1fc628384ac7864eefa9359353db0d234c1539a67c3393a194ac163d",
+        "size": 188960
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/capture-debug/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/index.html",
+        "sha256": "d6000aa0c0f99370cc44f3ef1b2c02c4211523e051e9c72732b562c2f7f5ce5d",
+        "size": 344
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static/css/index.css",
+        "sha256": "ac143e0533569edd8e4c22004c54f4301c51b35a2463d64a0c82b9093932770f",
+        "size": 1145
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static/js/index.js",
+        "role": "script",
+        "sha256": "994ad3f720716bc6067df28ccb83c87bb46514a6be5a258d360c5d32fc0e6c24",
+        "size": 880083
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/child-window-loading-page/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/index.html",
+        "sha256": "898d0a8e76d557c2fc29f3856e801dff3b802f8859bb932f2f7ce8fc6d233b76",
+        "size": 360
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/preload.cjs",
+        "role": "script",
+        "sha256": "b31664e05310b4db9c5eca4777574eabf5e54d2a2ed8a8652749a3ef028e3ab4",
+        "size": 10758
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static/css/index.css",
+        "sha256": "a9ad9df64164286f1d3914eb9b427df1085da0db6838d45643a3c5dafb96201a",
+        "size": 5295
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static/js/index.js",
+        "role": "script",
+        "sha256": "0cd82ebdcff76abe7a2f252c16b5fe1283307551e5ac813a3f9d11b92d6817aa",
+        "size": 912149
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/debug/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/index.html",
+        "sha256": "70cb74ba075ade6c7cbe83bc83b01f5f73d6ce5900858cc7531cdbb18ef96f20",
+        "size": 370
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/preload.cjs",
+        "role": "script",
+        "sha256": "5949434890cdb53d0f749cc5535e8195a8667dca8a72ce2427d4ec76d2714658",
+        "size": 6743
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static/css/index.css",
+        "sha256": "a0cce3ce2c3480967c9233e587257a5ba7c5daee2a09af21164d71f9565e7545",
+        "size": 7367
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static/js/index.js",
+        "role": "script",
+        "sha256": "6cf40c6532dbdedee51094065c3ef08b6d8d559f25d5d0d569a35ef0defa777e",
+        "size": 907881
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/deep-link-debug/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/index.html",
+        "sha256": "f8f7e0270b0f44bd5cf7b7e6a3c3ac18c32d2852792ed027522c744f5958b9d2",
+        "size": 401
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/preload.cjs",
+        "role": "script",
+        "sha256": "78b1c14846743f59800e8af388a8674a332642467ecc077c9851649c5271a03b",
+        "size": 1935
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/css/index.css",
+        "sha256": "25b23d1a24944f1d77763495b294e8077144e935f556498fa1cd335c1a38ca8c",
+        "size": 36530
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/font",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/font/Figtree-Variable.woff2",
+        "sha256": "8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928",
+        "size": 20184
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/js/513.js",
+        "role": "script",
+        "sha256": "dc71979f6e5f75cf91ef4fab91d9baa6e2e5b922ffa39c41d230b7206d6bbb3d",
+        "size": 191034
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/js/513.js.LICENSE.txt",
+        "sha256": "7b10443c151f8b57d6a4b384f64436c61afc3313174b4c96c78f7fd1208fa668",
+        "size": 170
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/js/index.js",
+        "role": "script",
+        "sha256": "afadaba7a7525a42c461e096dde980988cd8ca4e58c7f99b83f9fee898bda12f",
+        "size": 897779
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "07324e1f1fc628384ac7864eefa9359353db0d234c1539a67c3393a194ac163d",
+        "size": 188960
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/desktop-update/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/index.html",
+        "sha256": "739c30a5b76449a5198dffbfd835a13639a08290a85c6266cd397a8c02902400",
+        "size": 364
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static/css/index.css",
+        "sha256": "c9d6111b2a4e757cd7782da3eaddb5e54fbf5fd19d02751e5204d7cb1bb76e0e",
+        "size": 1823
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static/js/index.js",
+        "role": "script",
+        "sha256": "7197c368c7a048f042809c026e751cede75a9006f5f6a25690722cc53d509968",
+        "size": 881989
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/error-page/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/index.html",
+        "sha256": "d6000aa0c0f99370cc44f3ef1b2c02c4211523e051e9c72732b562c2f7f5ce5d",
+        "size": 344
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static/css/index.css",
+        "sha256": "cb038d4e613f0d118f72e2d89aca92115948d14d40c179ca3dd21bea2d107579",
+        "size": 1538
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static/js/index.js",
+        "role": "script",
+        "sha256": "bd7b5a22b737e2a5a99dc14fb15121c504d9c88ca4666e8b6124781457b0c769",
+        "size": 880119
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/loading-page/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/index.html",
+        "sha256": "735ae75ce2e241f3c89f68d127f2470735ef53492088e318cd2feb4e49b24816",
+        "size": 358
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/preload.cjs",
+        "role": "script",
+        "sha256": "41f1acf622cd9a8c05dce9c40c4b0b9847d0bc6affc90cce00db2aa863bc3b28",
+        "size": 8518
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/css/index.css",
+        "sha256": "acc7f245b1fc4f424305b82a23876c681182c95f7fd7d21c1a04bca0d1eeee44",
+        "size": 4566
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/js/index.js",
+        "role": "script",
+        "sha256": "bbf071dd5420e4dfb3a45cf1132ee94c1fccf65b4b7e3f75fe4a971adaa8493a",
+        "size": 895133
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/js/index.js.LICENSE.txt",
+        "sha256": "11961cb68d95e8909ef8416638ca6e4e4e29203e49282bf7df55ab8c33f96720",
+        "size": 120
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/log-upload/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/index.html",
+        "sha256": "aa0decf481309450d2bef33d7d449ca03a204ef664aeb9e6501f7765e6dbb5ad",
+        "size": 365
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/preload.cjs",
+        "role": "script",
+        "sha256": "dc8cf4eab7bf08d02ec49689389ae863974fe1d2316d9b619c89d06f70a42204",
+        "size": 8611
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static/css/index.css",
+        "sha256": "a73cecb93fea3bf763468086facbf85117208e07a38900210efef31220a99189",
+        "size": 12172
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static/js/index.js",
+        "role": "script",
+        "sha256": "7ff75761d5592b25c95b98842afa34605cc5d8756f2e1cb298a1b47ae24477ad",
+        "size": 908900
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/logs-debug/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/index.html",
+        "sha256": "5c9e54830ce34afb5059fc403345f81b098c7430c1e0d9689a6329a0ccc959b5",
+        "size": 362
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/preload.cjs",
+        "role": "script",
+        "sha256": "32dd8ee3a5062c9cdeb3b1a2a59764e28ff69150759dd5de7f8d3a0fa0f3d4ed",
+        "size": 8448
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/css/index.css",
+        "sha256": "f2508464af7171fd9e65569491dca942a8b1bf5188d25778a3eb6c9563ee73e7",
+        "size": 5185
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/font",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/font/Figtree-Variable.woff2",
+        "sha256": "8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928",
+        "size": 20184
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/async",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/async/241.js",
+        "role": "script",
+        "sha256": "df36dc35b2d5c297b1243f832f1ae92ac27d99a96778ce0405ebf4bad54897d8",
+        "size": 117542
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/async/371.js",
+        "role": "script",
+        "sha256": "32b9de24315490792fd454087612b186ba5ebe4c0063821dff12cc160244f825",
+        "size": 116475
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/async/616.js",
+        "role": "script",
+        "sha256": "360c9e44325209121076c7fa0a41cc578c27961e84508718da571d7d702afe8f",
+        "size": 119174
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/async/874.js",
+        "role": "script",
+        "sha256": "e02a3babe80e4ad163b2cc3286bbddfe60dd3a4cb5add44bd85ea5892ebc4de1",
+        "size": 146432
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/index.js",
+        "role": "script",
+        "sha256": "7ca71dff13d43707d546bf3fa606a287d9ffb03f59297c3f52ae0c0884361d0a",
+        "size": 891446
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/index.html",
+        "sha256": "09a5e68858f9e7e44ceb97010c44fa35954a223e39d51bf30ec31c82692f7166",
+        "size": 370
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/preload.cjs",
+        "role": "script",
+        "sha256": "ec38aeab5112b928f39ec064265763c845b218160960c3273f0617f76bfbddc8",
+        "size": 6938
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/css/index.css",
+        "sha256": "b0809266e32cbcc93124a21830de3c3bde05c0cfe8d093f20dac14e4b6eebd56",
+        "size": 1520
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/font",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "binary",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/font/Figtree-Variable.woff2",
+        "sha256": "8330490a01c60c196eae00b823de8102275aaa5862e7b76a7af21b8745338928",
+        "size": 20184
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/async",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/async/241.js",
+        "role": "script",
+        "sha256": "df36dc35b2d5c297b1243f832f1ae92ac27d99a96778ce0405ebf4bad54897d8",
+        "size": 117542
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/async/371.js",
+        "role": "script",
+        "sha256": "32b9de24315490792fd454087612b186ba5ebe4c0063821dff12cc160244f825",
+        "size": 116475
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/async/616.js",
+        "role": "script",
+        "sha256": "360c9e44325209121076c7fa0a41cc578c27961e84508718da571d7d702afe8f",
+        "size": 119174
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/async/874.js",
+        "role": "script",
+        "sha256": "e02a3babe80e4ad163b2cc3286bbddfe60dd3a4cb5add44bd85ea5892ebc4de1",
+        "size": 146432
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/index.js",
+        "role": "script",
+        "sha256": "84593720f3ad3f172834d95957356e7a3aae1755912dca4f03da83dcdb7db82a",
+        "size": 883782
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "aca7e990cfc80f2ebfaf279dafceb0d2556f18f183f5092379674e787daece08",
+        "size": 188937
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/meeting-reminder-menu/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/index.html",
+        "sha256": "e5059aef6b972d1f3e6ef3e849769aba28341e885560b6fc532208cfc559cfd0",
+        "size": 372
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/preload.cjs",
+        "role": "script",
+        "sha256": "9cc2aa10633c74a7d13eb29d7f7779b6db30262f41fae8bff1b5e156bf014432",
+        "size": 6747
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/css/index.css",
+        "sha256": "6ec8f528b4702c3830ebe8c5498e498c4a86b30531673042b70f74db000205da",
+        "size": 7234
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/js/index.js",
+        "role": "script",
+        "sha256": "56e92f0ba897eed3537598d2f3109037c8a3a898ab916e8f078f44475ce660ea",
+        "size": 906633
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/js/index.js.LICENSE.txt",
+        "sha256": "11961cb68d95e8909ef8416638ca6e4e4e29203e49282bf7df55ab8c33f96720",
+        "size": 120
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "2c31ad75d5b2869b1027d00c3bb522853658ee261c933e07226eb7effbe55d98",
+        "size": 188949
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/record-debug/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/index.html",
+        "sha256": "db0c1866bd5c7ab3bb284be813011b9cb19b198c6aa10b7b971287e276f172a7",
+        "size": 412
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/preload.cjs",
+        "role": "script",
+        "sha256": "a8a3a9f143c419aaac70a95e57ecb773bdb8ae8af093ea2b3c93eb2313cebab6",
+        "size": 10526
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/css/index.css",
+        "sha256": "b5ba0bf808eeec911145e3cfcebd47ee044aedbb98cbf4769e6f28e837f7313f",
+        "size": 6451
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/870.js",
+        "role": "script",
+        "sha256": "913b6d1edb4c52d69c7c2c21d20ead1315e78e7cb72932998d5822f1e385759f",
+        "size": 81624
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/async",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/async/241.js",
+        "role": "script",
+        "sha256": "df36dc35b2d5c297b1243f832f1ae92ac27d99a96778ce0405ebf4bad54897d8",
+        "size": 117542
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/async/371.js",
+        "role": "script",
+        "sha256": "32b9de24315490792fd454087612b186ba5ebe4c0063821dff12cc160244f825",
+        "size": 116475
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/async/616.js",
+        "role": "script",
+        "sha256": "360c9e44325209121076c7fa0a41cc578c27961e84508718da571d7d702afe8f",
+        "size": 119174
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/async/874.js",
+        "role": "script",
+        "sha256": "e02a3babe80e4ad163b2cc3286bbddfe60dd3a4cb5add44bd85ea5892ebc4de1",
+        "size": 146432
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/index.js",
+        "role": "script",
+        "sha256": "f1088117c4d4f690a680b2719d9e27a2e762c4eb09ab68e5579811193366d69c",
+        "size": 902485
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "07324e1f1fc628384ac7864eefa9359353db0d234c1539a67c3393a194ac163d",
+        "size": 188960
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/recording-capsule/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/index.html",
+        "sha256": "6f97440399ebd70ab7afe148c1b52c52461e145d37751f2093092a3a3f4df627",
+        "size": 364
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/preload.cjs",
+        "role": "script",
+        "sha256": "20a728784c20ae5ec0c1409456d69647ef7f54f78d77159a7f8c4f9e148569a6",
+        "size": 7994
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static/css/index.css",
+        "sha256": "706fa0b8f39b358ba3e1380610e04ef5836f83e4dbfb5c37dc6ffc4da274d214",
+        "size": 13262
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static/js/index.js",
+        "role": "script",
+        "sha256": "d90cfa67b3d26b484aac21bfa8eb790143c81146f1aa1059d8d42acfcc6e6029",
+        "size": 912526
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static/js/lib-react.js",
+        "role": "script",
+        "sha256": "07324e1f1fc628384ac7864eefa9359353db0d234c1539a67c3393a194ac163d",
+        "size": 188960
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/rpc-debug/static/js/lib-react.js.LICENSE.txt",
+        "sha256": "e47a413b62a5bf023d2b81a25d0ef4213ff1bb756df7f3c31ba57f88334e1e0f",
+        "size": 1209
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "html",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/index.html",
+        "sha256": "30f1cd78b623d047afc6609742d8dadde486c9c48963067694113016ec4b4d2c",
+        "size": 415
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/preload.cjs",
+        "role": "script",
+        "sha256": "702a9fd8c4d5b68f404a9a509fc9e28393c4722d16ee68480b67d0e5c31c592e",
+        "size": 8274
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/static",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/static/css",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "css",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/static/css/index.css",
+        "sha256": "b15c04eecd2ac86055aefe796d36276bd76a387fe6c7941dc00706cd8d31e732",
+        "size": 7634
+      },
+      {
+        "depth": 1,
+        "kind": "directory",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/static/js",
+        "size": 0
+      },
+      {
+        "depth": 1,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "versions/0996472c-16b7-4cbd-9a2d-a11ae43ab2ce/resources/app.asar!/dist/pages/socket-debug/static/js/878.js",
+        "role": "script",
+        "sha256": "dbd2115bc70d1a4b960fe195265040939a5a0eb4fcb611a417d9a669f497ff97",
+        "size": 59823
+      }
+    ],
+    "entries_total": 8360,
+    "files": 7317,
+    "hashed_bytes": 701855205,
+    "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN",
+    "root": "Today CN",
+    "root_kind": "directory",
+    "truncated": false,
+    "unopened_nested": 0
+  },
+  "summary": "Today CN (directory) holds 7317 files in 8360 entries; 39 nested container(s).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "no_disk_images",
+      "message": "Disk images (DMG), installers (PKG/MSI) and compressed tarballs are listed as single files, not opened."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 300,
+    "total": 8360,
+    "next_offset": 300
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN"
+    }
+  ],
+  "links": []
+}

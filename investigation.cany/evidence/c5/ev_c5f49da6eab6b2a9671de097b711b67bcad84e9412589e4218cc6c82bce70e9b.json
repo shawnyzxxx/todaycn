@@ -1,0 +1,1350 @@
+{
+  "id": "ev_c5f49da6eab6b2a9671de097b711b67bcad84e9412589e4218cc6c82bce70e9b",
+  "subject": {
+    "kind": "asar",
+    "sha256": "a832be0da5ed63fb63a211c22e97c5922a05c5d0713ba9f984a42c735543dfce",
+    "name": "prod.asar"
+  },
+  "operation": "core_archive_show",
+  "params": {
+    "if_tampered": true,
+    "limit": 120,
+    "max_depth": 3,
+    "max_entries": 200000,
+    "max_total_bytes": 4294967296,
+    "offset": 0,
+    "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\web-runtimes\\prod.asar"
+  },
+  "result": {
+    "by_kind": {
+      "binary": 329,
+      "css": 107,
+      "directory": 819,
+      "gif": 2,
+      "html": 7,
+      "javascript": 3633,
+      "jpeg": 5,
+      "json": 884,
+      "pdf": 1,
+      "png": 48,
+      "source-map": 134,
+      "svg": 112,
+      "text": 67,
+      "typescript": 3,
+      "wasm": 4,
+      "zip": 38
+    },
+    "containers": [
+      {
+        "entries": 5967,
+        "header_bytes": 1412139,
+        "kind": "asar",
+        "path": "",
+        "rejected_names": [],
+        "truncated": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/-0abxRJDI4CIo6kyLvJsZpBxRFK7J2A01lwQiNZLQOsaDPSgZhusycm1v2FkgXQv.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/-HbhIideF8gUzceuced9lMq-jjS0mDJdBr6TPG5l6imOvDRz7ZcuYOEhMbt_Hu38.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/0QyYDIz64ZGBY5U6PhQoYl53VN2CiT99xOKF8gvM61iViCpYNaw1_Fk7-adK1c8p.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/1eblBR8KEedrbFw07RNPkdVIDgJiXQ4Fq0PGnZgu_CD_zwWhuuqspLxmU8sqqPGQ.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/1rVgHT4ST7EWeJkorEzCDNHTQOOii-jcMBn-OQ_ut_uYl9wDjxJjILRLtJ1Ijtp_.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/2jwBPpMz5ft-lQAJ1_QrzcawVedOBsMkjjP9zEPAy8Sc3Y6WV88yGcvxhLe2sz4Q.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/3EGXvdrpnjiTnuwtizEA4Fzrh4P4_uViM5YwRkTcQZqQG5sgf1cq4t8E-cZ7xX74.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/8ZNK0YNkGuIzJzJswtUuvpe5eg0uPmTWIlMvra2cAnBdb1JvxtHBrB-rStHqZGi5.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/8wjfDGRrxcSIjup2Y_TShsy4WwTuyp0uK924pSOjsiWqMyCQOh0P1-NI5sGAdHoQ.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/D4iHNZMZ6UAiFdsk5whdF5gXYNp3ImIN2vTUdNHyctl_5govmCyyOUTAZLdwv8qx.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/DNB1a__J2stDLkiripEootBaLlPZC7YqNxGHKzbp_3irthwaVelg_QkNX3bqMZ8I.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/DovdojEGNjn_HWEmOApwu9r6vOnRp82d7e9derSL4YQsA_RFKAUXnweY13MHzWql.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/EMNtecSa_YxnS403zXH4znUnAbEhf9VBKGiSxJm25L36zJaDh0lDgxAq7C2fBc2Q.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/EnRsEYrE_EO-4HDN6be7qPMlcHPXfSpUPD16lo5qKsUujHCsAH-Lp4fthiDffz9T.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/Hj4WZQSKiom5IB05VRDwUCDfcdFcRGkQt5eIZEndnqKRDm3Cl5NqQR87nh8Bo9yn.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/JG8AnpC-b4_u2tkiqwkuI8SicxvwYEmANhIYCW9GigE8HokwOQmwzK8zg4tI8cA9.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/LTCyLVBy4s3GjVDvyoboVDXuDgiWP685v7IBNA-Tfcms72XA47t6KQcAwiOEnxIe.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/N5uP2Sr_pQJZdWCxfYvX2dCy7r9hDK0pwFAEDl7HI38VaUDO4iBP_N_ogb2cZcXm.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/POUxGIstjQJoqEF8FCLe4j1DSNChuYJVbbNJAHvMdU7HOwhwBS9X5NN9YoG0fn6j.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/Q2s3ADsHKMkTv9D0ObZQeBbTMCGCEo0nk_8KuphJJInL5Mx4BIp7ZU7tLAkpjxcT.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/RPepV_EqjV6ig7otVakCsJC8w25WQ_bFSE8ejk8tjlhIay9nEwAxNOj8Ms3Z5wc_.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/Spq9OwDDAE_OSZZjj-HH-lbV3bUQa4jc7GVmrYcqj-D12RDvKNx5FLHTrEUi7FT3.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/Ut3oHYG640qd3wJGzBdDu5yUMO-swMeLZHkM5kJSKRK_w0XFQu_QlCjOeGJWdtAs.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/WVPik9FAK6iSrC9Dd6p6l-rVTiEj18WDOKeDLDTiv7D_KjzIflAc-XrGmwoGHyKF.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/aPgzTV4ec9ii3jYgVAKQviqPZFd2Zs8IE0hj0s3DkL7qRR48NNitrzqiFZfccefY.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/aj5tiLEiojlpFruKvPfa9DioU-OvnSYzNElmCxFo0DrCGlttip6_37-p5WcCvbnf.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/bM5mdthYckW5hK--Orcl1KppmwjpaECmNrzqWSo_87sQBN6ndoDud8Ks2s8AK0Io.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/jncAQgyb9srrNcex2XlaP5Cr9IjG6LS5QxVn7EOMeaqDBlQlnHoRt5RnABzYqxWt.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/kt7f5jYri3JUxGr-e5M0UK6pSBDkcP3cMeOQtlCy6G87AW_GHC_-MqSDLq4hm1kD.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/l-d5iZMKXvuAy3cKtmb_CZL8MB8NSLen2Q4Sy5MYX36aGaGafcpuoTEii4PaeLd0.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/s1uXLFHy7n_SmlDagS4qxA8qz3EVkv-R6JiLXrJWFxiBkjbwQUsY-m2UGAdDJH5v.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/soNGoM2lauWGGqxkh6jJyhZEOz0VQgUTix3ZeW-_mcqPIXhWR7s0s9IWPL_HwtPZ.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/uoP8vAt6w1VIGdoSsq7jwvRO24_J7xf2SVKa89gFVwYaaGfN4YRtl_9zwgLnEiUd.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/vhC272ho3Zl8k2eTsEyhO_FTqmOvENqtTuykDKwu_HaW7FxrllaB_2PEoba8_iog.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 4,
+        "entries": 4,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/xCpQ_8nGSsOMIGtlaJjOMTlwN-OXx1iOTgYEHgePkUnEtRQf5zjtOy13gfd6hLbl.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/xfWlGdfAatSBw04dk6ydkDMjgPkQH5dC9nTf9ZhU5dzVge5IJDxJdkaxEbYtJ0YI.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/yg7-z3fN9d28F76-VvBk3KJFbK6EesZX8BN9j9F8XZNXcdNXlCAjSh0qSmAouH4I.tckb!/",
+        "truncated": false,
+        "zip64": false
+      },
+      {
+        "declared": 6,
+        "entries": 6,
+        "kind": "zip",
+        "path": "packages/today-widget-runtime/src/testing/tckb/zhYoJ_yx6CrZJCIgViil5gMypdMx3mZuM9IHwvEg_s_v4zZui_tqyj6KinFhRgYV.tckb!/",
+        "truncated": false,
+        "zip64": false
+      }
+    ],
+    "content_id": "inv_2bb94eb275537130730fd6fd040a477076440c14f85d6f450d1b99d82cb3fdf8",
+    "contradictions": [],
+    "entries": [
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "text",
+        "path": "apps/web/.next/BUILD_ID",
+        "sha256": "27da836ac841a748912dfe9a2b094c6dd2fdcf9c68381a8db02980ddd59fe68d",
+        "size": 21
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/app-path-routes-manifest.json",
+        "sha256": "dc02c27c3e00d25ab29b37bc61e6e0c03a3141aa7db0a7e4bf85e34a85a7b784",
+        "size": 9362
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/build-manifest.json",
+        "sha256": "0208927374d6c772ee98fe4fd7aac3571a154ee8c3e8b504ca2f78320476831a",
+        "size": 33172
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/node_modules",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/node_modules/import-in-the-middle-6ecbfda1283b1532",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/import-in-the-middle-6ecbfda1283b1532/index.js",
+        "role": "script",
+        "sha256": "37e085986d2afb0105940525b5a989636f7e388d6a16e9e5c222c139366830b5",
+        "size": 6316
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/node_modules/import-in-the-middle-6ecbfda1283b1532/lib",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/import-in-the-middle-6ecbfda1283b1532/lib/register.js",
+        "role": "script",
+        "sha256": "1a96b49af59bfb9198fe919ee33ad7b7b2ef4c582ff592c02765aed2c5634a9c",
+        "size": 1766
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/node_modules/import-in-the-middle-6ecbfda1283b1532/package.json",
+        "role": "package-manifest",
+        "sha256": "3c5a0cdf999e137bd3091ff1f114636ce25daa48bc9b68ccd4bb18b777f5e23a",
+        "size": 2077
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/at-rule.js",
+        "role": "script",
+        "sha256": "33b932bda8f304e9838a70232673326b6c0fd5fa030df35071bf36c127042a0b",
+        "size": 471
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/comment.js",
+        "role": "script",
+        "sha256": "674385438f42526f2c05c19dfb66fcc521f5cf180ccc85b3215ad5c07ac21a40",
+        "size": 203
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/container.js",
+        "role": "script",
+        "sha256": "e2fc6a559238ac8186ef56d13d340b7c62c04ba9551e2edc027e761eb393ddd0",
+        "size": 12350
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/css-syntax-error.js",
+        "role": "script",
+        "sha256": "904b4bb371539a6303e4e211f0a8991fde7bc94d8674253d627389ff291d0ec1",
+        "size": 3402
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/declaration.js",
+        "role": "script",
+        "sha256": "2ccb78406c7a45aab26fc463a0fe5e3e855caf3ab1ba283616ae867046aa3b54",
+        "size": 495
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/document.js",
+        "role": "script",
+        "sha256": "f66f02fde48389fe1a361a8f71da7ee0236a49c94cf22378e70ba6a2e9f4fab1",
+        "size": 654
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/fromJSON.js",
+        "role": "script",
+        "sha256": "2d9efb16f305c45f05d30e6727ad3d475c89e08ef893d913c3839f5ce899db17",
+        "size": 2810
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/input.js",
+        "role": "script",
+        "sha256": "52358502e6ea455d421d21a98fc0a3be3b974ca624b96f43b318780f3e150bc2",
+        "size": 7274
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/lazy-result.js",
+        "role": "script",
+        "sha256": "a4fdeb2ff9d738f58120bf1927543018793e64f823108864e2d0120670f3453d",
+        "size": 15166
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/list.js",
+        "role": "script",
+        "sha256": "6df35bac40d4c449ae8e9078776e5c17c529337830a01472761902a546032f52",
+        "size": 1227
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/map-generator.js",
+        "role": "script",
+        "sha256": "feccbc87472d5d1cc660c2bfd4958cbe5442173f03cbfa518808725f684a313c",
+        "size": 10031
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/no-work-result.js",
+        "role": "script",
+        "sha256": "11e06a9b30ab844b877f489ad7870e2a319507aed4554a58a757b7dfd7699505",
+        "size": 2619
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/node.js",
+        "role": "script",
+        "sha256": "1cc8d56d0c77783fa7fecf702321129936efa3dc504eb4528042a103fe54770d",
+        "size": 12643
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/parse.js",
+        "role": "script",
+        "sha256": "7662c5ad1fd5f97a7c1615f0e5e7bc268e762916bcf6fb7bf9dda45537493764",
+        "size": 1147
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/parser.js",
+        "role": "script",
+        "sha256": "5ac73eb5da16ec8f998a1a5aac28b15815c892c2a3957ab06ee8333f8718be6e",
+        "size": 15168
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "typescript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/postcss.d.mts",
+        "sha256": "8d369483f0c2b9ee388129cfdb6a43bc8112b377e86a41884bd06e19ce04f4c1",
+        "size": 1046
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/postcss.js",
+        "role": "script",
+        "sha256": "8314c843f5dfa922e6f3fb9b8d8bf3e4b0be0d94b08075e1b4f3599f4276fb67",
+        "size": 2898
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/postcss.mjs",
+        "role": "script",
+        "sha256": "986ebc2d661a3e93b6e026dd2e1925e18167efdcc963f4043a65e1859974664f",
+        "size": 980
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/previous-map.js",
+        "role": "script",
+        "sha256": "5ff94015422fc77cc8b68428aa4ccf255d57d0d0be18fe81bc52590e3136433e",
+        "size": 4685
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/processor.js",
+        "role": "script",
+        "sha256": "0b37c2514c8ba33545a1eac9cf7898314bc93c808457818b2f4a7745887f920b",
+        "size": 1739
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/result.js",
+        "role": "script",
+        "sha256": "b4239438538d41187fc9a572c83bb89b09524301764ebd4f46c71fe31edd04dd",
+        "size": 738
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/root.js",
+        "role": "script",
+        "sha256": "872a512fa232b23f5231070bd981d3eb390316d8776ba5ccb64f723e4b7088bb",
+        "size": 1606
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/rule.js",
+        "role": "script",
+        "sha256": "216ca23a33b1a0145c7925daa442a34e33a9ea41c6f3bb58fca7c4fb355e0166",
+        "size": 569
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/stringifier.js",
+        "role": "script",
+        "sha256": "b0b1e184834d00fddaf30c0f7cdbc98f2bcc86e674b2bb59b28f05036c60b504",
+        "size": 11715
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/stringify.js",
+        "role": "script",
+        "sha256": "99229cdda200513f88f7fee46004d5c39c1492a73451509e66164d26dff34abc",
+        "size": 213
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/symbols.js",
+        "role": "script",
+        "sha256": "eb8ab8b9648d400ec3e8e37e75dc159734b97ba21137f12da11b4afc2547a1b4",
+        "size": 91
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/terminal-highlight.js",
+        "role": "script",
+        "sha256": "27f1eb6cc633f3947e053c96f16b1754bcffcda2742ecc9a1e11cc2a75d70d9b",
+        "size": 1399
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/tokenize.js",
+        "role": "script",
+        "sha256": "ddfcaaa01f5eac9e4e8652044df1401ce6cc70295fd3f9fbb214ca66fb2bec72",
+        "size": 6700
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/warn-once.js",
+        "role": "script",
+        "sha256": "5683ff69eeb8e77373a4bd0e0b9da611c7575ee434ba3c458c0552ab4806464a",
+        "size": 256
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/lib/warning.js",
+        "role": "script",
+        "sha256": "eb7656e1b8501c7b7c3b925b3875363e30b5d23477424bc444dc6289993c16b7",
+        "size": 1151
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/node_modules/postcss-455c9420de2396f9/package.json",
+        "role": "package-manifest",
+        "sha256": "df43e035f054943454c49556c89cea8a288d91f5d4b1a6f4e56d48b85c7ebd75",
+        "size": 2497
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/node_modules/require-in-the-middle-a99415fa67232f7f",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/node_modules/require-in-the-middle-a99415fa67232f7f/index.js",
+        "role": "script",
+        "sha256": "721b78e7afebc91a75ecc8b8d9a166775ef03fd8f96e7cbcad1b46f8b4e74a07",
+        "size": 12418
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/node_modules/require-in-the-middle-a99415fa67232f7f/package.json",
+        "role": "package-manifest",
+        "sha256": "ded84be62b95f78893a1efa58cee4a9f87aa1e99a0e46e633cef02f48a821abe",
+        "size": 1425
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/package.json",
+        "role": "package-manifest",
+        "sha256": "091a04fa67c7907b98e106fcff8b964e13129754fce72d24f3025b97c4887fa3",
+        "size": 20
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/prerender-manifest.json",
+        "sha256": "318e8da48fd0af5b29754c68b0bfd122d0fe1a554b4402b304c42f1812056292",
+        "size": 5008
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/required-server-files.json",
+        "sha256": "0d671e997dad92e69c83798a802ea4803b195c3cd774d111dac20e01be18b557",
+        "size": 29046
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/routes-manifest.json",
+        "sha256": "01650e6e0d8435f4d5851d8d96c837b5921b05527fc539f65854576ba4821815",
+        "size": 30069
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page/app-paths-manifest.json",
+        "sha256": "7e501ef48c9f45ba3d54d63ac886a41e548bcbb942557593d9fa9a49457f85f6",
+        "size": 100
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page/build-manifest.json",
+        "sha256": "48f80fb8f07bbb38b312cffff14e67e57833f38f5bdba8c0565d03b22aafc199",
+        "size": 869
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page/next-font-manifest.json",
+        "sha256": "d5a1acefa258802e3a560f99b27d85d0c5b94e1a91ee862590e0ace0788464ff",
+        "size": 1113
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page/react-loadable-manifest.json",
+        "sha256": "41bf3cf18dc5850816fc387447bc5063d34c370bb71482dc46c2b23b288285bf",
+        "size": 2184
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page/server-reference-manifest.json",
+        "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+        "size": 30
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page.js",
+        "role": "script",
+        "sha256": "2521e42ecb148fc476ed35137bdc95baaf0b518404d405effdf0e1271be5e560",
+        "size": 1839
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "source-map",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page.js.map",
+        "role": "source-map",
+        "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+        "size": 53
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/accept-invitation/[id]/page_client-reference-manifest.js",
+        "role": "script",
+        "sha256": "87df22323e97c5ebfe34addec435bcdfad85818ad9668b6f4eed3e8618c5cffa",
+        "size": 87139
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page/app-paths-manifest.json",
+        "sha256": "5a02e77220295d3c90c9b7674bd9088818f2707ef0b7901d649c1474ccc1d1d5",
+        "size": 72
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page/build-manifest.json",
+        "sha256": "96ed13d6fd93094bef5e035c7a686fb10ec2538b6db32d80da70049b487201fe",
+        "size": 855
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page/next-font-manifest.json",
+        "sha256": "95de6930fc15e520c986fbf33402be272c8312fa9e88ec9f6c6b50e3722bc8df",
+        "size": 1099
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page/react-loadable-manifest.json",
+        "sha256": "41bf3cf18dc5850816fc387447bc5063d34c370bb71482dc46c2b23b288285bf",
+        "size": 2184
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page/server-reference-manifest.json",
+        "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+        "size": 30
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page.js",
+        "role": "script",
+        "sha256": "7ae10d3d296444fff15625a90f2e140ffc54c4ff893fd71a8af0ae64ca802db5",
+        "size": 1827
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "source-map",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page.js.map",
+        "role": "source-map",
+        "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+        "size": 53
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/callback/page_client-reference-manifest.js",
+        "role": "script",
+        "sha256": "4326b95a7a09801640e604d283b8ddee52fcbcab6f9e8659d8f86145b620d884",
+        "size": 87026
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page/app-paths-manifest.json",
+        "sha256": "425f5d0f50006c315a778880100a20496154adbd5ca371b3336e322c8b89a5ea",
+        "size": 86
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page/build-manifest.json",
+        "sha256": "0b7615030fed1d5cd45d2ae6b52312fead609261c410f968c319c33f03af94f3",
+        "size": 862
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page/next-font-manifest.json",
+        "sha256": "366f3fe6ef965231b257ae80449141a5d0956fb605bc5c5e4a0755751f19ebfd",
+        "size": 1106
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page/react-loadable-manifest.json",
+        "sha256": "41bf3cf18dc5850816fc387447bc5063d34c370bb71482dc46c2b23b288285bf",
+        "size": 2184
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page/server-reference-manifest.json",
+        "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+        "size": 30
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page.js",
+        "role": "script",
+        "sha256": "d458296248aa6d6827d56609c88de8a484b947ff801baaedd6898605287b547e",
+        "size": 1822
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "source-map",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page.js.map",
+        "role": "source-map",
+        "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+        "size": 53
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/forget-password/page_client-reference-manifest.js",
+        "role": "script",
+        "sha256": "157b23f81eb72704da01164f839901792549f32d4ca29d5516084beff3a4f654",
+        "size": 86901
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page/app-paths-manifest.json",
+        "sha256": "cefa9dae5fa6ebfa2ab3bd540adf1fb49c1c79eb00343d9fadada265103891ee",
+        "size": 92
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page/build-manifest.json",
+        "sha256": "e78def50b289cb732c95323a7283181d88986d6f31f2dfc658c0842d99d47838",
+        "size": 865
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page/next-font-manifest.json",
+        "sha256": "eb0f85777caee3822283a1c18bc0eaf132f45b493076c93e4b37a8018b1f8d1b",
+        "size": 1109
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page/react-loadable-manifest.json",
+        "sha256": "41bf3cf18dc5850816fc387447bc5063d34c370bb71482dc46c2b23b288285bf",
+        "size": 2184
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page/server-reference-manifest.json",
+        "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+        "size": 30
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page.js",
+        "role": "script",
+        "sha256": "944832f9d5c32f991cd0a643eb2ef044df2b27481e68c16d566022d4dfc3b33a",
+        "size": 1829
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "source-map",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page.js.map",
+        "role": "source-map",
+        "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+        "size": 53
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/desktop-auth/page_client-reference-manifest.js",
+        "role": "script",
+        "sha256": "2b02470ab0bee2a029f0231b29c326a86596eb4bf96324a6e535508d215822e7",
+        "size": 86711
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page/app-paths-manifest.json",
+        "sha256": "3c2ef987df91fb57a2d3751867b3df371b0c8b6667b71538aa1da3bad8a2b956",
+        "size": 66
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page/build-manifest.json",
+        "sha256": "5a38fbdeea3643ef4222b2e962ba57bbcf0323924f9f98647149efc30960fdaa",
+        "size": 852
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page/next-font-manifest.json",
+        "sha256": "a9044d2fe5137b4540d25da104230e7985c5d7e7d90f1810e501dcf29ca70c68",
+        "size": 1096
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page/react-loadable-manifest.json",
+        "sha256": "41bf3cf18dc5850816fc387447bc5063d34c370bb71482dc46c2b23b288285bf",
+        "size": 2184
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page/server-reference-manifest.json",
+        "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+        "size": 30
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page.js",
+        "role": "script",
+        "sha256": "0c36bef285c1631dc1a91fd3e1e5fb8bcba195ef51ac92ce9524cc2e03cf47ed",
+        "size": 1821
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "source-map",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page.js.map",
+        "role": "source-map",
+        "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+        "size": 53
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/page_client-reference-manifest.js",
+        "role": "script",
+        "sha256": "9804d71d8aaa93533e785bc65be1b889656fdb047d73a0f12f7955fb0cfa11d0",
+        "size": 87058
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page/app-paths-manifest.json",
+        "sha256": "3ee8168b7e184e437f7d7a432cf323a2199be28b168093b9ceb78a24174461c8",
+        "size": 96
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page/build-manifest.json",
+        "sha256": "98c09ed86cc4646262b61e796ed86762dbf3120f58145c83fc6089efa56e591c",
+        "size": 867
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page/next-font-manifest.json",
+        "sha256": "b6a7da836ef02d629f7501961054effcf5bece5a54cba9cca0999c0cb547398a",
+        "size": 1111
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page/react-loadable-manifest.json",
+        "sha256": "41bf3cf18dc5850816fc387447bc5063d34c370bb71482dc46c2b23b288285bf",
+        "size": 2184
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page/server-reference-manifest.json",
+        "sha256": "d0c7f70e7b24a0f6f6b52e64bddbd51705dad21e63403dddeb723b03e70be9a5",
+        "size": 30
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page.js",
+        "role": "script",
+        "sha256": "89e9e2bd9895ac97600302fcb5e6af592a3f56340e68a24f8e685179281f8c54",
+        "size": 1833
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "source-map",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page.js.map",
+        "role": "source-map",
+        "sha256": "a8ae20908e3aa88a005bf3b5cadedd7f1107cf28a6e4db9da80280fe9f54de95",
+        "size": 53
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "javascript",
+        "path": "apps/web/.next/server/app/(app)/(auth)/login/popup-callback/page_client-reference-manifest.js",
+        "role": "script",
+        "sha256": "f1d7a12b4d32e51e22e3a368d5e38f7192111a68ebc544bd947025f650487301",
+        "size": 86622
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/reset-password",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "kind": "directory",
+        "path": "apps/web/.next/server/app/(app)/(auth)/reset-password/page",
+        "size": 0
+      },
+      {
+        "depth": 0,
+        "integrity": "verified",
+        "kind": "json",
+        "path": "apps/web/.next/server/app/(app)/(auth)/reset-password/page/app-paths-manifest.json",
+        "sha256": "d88138b11b287500f99949f62cf72ceb43f1aa5bb1b479f17ed391a8bb5d9c6b",
+        "size": 84
+      }
+    ],
+    "entries_total": 6193,
+    "files": 5374,
+    "hashed_bytes": 121760785,
+    "path": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\web-runtimes\\prod.asar",
+    "root": "prod.asar",
+    "root_kind": "asar",
+    "truncated": false,
+    "unopened_nested": 0
+  },
+  "summary": "prod.asar (asar) holds 5374 files in 6193 entries; 38 nested container(s).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "no_disk_images",
+      "message": "Disk images (DMG), installers (PKG/MSI) and compressed tarballs are listed as single files, not opened."
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "examined": 120,
+    "total": 6193,
+    "next_offset": 120
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "C:\\Users\\28446\\AppData\\Local\\Programs\\Today CN\\versions\\0996472c-16b7-4cbd-9a2d-a11ae43ab2ce\\resources\\web-runtimes\\prod.asar"
+    }
+  ],
+  "links": []
+}

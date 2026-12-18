@@ -1,0 +1,45 @@
+{
+  "id": "ev_803ae70c29d96f66e7da383a189de11455aabe42baf9295c49a7f50cf04bf6eb",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14000ac71"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14000ac71",
+    "function": "FUN_14000ac10",
+    "pseudo_code": "\r\nvoid FUN_14000ac10(wchar_t *param_1,undefined8 param_2,wchar_t *param_3)\r\n\r\n{\r\n  DWORD DVar1;\r\n  int iVar2;\r\n  BOOL BVar3;\r\n  size_t sVar4;\r\n  HANDLE hHeap;\r\n  LPWSTR lpFilename;\r\n  LPWSTR lpCommandLine;\r\n  undefined8 uVar5;\r\n  longlong lVar6;\r\n  _STARTUPINFOW local_b8;\r\n  _PROCESS_INFORMATION local_48;\r\n  \r\n  sVar4 = wcslen(param_1);\r\n  if (sVar4 == 0x24) {\r\n    hHeap = GetProcessHeap();\r\n    lpFilename = HeapAlloc(hHeap,0,0x10000);\r\n    if (lpFilename != (LPWSTR)0x0) {\r\n      DVar1 = GetModuleFileNameW((HMODULE)0x0,lpFilename,0x8000);\r\n      if ((DVar1 != 0) && (DVar1 < 0x8000)) {\r\n        lVar6 = 0;\r\n        if ((param_3 != (wchar_t *)0x0) && (*param_3 != L'\\0')) {\r\n          sVar4 = wcslen(param_3);\r\n          lVar6 = sVar4 + 0x30;\r\n        }\r\n        lVar6 = (ulonglong)(DVar1 + 0xa0) + lVar6;\r\n        lpCommandLine = HeapAlloc(hHeap,0,lVar6 * 2);\r\n        local_b8.cb = 0x68;\r\n        local_b8.lpDesktop = (LPWSTR)0x0;\r\n        local_b8.lpTitle = (LPWSTR)0x0;\r\n        local_b8.hStdInput = (HANDLE)0x0;\r\n        local_b8.hStdOutput = (HANDLE)0x0;\r\n        local_b8.lpReserved = (LPWSTR)0x0;\r\n        local_b8.dwX = 0;\r\n        local_b8.dwY = 0;\r\n        local_b8.dwXSize = 0;\r\n        local_b8.dwYSize = 0;\r\n        local_b8.dwXCountChars = 0;\r\n        local_b8.dwYCountChars = 0;\r\n        local_b8.dwFillAttribute = 0;\r\n        local_b8.dwFlags = 0;\r\n        local_b8.wShowWindow = 0;\r\n        local_b8.cbReserved2 = 0;\r\n        local_b8.lpReserved2 = (LPBYTE)0x0;\r\n        local_b8.hStdError = (HANDLE)0x0;\r\n        if (lpCommandLine != (LPWSTR)0x0) {\r\n          if ((param_3 == (wchar_t *)0x0) || (*param_3 == L'\\0')) {\r\n            uVar5 = FUN_14000c7d0();\r\n            iVar2 = FUN_14000b3f0(lpCommandLine,lVar6,L\"\\\"%ls\\\" %ls %ls %ls %lld\",lpFilename,\r\n                                  L\"--today-startup-dialog-report\",param_1,param_2,uVar5);\r\n          }\r\n          else {\r\n            uVar5 = FUN_14000c7d0();\r\n            iVar2 = FUN_14000b3f0(lpCommandLine,lVar6,L\"\\\"%ls\\\" %ls %ls %ls %lld \\\"%ls%ls\\\"\",\r\n                                  lpFilename,L\"--today-startup-dialog-report\",param_1,param_2,uVar5,\r\n                                  L\"--antivirus-quarantined=\",param_3);\r\n          }\r\n          if ((0 < iVar2) &&\r\n             (BVar3 = CreateProcessW(lpFilename,lpCommandLine,(LPSECURITY_ATTRIBUTES)0x0,\r\n                                     (LPSECURITY_ATTRIBUTES)0x0,0,0x8000200,(LPVOID)0x0,(LPCWSTR)0x0\r\n                                     ,&local_b8,&local_48), BVar3 != 0)) {\r\n            CloseHandle(local_48.hThread);\r\n            CloseHandle(local_48.hProcess);\r\n          }\r\n          HeapFree(hHeap,0,lpCommandLine);\r\n        }\r\n      }\r\n      HeapFree(hHeap,0,lpFilename);\r\n    }\r\n  }\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14000ac10(wchar_t *param_1,undefined8 param_2,wchar_t *param_3);"
+  },
+  "summary": "Pseudo-C for FUN_14000ac10 from the Deep engine (76 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14000ac71"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

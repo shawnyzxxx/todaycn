@@ -1,0 +1,39 @@
+﻿{
+    "first_run_inner":  [
+                            1195,
+                            799
+                        ],
+    "first_run_default_ok":  true,
+    "stretched_drag":  "src=(1287,914) delta=(85,61)",
+    "stretched":  [
+                      1248,
+                      837
+                  ],
+    "stretched_outer":  "w=1211 h=838",
+    "first_close":  "closed via WM_CLOSE exit=0",
+    "relaunch_inner":  [
+                           1248,
+                           837
+                       ],
+    "relaunch_diff_px":  [
+                             0,
+                             0
+                         ],
+    "relaunch_ok":  true,
+    "shrink_drag":  "src=(1340,952) delta=(-300,-250)",
+    "shrink":  [
+                   1023,
+                   650
+               ],
+    "shrink_outer":  "w=1264 h=876",
+    "second_close":  "closed via WM_CLOSE exit=0",
+    "min_relaunch_inner":  [
+                               1023,
+                               650
+                           ],
+    "min_enforced_ok":  true,
+    "min_clamp_during_run":  true,
+    "third_close":  "closed via WM_CLOSE exit=0",
+    "sidecar_dir":  "C:\\Users\\28446\\AppData\\Local\\Temp\\todaycn-task3-iso-final2\\Today",
+    "iso":  "C:\\Users\\28446\\AppData\\Local\\Temp\\todaycn-task3-iso-final2"
+}

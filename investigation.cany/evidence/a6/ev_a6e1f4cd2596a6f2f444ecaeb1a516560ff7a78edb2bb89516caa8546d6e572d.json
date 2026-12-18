@@ -1,0 +1,42 @@
+{
+  "id": "ev_a6e1f4cd2596a6f2f444ecaeb1a516560ff7a78edb2bb89516caa8546d6e572d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "apple_objc_classes_list",
+  "params": {
+    "pattern": ""
+  },
+  "result": {
+    "classes": [],
+    "details": []
+  },
+  "summary": "0 Objective-C classes and categories.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "not_macho",
+      "message": "Objective-C metadata only exists in Mach-O images"
+    },
+    {
+      "code": "static_metadata_only",
+      "message": "classes registered at run time (objc_allocateClassPair) are not listed"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

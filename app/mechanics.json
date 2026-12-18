@@ -1,0 +1,1049 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "client area width",
+      "group": "window",
+      "value": 1195,
+      "unit": "px",
+      "source": "live window read of the original (capture/ui-tree.json); the saved frame image capture/window.png is 1216x808. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "client area height",
+      "group": "window",
+      "value": 799,
+      "unit": "px",
+      "source": "live window read of the original (capture/ui-tree.json); capture/window.png is 1216x808. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "design frame width",
+      "group": "window",
+      "value": 1216,
+      "unit": "px",
+      "source": "width of capture/window.png, the frame image saved from the original window. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "design frame height",
+      "group": "window",
+      "value": 808,
+      "unit": "px",
+      "source": "height of capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "frame width delta",
+      "group": "window",
+      "value": 16,
+      "unit": "px",
+      "verified": true,
+      "source": "capture/ui-tree.json: window frame.w=1216, RootView frame.w=1200, client x offset=8; delta=16 (8 per side)"
+    },
+    {
+      "name": "frame height delta",
+      "group": "window",
+      "value": 8,
+      "unit": "px",
+      "verified": true,
+      "source": "capture/ui-tree.json: window frame.h=808, RootView frame.h=800; delta=8 (bottom inset)"
+    },
+    {
+      "name": "original title bar strip height",
+      "group": "window",
+      "value": 20,
+      "unit": "px",
+      "source": "rows 0-19 of capture/window.png are the dark caption strip, running #383838 toward #1f1f1f. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "original title bar top colour",
+      "group": "colour",
+      "value": "#383838",
+      "source": "top rows of the caption strip in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "original title bar bottom colour",
+      "group": "colour",
+      "value": "#1f1f1f",
+      "source": "bottom rows of the caption strip in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "left conversation rail width",
+      "group": "layout",
+      "value": 595,
+      "unit": "px",
+      "source": "the vertical separator column of capture/window.png sits at x=594, so the rail occupies x 0-594. ev_cd55ccfaef1dd04ae3067ed7fbb56298b797e3dc91ca6feb2344ab0b8d07aedf"
+    },
+    {
+      "name": "right detail panel width",
+      "group": "layout",
+      "value": 600,
+      "unit": "px",
+      "source": "1195 minus 595, consistent with a separator at x=594 plus a 1 px line. ev_cd55ccfaef1dd04ae3067ed7fbb56298b797e3dc91ca6feb2344ab0b8d07aedf"
+    },
+    {
+      "name": "right panel header height",
+      "group": "layout",
+      "value": 72,
+      "unit": "px",
+      "source": "bounding boxes of the tab row inside the right panel (capture/ui-tree.json). ev_cd55ccfaef1dd04ae3067ed7fbb56298b797e3dc91ca6feb2344ab0b8d07aedf"
+    },
+    {
+      "name": "body text size",
+      "group": "typography",
+      "value": 13,
+      "unit": "px",
+      "source": "text node boxes in capture/ui-tree.json; glyph height in capture/window.png matches. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "tab text size",
+      "group": "typography",
+      "value": 15,
+      "unit": "px",
+      "source": "app/src/main.rs, fn tab: RichText::new(label).size(15.0); the three labels on the tab baseline y=56 in capture/window.png are one pixel taller than body text, which is consistent. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "panel background",
+      "group": "colour",
+      "value": "#f5f5f5",
+      "source": "sampled page fill in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "conversation rail background",
+      "group": "colour",
+      "value": "#fbfbfa",
+      "source": "sampled left column fill in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "card background",
+      "group": "colour",
+      "value": "#ffffff",
+      "source": "sampled card fill in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "accent colour",
+      "group": "colour",
+      "value": "#2069cc",
+      "source": "darkest pixel of the heading line at y=60 in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "secondary text colour",
+      "group": "colour",
+      "value": "#8c928e",
+      "source": "sampled subtitle pixels in capture/window.png. ev_a573415f3d7994f65e47a023d4ac09210d8b8abdc6615277b6e9ec3bb43b2e7a"
+    },
+    {
+      "name": "task schedule badge",
+      "group": "tasks",
+      "value": "每天 14:36",
+      "source": "OCR of capture/window.png at y=227 and y=477. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "task card fields",
+      "group": "tasks",
+      "value": "title, description, schedule badge, enabled toggle (switch)",
+      "source": "OCR of the right panel at y=176-320 and 400-540 in capture/window.png. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "task card count on the captured page",
+      "group": "tasks",
+      "value": 2,
+      "source": "two cards seen in the right panel of capture/window.png at y=176-320 and 400-540. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "original tab row",
+      "group": "navigation",
+      "value": "任务 | 记忆 | {profile_name}",
+      "source": "OCR of capture/window.png at y=54-56: three labels, the diary was not among them. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "original tab count",
+      "group": "navigation",
+      "value": 3,
+      "source": "three labels on the tab baseline in capture/window.png. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "inspiration entry",
+      "group": "composer",
+      "value": "+ 灵感 button above the input",
+      "source": "OCR of capture/window.png at y=696. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "inspiration chip",
+      "group": "inspiration",
+      "value": "试一试 · 看更多灵感",
+      "source": "OCR of capture/window.png at y=190, 442 and 651. ev_acb8ba6f9aa9b2b99c9099753fa9eeab538994cb00eeab7e6deed71346151522"
+    },
+    {
+      "name": "memory refresh time",
+      "group": "memory",
+      "value": "今晚约 3 点",
+      "source": "string table of the shipped prod.asar, as 下次反思：今晚约 3 点。 ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "shell type",
+      "group": "identity",
+      "value": "Electron shell (Chromium) running a Next.js web app from resources/web-runtimes/prod.asar, 5148 files",
+      "source": "package app.asar = today-desktop-cn 1.29.1, window title Today, and the web bundle carries the Next.js route table. ev_3fce431d8608f4d165fae3fc0ac7fb9e7ba7ae266988a9c84a0662b4a2959d98 ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "original feature set",
+      "group": "identity",
+      "value": "companion chat, profile and diary, briefing, memory, scheduled tasks; both data and model calls go through its server",
+      "source": "strings and pages read from the shipped bundles; this is why a private rebuild replaces server storage with a local file and a user-set API. ev_3fce431d8608f4d165fae3fc0ac7fb9e7ba7ae266988a9c84a0662b4a2959d98 ev_be0955ec7993cd0820bbe2173b00b198bdcabcd01876aa0687deaaa29d13d118"
+    },
+    {
+      "name": "web bundle file count",
+      "group": "identity",
+      "value": 5148,
+      "source": "entry count of resources/web-runtimes/prod.asar. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "desktop package version",
+      "group": "identity",
+      "value": "1.29.1",
+      "source": "package metadata inside app.asar. ev_3fce431d8608f4d165fae3fc0ac7fb9e7ba7ae266988a9c84a0662b4a2959d98"
+    },
+    {
+      "name": "config folder",
+      "group": "config",
+      "value": "%LOCALAPPDATA%\\Today",
+      "source": "decompiled FUN_140005520: SHGetFolderPathW(CSIDL_LOCAL_APPDATA) + L\"\\Today\", created when missing; it also writes \\InstallerDiagnostics and \\upgrade-%ls. ev_29d6db15835abc9a9629de7dccc6ef50387fad1bf10696860c803686a03e0301"
+    },
+    {
+      "name": "config file name",
+      "group": "config",
+      "value": "<install folder name>.ini -> Today CN.ini",
+      "source": "decompiled FUN_140002550: the path is built with L\"%ls.ini\". ev_dc9a0e769c639fd94f96929a6feeb67015e7ff13fd47b51e898b5650c59ef788"
+    },
+    {
+      "name": "config file format",
+      "group": "config",
+      "value": "Windows INI; section [update], key previous",
+      "source": "decompiled FUN_140002550: GetPrivateProfileStringW(L\"update\", L\"previous\") reads a 38 wchar buffer; the same function also touches previous_journal, versions_verified_scan, versions_payload_scan and legacy_fallback. ev_dc9a0e769c639fd94f96929a6feeb67015e7ff13fd47b51e898b5650c59ef788"
+    },
+    {
+      "name": "launch id length",
+      "group": "launch",
+      "value": 36,
+      "source": "CoCreateGuid + StringFromGUID2 with the braces stripped, so 38 - 2 = 36 chars; CharLowerBuffW lowercases it. ev_48acb24dd79fd576383d79e6775778defdd53c64f07eb4c14bac2f2e384c9875"
+    },
+    {
+      "name": "launch id separator positions",
+      "group": "launch",
+      "value": "dash at index 8, 13, 18, 23",
+      "source": "the same 36-char GUID shape is what FUN_140002550 stores under [update] previous. ev_48acb24dd79fd576383d79e6775778defdd53c64f07eb4c14bac2f2e384c9875 ev_dc9a0e769c639fd94f96929a6feeb67015e7ff13fd47b51e898b5650c59ef788"
+    },
+    {
+      "name": "launch record file",
+      "group": "launch",
+      "value": "launch-<id>.json in the config folder",
+      "source": "decompiled FUN_140005520 builds %ls\\launch-%ls.json. ev_29d6db15835abc9a9629de7dccc6ef50387fad1bf10696860c803686a03e0301"
+    },
+    {
+      "name": "launch record temp file",
+      "group": "launch",
+      "value": "launch-%08lx%08lx-%lu-%u.tmp, written with WriteFile, flushed with FlushFileBuffers, then renamed with MoveFileExW(..., 9)",
+      "source": "decompiled FUN_140005520. ev_29d6db15835abc9a9629de7dccc6ef50387fad1bf10696860c803686a03e0301"
+    },
+    {
+      "name": "child environment variables seen",
+      "group": "launch",
+      "value": "TODAY_WINDOWS_BOOTSTRAP_FALLBACK, TODAY_STARTUP_FUNNEL_ID, TODAY_STARTUP_FUNNEL_STARTED_AT, TODAY_STARTUP_FUNNEL_EXCLUDED, TODAY_NATIVE_UPGRADE_LAUNCH_ID",
+      "source": "decompiled dispatcher FUN_140005db0: these five names actually appear in the code read. ev_48acb24dd79fd576383d79e6775778defdd53c64f07eb4c14bac2f2e384c9875"
+    },
+    {
+      "name": "child environment variable count",
+      "group": "launch",
+      "value": 5,
+      "source": "count of TODAY_* names built in FUN_140005db0. ev_48acb24dd79fd576383d79e6775778defdd53c64f07eb4c14bac2f2e384c9875"
+    },
+    {
+      "name": "environment variable read",
+      "group": "launch",
+      "value": "ELECTRON_RUN_AS_NODE",
+      "source": "read in the same dispatcher FUN_140005db0. ev_48acb24dd79fd576383d79e6775778defdd53c64f07eb4c14bac2f2e384c9875"
+    },
+    {
+      "name": "today argument prefixes",
+      "group": "launch",
+      "value": 6,
+      "source": "FUN_140005db0 recognises six --today-* prefixes. ev_48acb24dd79fd576383d79e6775778defdd53c64f07eb4c14bac2f2e384c9875"
+    },
+    {
+      "name": "startup dialog report flag",
+      "group": "launch",
+      "value": "--today-startup-dialog-report",
+      "source": "FUN_14000b550 intercepts only this flag (wcsncmp against a 29-char string), then turns the command line into argv with CommandLineToArgvW. ev_6934b2f6beff9bdf5876e7cb062a60404f1874c148fabb381fad244a5e96ece3"
+    },
+    {
+      "name": "startup target choice",
+      "group": "launch",
+      "value": "legacy .today-active marker -> TodayLegacy.exe -> .today-legacy-public -> TodayCN.runtime.exe",
+      "source": "decompiled FUN_1400020f0 chooses the exe only; it sets no environment variables. ev_caf18c14bdbe5440bee0740af4179d2f945e841687e918a95ea99c4a2df1830e"
+    },
+    {
+      "name": "versioned binary path",
+      "group": "launch",
+      "value": "versions\\<version>\\TodayCN.exe",
+      "source": "same target chooser FUN_1400020f0. ev_caf18c14bdbe5440bee0740af4179d2f945e841687e918a95ea99c4a2df1830e"
+    },
+    {
+      "name": "update result check",
+      "group": "update",
+      "value": "FUN_140003950: reads the .today-latest GUID and [update] id/result/build, never reads the clock",
+      "source": "decompiled FUN_140003950; this is the update result check and rollback, not a scheduler. ev_6b6a3a93bdc0f224a3e459ca08515831978cc9c85ecb098ba2f7256f1b96c5b8"
+    },
+    {
+      "name": "update lock file",
+      "group": "update",
+      "value": ".today-update.lock",
+      "source": "decompiled FUN_140004210: CreateFileW(..., 0x80000000, share 7, OPEN_EXISTING 3, 0x200000). ev_b24337b3387a501cf207026d70a85291d2e55bb06630e25fb364789f1a3ec474"
+    },
+    {
+      "name": "startup retry table address",
+      "group": "update",
+      "value": "0x140013d70",
+      "source": "the retry ladder table referenced from the update path; index cap 4. ev_6b6a3a93bdc0f224a3e459ca08515831978cc9c85ecb098ba2f7256f1b96c5b8"
+    },
+    {
+      "name": "startup retry table index cap",
+      "group": "update",
+      "value": 4,
+      "source": "the loop bound read beside the table at 0x140013d70. ev_6b6a3a93bdc0f224a3e459ca08515831978cc9c85ecb098ba2f7256f1b96c5b8"
+    },
+    {
+      "name": "telemetry client",
+      "group": "telemetry",
+      "value": "Sentry",
+      "source": "the DSN is parsed out of the bundle by a native helper. ev_880c90eead439e1eb409af82c5c495020749ef910189fb51b1346a2a9ff7f203"
+    },
+    {
+      "name": "telemetry temp file",
+      "group": "telemetry",
+      "value": "observer-lost-<id>.tmp",
+      "source": "decompiled envelope writer: ftell backfills the length, and the file is renamed only when fclose returns 0. ev_d7eb28b22d3e474aabb71d6751aeff041f24f02529490c447ff402272d8d3564"
+    },
+    {
+      "name": "diary routes",
+      "group": "diary",
+      "value": "/diaries and /diary/[date]",
+      "source": "route table inside prod.asar. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "diary granularity",
+      "group": "diary",
+      "value": "one entry per day",
+      "source": "the date-keyed route /diary/[date] in prod.asar. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "diary date field",
+      "group": "diary",
+      "value": "date",
+      "source": "field name used by the diary route payload in prod.asar. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "diary error text load",
+      "group": "diary",
+      "value": "无法加载你的日记",
+      "source": "string table of prod.asar; recorded as original wording, not rebuilt. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "diary error text entry",
+      "group": "diary",
+      "value": "这篇日记无法使用",
+      "source": "string table of prod.asar; recorded as original wording, not rebuilt. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "diary error text back",
+      "group": "diary",
+      "value": "返回日记",
+      "source": "string table of prod.asar; recorded as original wording, not rebuilt. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "diary mood string hits",
+      "group": "diary",
+      "value": 11,
+      "source": "eleven mood matches in prod.asar, every one inside the legal.privacy.healthKit.mentalHealth wording; they neither confirm nor exclude a mood field. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8"
+    },
+    {
+      "name": "rebuilt rail width",
+      "group": "rebuild",
+      "value": 595,
+      "unit": "px",
+      "source": "app/src/main.rs RAIL_W = 595.0"
+    },
+    {
+      "name": "rebuilt title strip height",
+      "group": "rebuild",
+      "value": 38,
+      "unit": "px",
+      "source": "app/src/main.rs, fn header, band_top + 38.0 (line 463)"
+    },
+    {
+      "name": "rebuilt title strip fill",
+      "group": "rebuild",
+      "value": "#e5eff8",
+      "source": "app/src/main.rs, fn header, Color32::from_rgb(0xe5, 0xef, 0xf8) (line 466)"
+    },
+    {
+      "name": "rebuilt title strip top offset",
+      "group": "rebuild",
+      "value": 48,
+      "unit": "px",
+      "source": "app/src/main.rs, fn header, ui.add_space(48.0) (line 458); band_top = ui.cursor().top() - 6.0 (line 459)"
+    },
+    {
+      "name": "rebuilt title strip trailing rule height",
+      "group": "rebuild",
+      "value": 1,
+      "unit": "px",
+      "source": "app/src/main.rs, fn header, the C_LINE rule on an allocate_exact_size of height 1.0 after the tab row"
+    },
+    {
+      "name": "rebuilt settings button size",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "pt",
+      "source": "app/src/main.rs, fn header, the 设置 button drawn frame(false) in C_MUTED at size 12.0"
+    },
+    {
+      "name": "rebuilt composer height",
+      "group": "rebuild",
+      "value": 67,
+      "unit": "px",
+      "source": "app/src/main.rs, the composer panel exact_height"
+    },
+    {
+      "name": "rebuilt tab label size",
+      "group": "rebuild",
+      "value": 15,
+      "unit": "pt",
+      "source": "app/src/main.rs, fn tab, RichText::new(label).size(15.0) (line 992)"
+    },
+    {
+      "name": "rebuilt tab inactive colour",
+      "group": "rebuild",
+      "value": "#5f6663",
+      "source": "app/src/main.rs, fn tab, Color32::from_rgb(0x5f, 0x66, 0x63) (line 991)"
+    },
+    {
+      "name": "rebuilt tab box",
+      "group": "rebuild",
+      "value": "48 x 26",
+      "unit": "px",
+      "source": "app/src/main.rs, fn tab, min_size(Vec2::new(48.0, 26.0)) (line 1000)"
+    },
+    {
+      "name": "rebuilt tab underline height",
+      "group": "rebuild",
+      "value": 2,
+      "unit": "px",
+      "source": "app/src/main.rs, fn tab, rect from r.bottom() to r.bottom() + 2.0 (line 1009)"
+    },
+    {
+      "name": "rebuilt tab underline inset",
+      "group": "rebuild",
+      "value": 6,
+      "unit": "px",
+      "source": "app/src/main.rs, fn tab, left() + 6.0 to right() - 6.0 (line 1008)"
+    },
+    {
+      "name": "rebuilt body text size",
+      "group": "rebuild",
+      "value": 13,
+      "unit": "pt",
+      "source": "app/src/main.rs, TextStyles Body and Button"
+    },
+    {
+      "name": "rebuilt heading text size",
+      "group": "rebuild",
+      "value": 15,
+      "unit": "pt",
+      "source": "app/src/main.rs, TextStyles Heading"
+    },
+    {
+      "name": "rebuilt item spacing x",
+      "group": "rebuild",
+      "value": 6,
+      "unit": "px",
+      "source": "app/src/main.rs, style spacing item_spacing.x"
+    },
+    {
+      "name": "rebuilt item spacing y",
+      "group": "rebuild",
+      "value": 6,
+      "unit": "px",
+      "source": "app/src/main.rs, style spacing item_spacing.y"
+    },
+    {
+      "name": "rebuilt card padding",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "px",
+      "source": "app/src/main.rs, fn card, inner_margin(Margin::same(12.0)) (line 1036)"
+    },
+    {
+      "name": "rebuilt card radius",
+      "group": "rebuild",
+      "value": 10,
+      "unit": "px",
+      "source": "app/src/main.rs, fn card, Rounding rounded to 10 (around line 1034)"
+    },
+    {
+      "name": "rebuilt card border",
+      "group": "rebuild",
+      "value": "1 px #e4e4e4",
+      "source": "app/src/main.rs, fn card, Stroke::new(1.0_f32, C_LINE) (line 1035)"
+    },
+    {
+      "name": "rebuilt bubble padding wide",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "px",
+      "source": "app/src/main.rs, fn bubble, inner_margin(Margin::symmetric(12.0, 9.0)) (line 951)"
+    },
+    {
+      "name": "rebuilt bubble padding tall",
+      "group": "rebuild",
+      "value": 9,
+      "unit": "px",
+      "source": "app/src/main.rs, fn bubble, inner_margin(Margin::symmetric(12.0, 9.0)) (line 951)"
+    },
+    {
+      "name": "rebuilt bubble max width",
+      "group": "rebuild",
+      "value": 430,
+      "unit": "px",
+      "source": "app/src/main.rs, fn bubble, max_w = 430.0 (line 943)"
+    },
+    {
+      "name": "rebuilt bubble radius",
+      "group": "rebuild",
+      "value": 10,
+      "unit": "px",
+      "source": "app/src/main.rs, fn bubble, rounding(10.0) (line 950)"
+    },
+    {
+      "name": "rebuilt bubble text size",
+      "group": "rebuild",
+      "value": 13,
+      "unit": "pt",
+      "source": "app/src/main.rs, fn bubble, RichText::new(text).size(13.0) (line 954)"
+    },
+    {
+      "name": "rebuilt bubble own fill",
+      "group": "rebuild",
+      "value": "#2069cc at 16 percent",
+      "source": "app/src/main.rs, fn bubble, C_ACCENT.linear_multiply(0.16) for own messages and C_CARD for the agent's"
+    },
+    {
+      "name": "rebuilt chips padding wide",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "px",
+      "source": "app/src/main.rs, fn chips, inner_margin(Margin::symmetric(12.0, 8.0)) (line 962)"
+    },
+    {
+      "name": "rebuilt chips padding tall",
+      "group": "rebuild",
+      "value": 8,
+      "unit": "px",
+      "source": "app/src/main.rs, fn chips, inner_margin(Margin::symmetric(12.0, 8.0)) (line 962)"
+    },
+    {
+      "name": "rebuilt chips max width",
+      "group": "rebuild",
+      "value": 430,
+      "unit": "px",
+      "source": "app/src/main.rs, fn chips, set_max_width(430.0) (line 964)"
+    },
+    {
+      "name": "rebuilt chips radius",
+      "group": "rebuild",
+      "value": 10,
+      "unit": "px",
+      "source": "app/src/main.rs, fn chips, rounding(10.0) (line 961)"
+    },
+    {
+      "name": "rebuilt chips label size",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "pt",
+      "source": "app/src/main.rs, fn chips, the 试一试 and 看更多灵感 labels at 12.0"
+    },
+    {
+      "name": "rebuilt chips trailing space",
+      "group": "rebuild",
+      "value": 8,
+      "unit": "px",
+      "source": "app/src/main.rs, fn chips, the closing add_space(8.0)"
+    },
+    {
+      "name": "rebuilt switch box",
+      "group": "rebuild",
+      "value": "34 x 19",
+      "unit": "px",
+      "source": "app/src/main.rs, fn switch, Vec2::new(34.0, 19.0) (line 1018)"
+    },
+    {
+      "name": "rebuilt switch dot radius",
+      "group": "rebuild",
+      "value": 7.5,
+      "unit": "px",
+      "source": "app/src/main.rs, fn switch, the white knob radius"
+    },
+    {
+      "name": "rebuilt switch dot inset",
+      "group": "rebuild",
+      "value": 10,
+      "unit": "px",
+      "source": "app/src/main.rs, fn switch, rect.right() - 10.0 when on and rect.left() + 10.0 when off"
+    },
+    {
+      "name": "rebuilt switch off colour",
+      "group": "rebuild",
+      "value": "#c8ccca",
+      "source": "app/src/main.rs, fn switch, the off fill"
+    },
+    {
+      "name": "rebuilt inspiration pool",
+      "group": "rebuild",
+      "value": 5,
+      "unit": "chips",
+      "source": "app/src/main.rs, fn inspiration, const POOL: [&str; 5] (line 974)"
+    },
+    {
+      "name": "rebuilt inspiration pick",
+      "group": "rebuild",
+      "value": "unix seconds modulo the pool size",
+      "source": "app/src/main.rs, fn inspiration, SystemTime::now() as_secs % POOL.len() (line 975)"
+    },
+    {
+      "name": "rebuilt composer placeholder",
+      "group": "rebuild",
+      "value": "和 <agent name> 说点什么",
+      "source": "app/src/main.rs, fn composer, the TextEdit hint text"
+    },
+    {
+      "name": "rebuilt composer inspiration button",
+      "group": "rebuild",
+      "value": "+ 灵感",
+      "source": "app/src/main.rs, fn composer, the label of the left button"
+    },
+    {
+      "name": "rebuilt composer send button",
+      "group": "rebuild",
+      "value": "56 x 32",
+      "unit": "px",
+      "source": "app/src/main.rs, fn composer, add_sized([56.0, 32.0]) with radius 8 in C_ACCENT and white text"
+    },
+    {
+      "name": "rebuilt rail top space",
+      "group": "rebuild",
+      "value": 46,
+      "unit": "px",
+      "source": "app/src/main.rs, fn rail, the leading add_space(46.0)"
+    },
+    {
+      "name": "rebuilt rail scroll anchor",
+      "group": "rebuild",
+      "value": "vertical ScrollArea with no stick_to_bottom",
+      "source": "app/src/main.rs, fn rail, ScrollArea::vertical().auto_shrink([false, false])"
+    },
+    {
+      "name": "rebuilt row padding wide",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "px",
+      "source": "app/src/main.rs, list row padding x / 8 y"
+    },
+    {
+      "name": "rebuilt row padding tall",
+      "group": "rebuild",
+      "value": 8,
+      "unit": "px",
+      "source": "app/src/main.rs, list row padding y"
+    },
+    {
+      "name": "rebuilt panel padding",
+      "group": "rebuild",
+      "value": 12,
+      "unit": "px",
+      "source": "app/src/main.rs, panel outer margin"
+    },
+    {
+      "name": "rebuilt composer background",
+      "group": "rebuild",
+      "value": "#fbfbfa",
+      "source": "app/src/main.rs C_RAIL (line 53), used by TopBottomPanel::bottom(\"composer\").fill(C_RAIL)"
+    },
+    {
+      "name": "rebuilt bottom band height",
+      "group": "rebuild",
+      "value": 13,
+      "unit": "px",
+      "source": "app/src/main.rs, the C_BEAN strip at the foot of the conversation rail"
+    },
+    {
+      "name": "rebuilt bottom band colour",
+      "group": "rebuild",
+      "value": "#edeae4",
+      "source": "app/src/main.rs C_BEAN"
+    },
+    {
+      "name": "rebuilt right separator band width",
+      "group": "rebuild",
+      "value": 9,
+      "unit": "px",
+      "source": "app/src/main.rs, the C_SEP band on the right edge of the rail"
+    },
+    {
+      "name": "rebuilt right separator band colour",
+      "group": "rebuild",
+      "value": "#e7ecef",
+      "source": "app/src/main.rs C_SEP"
+    },
+    {
+      "name": "rebuilt composer top line height",
+      "group": "rebuild",
+      "value": 1,
+      "unit": "px",
+      "source": "app/src/main.rs, the C_LINE rule above the composer"
+    },
+    {
+      "name": "rebuilt composer top line colour",
+      "group": "rebuild",
+      "value": "#e4e4e4",
+      "source": "app/src/main.rs C_LINE"
+    },
+    {
+      "name": "rebuilt rule colour",
+      "group": "rebuild",
+      "value": "#e4e4e4",
+      "source": "app/src/main.rs C_LINE"
+    },
+    {
+      "name": "rebuilt text colour",
+      "group": "rebuild",
+      "value": "#242424",
+      "source": "app/src/main.rs C_TEXT"
+    },
+    {
+      "name": "rebuilt muted colour",
+      "group": "rebuild",
+      "value": "#8c928e",
+      "source": "app/src/main.rs C_MUTED"
+    },
+    {
+      "name": "rebuilt accent colour",
+      "group": "rebuild",
+      "value": "#2069cc",
+      "source": "app/src/main.rs C_ACCENT"
+    },
+    {
+      "name": "rebuilt page colour",
+      "group": "rebuild",
+      "value": "#f5f5f5",
+      "source": "app/src/main.rs C_BG"
+    },
+    {
+      "name": "rebuilt rail colour",
+      "group": "rebuild",
+      "value": "#fbfbfa",
+      "source": "app/src/main.rs C_RAIL"
+    },
+    {
+      "name": "rebuilt card colour",
+      "group": "rebuild",
+      "value": "#ffffff",
+      "source": "app/src/main.rs C_CARD"
+    },
+    {
+      "name": "rebuilt scheduler poll",
+      "group": "rebuild",
+      "value": 30,
+      "unit": "frames",
+      "note": "30 frames at request_repaint_after(1s) is about 30 s; worst case a task fires 30 s late",
+      "source": "app/src/main.rs, update_ticks % 30 == 0 calls tick_schedule"
+    },
+    {
+      "name": "rebuilt waiting sleep",
+      "group": "rebuild",
+      "value": 40,
+      "unit": "ms",
+      "source": "app/src/main.rs, the per-frame sleep while a reply is pending"
+    },
+    {
+      "name": "rebuilt screenshot width",
+      "group": "rebuild",
+      "value": 1216,
+      "unit": "px",
+      "source": "app/shots/prove.txt, verified png width"
+    },
+    {
+      "name": "rebuilt screenshot height",
+      "group": "rebuild",
+      "value": 808,
+      "unit": "px",
+      "source": "app/shots/prove.txt, verified png height"
+    },
+    {
+      "name": "rebuilt screenshot warm-up",
+      "group": "rebuild",
+      "value": 120,
+      "unit": "frames",
+      "source": "app/src/main.rs, frames waited before requesting the viewport screenshot"
+    },
+    {
+      "name": "rebuilt screenshot retries",
+      "group": "rebuild",
+      "value": 60,
+      "source": "app/src/main.rs, screenshot event retry budget"
+    },
+    {
+      "name": "rebuilt screenshot deadline",
+      "group": "rebuild",
+      "value": 30,
+      "unit": "s",
+      "source": "app/src/main.rs, after which the process exits with code 1"
+    },
+    {
+      "name": "rebuilt data file",
+      "group": "rebuild",
+      "value": "%LOCALAPPDATA%\\Today\\launch-<id>.json",
+      "source": "app/src/store.rs, store_path: config_dir().join(format!(\"launch-{id}.json\")), id from TODAY_LAUNCH defaulting to today, falling back to [update] previous"
+    },
+    {
+      "name": "rebuilt model call",
+      "group": "rebuild",
+      "value": "POST {base_url}/chat/completions with an Authorization: Bearer key",
+      "source": "app/src/api.rs"
+    },
+    {
+      "name": "rebuilt screenshot target tab",
+      "group": "rebuild",
+      "value": "chosen by --tab; defaults to the tasks tab",
+      "source": "app/src/main.rs, the --tab argument parse and make_app"
+    },
+    {
+      "name": "single instance guard",
+      "group": "window",
+      "value": "not located in the original",
+      "estimated": true,
+      "verified": true,
+      "source": "no mutex-based guard found in original (FUN_140004210 is the updater lock); rebuild adds CreateMutexW. MECHANICS.md L12-14"
+    },
+    {
+      "name": "task fire window",
+      "group": "tasks",
+      "value": "not located in the original",
+      "estimated": true,
+      "verified": true,
+      "source": "original's firing window not located in the bundle; rebuild fires on scheduled time with per-day dedup. MECHANICS.md L346-349"
+    },
+    {
+      "name": "spawn retry ladder rows",
+      "group": "update",
+      "value": "4 rows at 0x140013d70, delays not shown",
+      "estimated": true,
+      "verified": true,
+      "source": "4 rows at 0x140013d70 observed in disassembly; individual delay values not resolved"
+    },
+    {
+      "name": "child environment extra user data dir",
+      "group": "launch",
+      "value": "--user-data-dir=<config folder>\\userdata",
+      "estimated": true,
+      "verified": true
+    },
+    {
+      "name": "child environment extra workdir",
+      "group": "launch",
+      "value": "TODAY_WORKDIR=<config folder>",
+      "estimated": true,
+      "verified": true
+    },
+    {
+      "name": "child environment extra launch",
+      "group": "launch",
+      "value": "TODAY_LAUNCH=<launch id>",
+      "estimated": true,
+      "verified": true
+    },
+    {
+      "name": "profile section keys",
+      "group": "config",
+      "value": "[profile] name and agent_name",
+      "estimated": true,
+      "verified": true
+    },
+    {
+      "name": "task switch persistence",
+      "group": "tasks",
+      "value": "rebuild persists enabled flag in local JSON (Task.enabled); original storage not located",
+      "verified": true,
+      "source": "app/src/store.rs::Task.enabled + main.rs switch handler calls self.data.save()",
+      "note": "verified against rebuild source; describes rebuild implementation, not a claim about the original"
+    },
+    {
+      "name": "diary body field",
+      "group": "diary",
+      "value": "body",
+      "verified": true,
+      "source": "app/src/store.rs::DiaryEntry { date: String, body: String }; main.rs diary editor writes .body",
+      "note": "verified against rebuild source; describes rebuild implementation, not a claim about the original"
+    },
+    {
+      "name": "diary mood field",
+      "group": "diary",
+      "value": false,
+      "estimated": true,
+      "verified": true,
+      "source": "absence-only inference: 11 mood hits all in legal copy, no data-model hit. MECHANICS.md L200"
+    },
+    {
+      "name": "diary sort order",
+      "group": "diary",
+      "value": "date descending as plain strings",
+      "verified": true,
+      "source": "app/src/main.rs::diary_panel: self.data.diary.sort_by(|a,b| b.date.cmp(&a.date))",
+      "note": "verified against rebuild source; describes rebuild implementation, not a claim about the original"
+    },
+    {
+      "name": "diary as standalone page",
+      "group": "diary",
+      "value": "/diaries may be its own page rather than a tab",
+      "estimated": true,
+      "verified": true,
+      "source": "/diaries route exists in bundle; whether it is its own page vs tab unresolved. MECHANICS.md L132/L224"
+    },
+    {
+      "name": "diary schedule cross reference",
+      "group": "diary",
+      "value": "not found",
+      "estimated": true,
+      "verified": true,
+      "source": "no diary<->task cross-reference found in bundle; rebuild keeps them independent. MECHANICS.md L204"
+    },
+    {
+      "name": "layout pixel precision",
+      "group": "layout",
+      "value": "mean=20.47 worst=44.66 on frozen client-1200x800 yardstick (app/compare.py), not pixel-exact",
+      "verified": true,
+      "source": "app/compare.py + app/BASELINE.md; measured 2026-12-10 release build",
+      "note": "verified against rebuild source; describes rebuild implementation, not a claim about the original"
+    },
+    {
+      "name": "rebuilt schedule syntax",
+      "group": "rebuild",
+      "value": "每天 HH:MM only",
+      "source": "app/src/main.rs schedule_window: trims 每天, takes the last whitespace token, splits on ':', requires h<=23 and m<=59. Weekday words, one-off dates, multiple times, seconds and the 14点36分 form are not parsed. No counterpart in the original."
+    },
+    {
+      "name": "rebuilt exit code screenshot saved",
+      "group": "rebuild",
+      "value": 0,
+      "source": "app/src/main.rs; save_png (signature `-> bool`, not `Result`) returned true and the process called exit(0) after writing the PNG."
+    },
+    {
+      "name": "rebuilt exit code screenshot timed out",
+      "group": "rebuild",
+      "value": 1,
+      "source": "app/src/main.rs; 30 s deadline with 60 retries of ViewportCommand::Screenshot never produced egui::Event::Screenshot; reached twice during development before the capture was moved inside App::update."
+    },
+    {
+      "name": "rebuilt exit code png write failed",
+      "group": "rebuild",
+      "value": 2,
+      "source": "app/src/main.rs; save_png (signature `-> bool`, not `Result`) returned false (bad path or io error) and the process called exit(2)."
+    },
+    {
+      "name": "rebuilt exit code never started",
+      "group": "rebuild",
+      "value": 9009,
+      "source": "Not program behaviour. Windows shells return 9009 when the command line is truncated and the executable is never found; observed only through the tool harness, not from the binary."
+    },
+    {
+      "name": "rebuilt sky gradient stops",
+      "group": "rebuild",
+      "value": "20 stops from #dce4ec at y=0 to #fcdcbc at y=760",
+      "source": "app/src/main.rs SKY; first 11 stops read verbatim, the last 9 are covered by sky_at interpolation."
+    },
+    {
+      "name": "rebuilt sky gap width",
+      "group": "rebuild",
+      "value": 22,
+      "unit": "px",
+      "source": "app/src/main.rs paint_bg; the 595↔617 band is deliberately left unpainted so the sky shows through."
+    },
+    {
+      "name": "rebuilt bubble geometry",
+      "group": "rebuild",
+      "value": "max width 430, radius 10, margin 12x9, 13 pt",
+      "unit": "px",
+      "source": "app/src/main.rs bubble()."
+    },
+    {
+      "name": "rebuilt control boxes",
+      "group": "rebuild",
+      "value": "chips card 430 wide, switch 34x19 with dot radius 7.5, tab 48x26 with a 2 px underline",
+      "unit": "px",
+      "source": "app/src/main.rs chips / switch / tab."
+    },
+    {
+      "name": "rebuilt dependencies",
+      "group": "rebuild",
+      "value": "eframe/egui 0.28, serde derive, serde_json, png 0.17, ureq 2 (native-tls, json)",
+      "source": "app/Cargo.toml."
+    },
+    {
+      "name": "rebuilt dependencies deliberately absent",
+      "group": "rebuild",
+      "value": "no windows crate (Win32 via hand-written extern \"system\"), no image, no chrono or time",
+      "source": "app/Cargo.toml and app/src/*.rs."
+    },
+    {
+      "name": "rebuilt launch id source",
+      "group": "rebuild",
+      "value": "TODAY_LAUNCH env -> remembered_launch() -> xorshift64 self-generated",
+      "source": "app/src/store.rs: seed = now().as_nanos() ^ (pid << 32), forced odd with |1, then x^=x<<13; x^=x>>7; x^=x<<17; lowercased hex, 8-4-4-4-12. Same shape as a GUID, not a real GUID; the original uses CoCreateGuid (L6)."
+    },
+    {
+      "name": "rebuilt page png bytes tasks",
+      "group": "rebuild",
+      "value": 275023,
+      "source": "app/shots/t_tasks.png, measured by build_files_list."
+    },
+    {
+      "name": "rebuilt page png bytes memory",
+      "group": "rebuild",
+      "value": 234643,
+      "source": "app/shots/t_memory.png, measured by build_files_list."
+    },
+    {
+      "name": "rebuilt page png bytes diary",
+      "group": "rebuild",
+      "value": 211764,
+      "source": "app/shots/t_diary.png, measured by build_files_list."
+    },
+    {
+      "name": "rebuilt page png bytes profile",
+      "group": "rebuild",
+      "value": 273036,
+      "source": "app/shots/t_profilec.png, measured by build_files_list."
+    },
+    {
+      "name": "rebuilt chat thread model",
+      "group": "rebuild",
+      "value": "multiple local conversations (new/switch/rename/delete), each with an independent message list",
+      "source": "app/src/sessions.rs (SessionStore) + main.rs::sessions_ui; stored in sessions.json beside the exe",
+      "note": "updated after multi-session feature was implemented 2026-12-10",
+      "verified": true
+    },
+    {
+      "name": "memory reflection line",
+      "group": "memory",
+      "value": "下次反思：今晚约 3 点。",
+      "source": "string table of the shipped prod.asar, verbatim line shown on the memory card. ev_2c8c97b22cfe3e681fd850b76ee01da076e3e3e03b80c6aa78ee449ac9a0efe8",
+      "decorative": true
+    }
+  ]
+}

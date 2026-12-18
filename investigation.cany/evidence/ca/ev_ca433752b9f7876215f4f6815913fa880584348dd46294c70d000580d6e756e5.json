@@ -1,0 +1,45 @@
+{
+  "id": "ev_ca433752b9f7876215f4f6815913fa880584348dd46294c70d000580d6e756e5",
+  "subject": {
+    "kind": "pe",
+    "sha256": "a28f90d0d80e34c2ae365186f35571668c264e815a643bbcf02a3e3cb8154e19",
+    "name": "TodayCN.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1400053c0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x1400053c0",
+    "function": "FUN_1400053c0",
+    "pseudo_code": "\r\nBOOL FUN_1400053c0(wchar_t *param_1,wchar_t *param_2,LPPROCESS_INFORMATION param_3)\r\n\r\n{\r\n  BOOL BVar1;\r\n  DWORD dwErrCode;\r\n  size_t sVar2;\r\n  size_t sVar3;\r\n  HANDLE pvVar4;\r\n  LPWSTR lpCommandLine;\r\n  _STARTUPINFOW local_a8;\r\n  \r\n  local_a8.cb = 0;\r\n  local_a8._4_4_ = 0;\r\n  local_a8.lpReserved = (LPWSTR)0x0;\r\n  local_a8.lpDesktop = (LPWSTR)0x0;\r\n  local_a8.lpTitle = (LPWSTR)0x0;\r\n  local_a8.dwX = 0;\r\n  local_a8.dwY = 0;\r\n  local_a8.dwXSize = 0;\r\n  local_a8.dwYSize = 0;\r\n  local_a8.hStdError = (HANDLE)0x0;\r\n  local_a8.dwXCountChars = 0;\r\n  local_a8.dwYCountChars = 0;\r\n  local_a8.dwFillAttribute = 0;\r\n  local_a8.dwFlags = 0;\r\n  local_a8.wShowWindow = 0;\r\n  local_a8.cbReserved2 = 0;\r\n  local_a8._68_4_ = 0;\r\n  local_a8.lpReserved2 = (LPBYTE)0x0;\r\n  local_a8.hStdInput = (HANDLE)0x0;\r\n  local_a8.hStdOutput = (HANDLE)0x0;\r\n  sVar2 = wcslen(param_2);\r\n  sVar3 = wcslen(param_1);\r\n  pvVar4 = GetProcessHeap();\r\n  lpCommandLine = HeapAlloc(pvVar4,0,(sVar2 + sVar3) * 2 + 8);\r\n  local_a8.cb = 0x68;\r\n  if (lpCommandLine == (LPWSTR)0x0) {\r\n    SetLastError(8);\r\n    return 0;\r\n  }\r\n  FUN_140001070(lpCommandLine,sVar2 + sVar3 + 4,L\"\\\"%ls\\\" %ls\",param_1,param_2);\r\n  BVar1 = CreateProcessW(param_1,lpCommandLine,(LPSECURITY_ATTRIBUTES)0x0,(LPSECURITY_ATTRIBUTES)0x0\r\n                         ,0,0,(LPVOID)0x0,(LPCWSTR)0x0,&local_a8,param_3);\r\n  if (BVar1 == 0) {\r\n    dwErrCode = GetLastError();\r\n    pvVar4 = GetProcessHeap();\r\n    HeapFree(pvVar4,0,lpCommandLine);\r\n    SetLastError(dwErrCode);\r\n  }\r\n  else {\r\n    pvVar4 = GetProcessHeap();\r\n    HeapFree(pvVar4,0,lpCommandLine);\r\n    CloseHandle(param_3->hThread);\r\n  }\r\n  return BVar1;\r\n}\r\n\r\n",
+    "signature": "BOOL FUN_1400053c0(wchar_t *param_1,wchar_t *param_2,LPPROCESS_INFORMATION param_3);"
+  },
+  "summary": "Pseudo-C for FUN_1400053c0 from the Deep engine (58 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1400053c0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}
