@@ -39,14 +39,14 @@ const BG_COLOR: [f32; 4] = [0.9608, 0.9608, 0.9608, 1.0];
 ///
 /// `size` 为 [screenshot_w, screenshot_h]（逻辑点 = 物理像素，ppp 固定 1.0，
 /// 与既有验证基线 1195×799 的像素扫描方法保持一致）。
-pub fn render_screenshot(path: &str, launch: &str, size: [f32; 2]) -> i32 {
-    let code = render_impl(path, launch, size);
+pub fn render_screenshot(path: &str, launch: &str, size: [f32; 2], open_tier_menu: bool) -> i32 {
+    let code = render_impl(path, launch, size, open_tier_menu);
     // 无论成败，释放已在 render_impl 内完成；这里统一按退出码结束进程，
     // 避免后续 eframe 初始化逻辑（单实例守卫 SetForegroundWindow 等）被执行。
     code
 }
 
-fn render_impl(path: &str, launch: &str, size: [f32; 2]) -> i32 {
+fn render_impl(path: &str, launch: &str, size: [f32; 2], open_tier_menu: bool) -> i32 {
     let sw = size[0].max(1.0) as u32;
     let sh = size[1].max(1.0) as u32;
 
@@ -132,6 +132,17 @@ fn render_impl(path: &str, launch: &str, size: [f32; 2]) -> i32 {
     // shot=Some(path)：与原生 --screenshot 一致（隐藏附件按钮、att_w=0），
     // load_img_cache 照常执行；make_app 内部会 remember_launch + data.save()（TASK-11 sidecar）。
     let mut app = make_app(&egui_ctx, Some(path.to_string()), launch.to_string());
+
+    // 仅供离屏验收：预置档位菜单开关，避免注入鼠标事件触发发送链路。
+    if open_tier_menu {
+        app.tier_menu_open = true;
+    }
+    // 只在离屏路径复用真实回复入口，不触发发送，也不持久化引用草稿。
+    if std::env::var("TODAY_SCREENSHOT_REPLY").as_deref() == Ok("last") {
+        if let Some(index) = app.data.messages.len().checked_sub(1) {
+            app.quote_message(index);
+        }
+    }
 
     // ── 7. 手动驱动 N 帧：布局收敛 + 纹理就绪后绘到 FBO ──
     let ppp = 1.0_f32; // 逻辑点 = 物理像素，FBO 尺寸即截图尺寸

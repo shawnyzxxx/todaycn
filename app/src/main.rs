@@ -17,7 +17,7 @@ use eframe::egui;
 use egui::{Color32, FontFamily, FontId, RichText, Rounding, Stroke, TextStyle, Vec2};
 use std::collections::HashMap;
 use std::sync::Arc;
-use store::{Attachment, Data, ImageData, Message, Sender};
+use store::{Attachment, Data, ImageData, Message, ReplyQuote, Sender};
 use theme as T;
 use tray_icon::{TrayIconBuilder, TrayIcon, TrayIconEvent, Icon as TrayIconIcon};
 use tray_icon::menu::{Menu, MenuItem, MenuEvent};
@@ -88,6 +88,7 @@ enum BubbleOp {
 struct App {
     data: Data,
     draft: String,
+    draft_quote: Option<ReplyQuote>,
     pending: Pending,
     /// 流式响应接收端：API 线程发送，主线程 poll 消费。
     stream_rx: Option<std::sync::mpsc::Receiver<StreamChunk>>,
@@ -120,10 +121,10 @@ struct App {
     search_query: String,
     /// 消息搜索栏是否展开
     show_search: bool,
-    /// 滚动回底：上一条已知消息数
-    rail_last_msg_count: usize,
-    /// 滚动回底：本帧需执行回底
-    rail_scroll_to_bottom: bool,
+    /// 当前会话中尚未在底部读到的回复和定时提醒（原始消息索引）。
+    rail_unread: Vec<usize>,
+    /// 点击回底后持续追踪流式增长的底边，直到到达或用户中断。
+    rail_returning: bool,
     /// 托盘是否已初始化
     tray_ready: bool,
     /// 左侧会话栏是否折叠
@@ -138,6 +139,9 @@ struct App {
     settings_search: String,
     /// 会话搜索
     session_search: String,
+    /// Composer 档位菜单是否打开
+    tier_menu_open: bool,
+    tier_menu_cursor: Option<usize>,
 }
 
 impl App {
@@ -191,6 +195,7 @@ impl App {
         Self {
             data,
             draft,
+            draft_quote: None,
             pending: Pending::Idle,
             stream_rx: None,
             stream_target: None,
@@ -218,8 +223,8 @@ impl App {
             test_conn: None,
             search_query: String::new(),
             show_search: false,
-            rail_last_msg_count: 0,
-            rail_scroll_to_bottom: false,
+            rail_unread: Vec::new(),
+            rail_returning: false,
             tray_ready: false,
             sidebar_collapsed: false,
             artifact_open: false,
@@ -227,6 +232,8 @@ impl App {
             hotkeys_open: false,
             settings_search: String::new(),
             session_search: String::new(),
+            tier_menu_open: false,
+            tier_menu_cursor: None,
         }
     }
 
@@ -294,22 +301,43 @@ impl App {
         }
     }
 
-    fn send(&mut self) {
-        if self.pending != Pending::Idle { return; }
-        let text = self.draft.trim().to_string();
-        if text.is_empty() {
-            return;
-        }
-        self.draft.clear();
-        // TASK-11：发送即清空持久化草稿（经 send_text 内的 save() 一起落盘成缺省/空串），
-        // 不等 30 帧同步，避免同步窗口内退出留下过期草稿。
-        self.data.draft.clear();
-        self.send_text(text);
+    fn quote_message(&mut self, index: usize) -> bool {
+        let Some(m) = self.data.messages.get(index) else { return false; };
+        let source = if let Some(a) = &m.attachment {
+            format!("附件：{}", a.name)
+        } else if m.text.trim().is_empty() && m.image.is_some() {
+            "图片".into()
+        } else {
+            m.text.split_whitespace().collect::<Vec<_>>().join(" ")
+        };
+        if source.is_empty() { return false; }
+        let mut chars = source.chars();
+        let mut preview: String = chars.by_ref().take(120).collect();
+        if chars.next().is_some() { preview.push('…'); }
+        let author = match m.from {
+            Sender::User => self.data.settings.profile_name.clone(),
+            Sender::Agent => self.data.settings.agent_name.clone(),
+        };
+        self.draft_quote = Some(ReplyQuote { author, preview });
+        true
     }
 
-    /// 把给定文本作为「用户消息」走既有发送链路。B-1 气泡重发复用此入口：
-    /// 原消息内容被复制一份作为新的用户消息发出（不删原条）。
-    fn send_text(&mut self, text: String) {
+    fn take_composed_message(&mut self) -> Option<(String, Option<ReplyQuote>)> {
+        if self.pending != Pending::Idle || self.draft.trim().is_empty() { return None; }
+        let text = std::mem::take(&mut self.draft).trim().to_owned();
+        // 发送即清空持久化草稿，不等待下一次自动保存。
+        self.data.draft.clear();
+        Some((text, self.draft_quote.take()))
+    }
+
+    fn send(&mut self) {
+        if let Some((text, quote)) = self.take_composed_message() {
+            self.send_text(text, quote);
+        }
+    }
+
+    /// Composer 和气泡重发共用发送链路；重发保留自己的引用，不取当前草稿引用。
+    fn send_text(&mut self, text: String, quote: Option<ReplyQuote>) {
         if !matches!(self.pending, Pending::Idle) {
             return;
         }
@@ -317,6 +345,7 @@ impl App {
             timestamp: wall_secs() as u64,
             from: Sender::User,
             text,
+            quote,
             ..Default::default()
         });
         self.data.save();
@@ -359,13 +388,25 @@ impl App {
         });
     }
 
+    /// 重发指定用户消息；保留该消息自己的引用，不消费当前 Composer 草稿。
+    fn resend_message(&mut self, index: usize) {
+        let Some(message) = self.data.messages.get(index) else { return; };
+        let text = message.text.clone();
+        let quote = message.quote.clone();
+        self.send_text(text, quote);
+    }
+
     fn poll(&mut self) {
         let rx = match self.stream_rx.as_ref() {
             Some(rx) => rx,
             None => return,
         };
         let Some((session, index)) = &self.stream_target else { return };
-        let mut target = if *session == self.session_store.active_id {
+        let active = *session == self.session_store.active_id;
+        let mut mark_first = |m: &Message| {
+            if active && m.text.is_empty() { self.rail_unread.push(*index); }
+        };
+        let mut target = if active {
             self.data.messages.get_mut(*index)
         } else {
             self.session_store.sessions.iter_mut().find(|s| s.id == *session)
@@ -376,6 +417,7 @@ impl App {
                 Ok(StreamChunk::Text(chunk)) => {
                     if let Some(m) = target.as_mut() {
                         if !chunk.is_empty() && m.text.is_empty() {
+                            mark_first(m);
                             self.stream_started = Some(std::time::Instant::now());
                         }
                         m.text.push_str(&chunk);
@@ -384,6 +426,7 @@ impl App {
                 Ok(StreamChunk::Done) => break,
                 Ok(StreamChunk::Error(e)) => {
                     if let Some(m) = target.as_mut() {
+                        mark_first(m);
                         m.text = format!("❌ {e}");
                         m.error = true;
                     }
@@ -392,6 +435,7 @@ impl App {
                 Err(std::sync::mpsc::TryRecvError::Empty) => return,
                 Err(std::sync::mpsc::TryRecvError::Disconnected) => {
                     if let Some(m) = target.as_mut() {
+                        mark_first(m);
                         m.text.push_str("\n连接中断，请重试。");
                         m.error = true;
                     }
@@ -462,6 +506,7 @@ impl App {
                 continue;
             }
             self.data.tasks[i].last_fired = Some(today.clone());
+            self.rail_unread.push(self.data.messages.len());
             self.data.messages.push(Message {
                 timestamp: wall_secs() as u64,
                 from: Sender::Agent,
@@ -502,7 +547,7 @@ impl App {
             [("概念入门", "用直观的例子解释一个概念"), ("比较方案", "按成本、风险和收益对比方案"), ("研究提纲", "列出研究问题和资料来源"), ("梳理证据", "区分给定材料中的事实与推测")],
             [("故事开头", "写一个有悬念的故事开头"), ("头脑风暴", "提出五个不同方向的创意"), ("设计角色", "构思角色的动机与成长经历"), ("旅行灵感", "设计一个轻松的周末行程")],
         ];
-        let top = ((ui.available_height() - Self::composer_height(ui) - 160.0) * 0.36).max(6.0);
+        let top = ((ui.available_height() - self.composer_height(ui) - 160.0) * 0.36).max(6.0);
         egui::ScrollArea::vertical().id_source("landing").auto_shrink([false,false]).show(ui, |ui| {
             ui.add_space(top);
             let name = self.data.settings.profile_name.trim();
@@ -541,69 +586,172 @@ impl App {
         });
     }
 
+    fn magnifier(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center() - egui::vec2(1.5, 1.5);
+        let stroke = Stroke::new(1.5_f32, color);
+        ui.painter().circle_stroke(c, 4.7, stroke);
+        ui.painter().line_segment([c + Vec2::splat(3.3), c + Vec2::splat(7.0)], stroke);
+    }
+
+    /// 以 painter 绘制齿轮图标，避免依赖系统字体中的齿轮字形。
+    fn gear_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center();
+        let stroke = Stroke::new(1.35_f32, color);
+        ui.painter().circle_stroke(c, 3.0, stroke);
+        ui.painter().circle_stroke(c, 5.0, stroke);
+        for angle in [0.0_f32, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0] {
+            let direction = egui::Vec2::angled(angle.to_radians());
+            ui.painter().line_segment([c + direction * 5.0, c + direction * 6.8], stroke);
+        }
+    }
+
+    /// 手绘向上发送箭头，避免依赖字体字形并保证各 Windows 字体一致。
+    fn send_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center() + egui::vec2(0.0, 1.0);
+        let stroke = Stroke::new(1.9_f32, color);
+        ui.painter().line_segment([c + egui::vec2(0.0, 5.5), c + egui::vec2(0.0, -5.5)], stroke);
+        ui.painter().line_segment([c + egui::vec2(-4.2, -1.3), c + egui::vec2(0.0, -5.5)], stroke);
+        ui.painter().line_segment([c + egui::vec2(4.2, -1.3), c + egui::vec2(0.0, -5.5)], stroke);
+    }
+
+    /// 手绘关闭图标，替代可能缺字形的 Unicode 乘号。
+    fn close_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center();
+        let stroke = Stroke::new(1.45_f32, color);
+        ui.painter().line_segment([c + egui::vec2(-4.0, -4.0), c + egui::vec2(4.0, 4.0)], stroke);
+        ui.painter().line_segment([c + egui::vec2(4.0, -4.0), c + egui::vec2(-4.0, 4.0)], stroke);
+    }
+
+    /// 绘制清晰的菜单图标，用于窄侧栏的展开控制。
+    fn menu_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center();
+        let stroke = Stroke::new(1.45_f32, color);
+        for y in [-4.0, 0.0, 4.0] {
+            ui.painter().line_segment([c + egui::vec2(-5.0, y), c + egui::vec2(5.0, y)], stroke);
+        }
+    }
+
+    /// 手绘左向折叠箭头，避免依赖字体箭头字形。
+    fn collapse_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center();
+        let stroke = Stroke::new(1.45_f32, color);
+        ui.painter().line_segment([c + egui::vec2(3.5, -4.0), c + egui::vec2(-1.5, 0.0)], stroke);
+        ui.painter().line_segment([c + egui::vec2(-1.5, 0.0), c + egui::vec2(3.5, 4.0)], stroke);
+        ui.painter().line_segment([c + egui::vec2(-5.0, -5.0), c + egui::vec2(-5.0, 5.0)], stroke);
+    }
+
+    /// 手绘铅笔图标，保证重命名入口不依赖扩展字形。
+    fn pencil_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center();
+        let stroke = Stroke::new(1.45_f32, color);
+        let start = c + egui::vec2(-3.5, 3.5);
+        let end = c + egui::vec2(3.0, -3.0);
+        ui.painter().line_segment([start, end], stroke);
+        ui.painter().line_segment([start + egui::vec2(-0.8, 2.0), start + egui::vec2(1.2, 1.2)], stroke);
+        ui.painter().line_segment([end + egui::vec2(-1.0, -1.0), end + egui::vec2(1.0, 1.0)], stroke);
+    }
+
+    /// 手绘确认勾，保证内联重命名的保存操作始终可见。
+    fn check_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center();
+        let stroke = Stroke::new(1.7_f32, color);
+        ui.painter().line_segment([c + egui::vec2(-4.0, 0.0), c + egui::vec2(-1.2, 3.0)], stroke);
+        ui.painter().line_segment([c + egui::vec2(-1.2, 3.0), c + egui::vec2(4.2, -3.0)], stroke);
+    }
+
+    /// 手绘 ✦ Sparkles 图标，用于 Composer 档位菜单触发器。
+    fn sparkles_icon(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
+        let c = rect.center() + egui::vec2(-1.5, 1.0);
+        let stroke = Stroke::new(1.25_f32, color);
+        let points = [(0., -6.), (1.6, -1.6), (5.5, 0.), (1.6, 1.6),
+            (0., 6.), (-1.6, 1.6), (-5.5, 0.), (-1.6, -1.6)];
+        ui.painter().add(egui::Shape::closed_line(
+            points.into_iter().map(|(x,y)| c + egui::vec2(x,y)).collect(), stroke));
+        let star = c + egui::vec2(6., -5.);
+        for v in [egui::vec2(1.8, 0.), egui::vec2(0., 1.8)] {
+            ui.painter().line_segment([star - v, star + v], stroke);
+        }
+    }
+
+    fn toggle_search(&mut self, ctx: &egui::Context) {
+        self.show_search = !self.show_search;
+        self.search_query.clear();
+        let field = if self.show_search { "message_find" } else { "composer_draft" };
+        ctx.memory_mut(|m| m.request_focus(egui::Id::new(field)));
+    }
+
     fn chat_messages(&mut self, ui: &mut egui::Ui) {
-        // 消息搜索栏（带动画）
-        let search_active = self.show_search || !self.search_query.is_empty();
-        let search_anim = ui.ctx().animate_bool_with_time(
-            egui::Id::new("search_bar"),
-            search_active,
-            0.25,
-        );
-        if search_anim > 0.01 {
-            let alpha = |c: Color32| -> Color32 {
-                Color32::from_rgba_premultiplied(
-                    (c.r() as f32 * search_anim) as u8,
-                    (c.g() as f32 * search_anim) as u8,
-                    (c.b() as f32 * search_anim) as u8,
-                    (c.a() as f32 * search_anim) as u8,
-                )
-            };
+        let mut reset_scroll = false;
+        let reveal = ui.ctx().animate_bool_with_time(egui::Id::new("search_bar"), self.show_search, 0.16);
+        if self.show_search {
+            let id = egui::Id::new("message_find");
+            let focus = ui.memory(|m| m.has_focus(id));
+            let border = if focus { T::ACCENT } else { T::BORDER };
+            let mut close = false;
             ui.horizontal(|ui| {
-                ui.add_space(8.0);
-                let mut q = self.search_query.clone();
-                let resp = ui.add(
-                    egui::TextEdit::singleline(&mut q)
-                        .hint_text("搜索消息…")
-                        .desired_width(ui.available_width() - 28.0),
-                );
-                if self.show_search && ui.ctx().data_mut(|d| d.remove_temp::<bool>(egui::Id::new("focus_find"))).unwrap_or(false) {
-                    resp.request_focus();
-                }
-                if resp.changed() && self.show_search {
-                    self.search_query = q;
-                }
-                if ui.button("✕").clicked() {
-                    self.search_query.clear();
-                    self.show_search = false;
-                }
+                ui.set_opacity(reveal);
+                let cancel = egui::vec2(44.0, 28.0);
+                let width = ui.available_width() - cancel.x - ui.spacing().item_spacing.x;
+                egui::Frame::none().fill(T::CARD)
+                    .rounding(Rounding::same(T::RADIUS_SM))
+                    .stroke(Stroke::new(1.0_f32, border))
+                    .inner_margin(egui::Margin::symmetric(8.0, 3.0))
+                    .show(ui, |ui| {
+                        ui.set_width((width - 18.0).max(60.0));
+                        ui.spacing_mut().item_spacing.x = 6.0;
+                        let (icon, _) = ui.allocate_exact_size(Vec2::splat(16.0), egui::Sense::hover());
+                        Self::magnifier(ui, icon, T::TEXT_TERTIARY);
+                        let field_width = (ui.available_width() - 28.0).max(24.0);
+                        let response = ui.add(egui::TextEdit::singleline(&mut self.search_query)
+                            .id(id).frame(false).margin(Vec2::ZERO)
+                            .hint_text("搜索当前会话").desired_width(field_width));
+                        reset_scroll = response.changed();
+                        if !self.search_query.is_empty() {
+                            let clear = ui.add_sized([22.0, 22.0], egui::Button::new("").frame(false))
+                                .on_hover_text("清空关键词");
+                            Self::close_icon(ui, clear.rect, T::TEXT_SECONDARY);
+                            if clear.clicked() {
+                                self.search_query.clear();
+                                response.request_focus();
+                                reset_scroll = true;
+                            }
+                        }
+                    });
+                close = ui.add_sized(cancel, egui::Button::new("取消").frame(false))
+                    .on_hover_text("退出搜索 (Esc)").clicked();
             });
+            if close { self.toggle_search(ui.ctx()); reset_scroll = false; }
             ui.add_space(4.0);
-            // 匹配计数
-            if !self.search_query.is_empty() {
-                let q_lower = self.search_query.to_lowercase();
-                let hits = self.data.messages.iter()
-                    .filter(|m| m.text.to_lowercase().contains(&q_lower))
-                    .count();
-                ui.label(
-                    RichText::new(format!("{} 条匹配", hits))
-                        .size(11.0)
-                        .color(alpha(T::TEXT_SECONDARY)),
-                );
-                ui.add_space(2.0);
+        }
+        let q_lower = self.search_query.trim().to_lowercase();
+        let matches = (!q_lower.is_empty()).then(|| self.data.messages.iter().enumerate()
+            .filter_map(|(i, m)| m.text.to_lowercase().contains(&q_lower).then_some(i))
+            .collect::<Vec<_>>());
+        if let Some(indices) = &matches {
+            if indices.is_empty() {
+                ui.add_space((ui.available_height() * 0.25).min(80.0));
+                ui.vertical_centered(|ui| {
+                    let (icon, _) = ui.allocate_exact_size(Vec2::splat(26.0), egui::Sense::hover());
+                    Self::magnifier(ui, icon, T::TEXT_SECONDARY);
+                    ui.label(RichText::new("没有找到匹配的消息").strong().color(T::TEXT_PRIMARY));
+                    ui.label(RichText::new("换个关键词，或清空搜索查看全部消息").size(12.0).color(T::TEXT_SECONDARY));
+                });
+                return;
             }
+            ui.label(RichText::new(format!("{} 条匹配", indices.len())).size(11.0).color(T::TEXT_SECONDARY));
         }
-
-        // ── AI Chat Landing：零状态入口 ──
-        if self.data.messages.is_empty() && self.search_query.is_empty() {
-            self.chat_landing(ui);
-            return;
+        // 空关键词沿用聊天位置；仅过滤结果使用独立滚动状态。
+        let filtering = matches.is_some();
+        let mut list = egui::ScrollArea::vertical()
+            .id_source(("rail_scroll", &self.session_store.active_id, filtering))
+            .stick_to_bottom(!filtering)
+            .auto_shrink([false, false]);
+        if reset_scroll && filtering { list = list.vertical_scroll_offset(0.0); }
+        if self.rail_returning && !filtering && ui.rect_contains_pointer(ui.available_rect_before_wrap())
+            && ui.input(|i| i.raw_scroll_delta.y != 0.0 || i.pointer.primary_down()) {
+            self.rail_returning = false;
         }
-
-        let scroll = egui::ScrollArea::vertical()
-            .id_source(("rail_scroll", &self.session_store.active_id, self.show_search))
-            .stick_to_bottom(!self.show_search)
-            .auto_shrink([false, false])
-            .show(ui, |ui| {
+        let scroll = list.show(ui, |ui| {
                 ui.add_space(10.0);
                 ui.vertical(|ui| {
                     ui.set_width(ui.available_width());
@@ -611,8 +759,9 @@ impl App {
                     // 避免在遍历 self.data.messages 的同时改它。
                     let mut ops: Vec<(usize, BubbleOp)> = Vec::new();
                     let now = wall_secs();
-                    let q_lower = self.search_query.to_lowercase();
-                    for i in 0..self.data.messages.len() {
+                    let count = matches.as_ref().map_or(self.data.messages.len(), Vec::len);
+                    for row in 0..count {
+                        let i = matches.as_ref().map_or(row, |indices| indices[row]);
                         let from = self.data.messages[i].from;
                         let text = self.data.messages[i].text.clone();
                         let ts = self.data.messages[i].timestamp;
@@ -623,11 +772,8 @@ impl App {
                             self.stream_started.map_or(1.0, |t|(t.elapsed().as_secs_f32()/0.24).min(1.0))
                         } else {1.0};
                         if fade<1.0 {ui.ctx().request_repaint();}
-                        // 消息搜索过滤
-                        if !q_lower.is_empty() && !text.to_lowercase().contains(&q_lower) {
-                            continue;
-                        }
                         let att = self.data.messages[i].attachment.clone();
+                        let quote = self.data.messages[i].quote.as_ref();
                         let img = self.data.messages[i].image.clone();
                         let tex = img
                             .as_ref()
@@ -650,7 +796,7 @@ impl App {
                                             err,
                                             true,
                                             tex.as_ref(),
-                                            att.as_ref(),
+                                            att.as_ref(), quote,
                                             confirm,
                                             i,
                                             &mut ops,
@@ -665,7 +811,7 @@ impl App {
                                     err,
                                     false,
                                     tex.as_ref(),
-                                    att.as_ref(),
+                                    att.as_ref(), quote,
                                     confirm,
                                     i,
                                     &mut ops,
@@ -677,12 +823,7 @@ impl App {
                     // 统一结算气泡操作（删除要防误删：第一次点进入确认态，3 秒内再点才删）。
                     for (i, op) in ops {
                         match op {
-                            BubbleOp::Resend => {
-                                if i < self.data.messages.len() {
-                                    let t = self.data.messages[i].text.clone();
-                                    self.send_text(t);
-                                }
-                            }
+                            BubbleOp::Resend => self.resend_message(i),
                             BubbleOp::Delete => match self.confirm_delete {
                                 Some((ci, t)) if ci == i && now - t < 3.0 => {
                                     if i < self.data.messages.len() {
@@ -693,6 +834,12 @@ impl App {
                                             }
                                         }
                                         self.data.messages.remove(i);
+                                        self.rail_unread.retain_mut(|idx| {
+                                            if *idx == i { return false; }
+                                            if *idx > i { *idx -= 1; }
+                                            true
+                                        });
+                                        if self.data.messages.is_empty() { self.rail_returning = false; }
                                         self.session_store.sync_now(&self.data.messages);
                                         self.data.save();
                                     }
@@ -703,16 +850,9 @@ impl App {
                                 }
                             },
                             BubbleOp::Reply(ri) => {
-                                if ri < self.data.messages.len() {
-                                    let quoted = &self.data.messages[ri].text;
-                                    // 截取前 60 字作为引用预览
-                                    let preview: String = quoted
-                                        .chars()
-                                        .take(60)
-                                        .chain(if quoted.chars().count() > 60 { Some('…') } else { None })
-                                        .collect();
-                                    self.draft.insert_str(0,&format!("> 「{preview}」\n\n"));
-                                    ui.memory_mut(|m|m.request_focus(egui::Id::new("composer_draft")));
+                                if self.quote_message(ri) {
+                                    ui.memory_mut(|m| m.request_focus(egui::Id::new("composer_draft")));
+                                    ui.ctx().request_repaint();
                                 }
                             },
                         }
@@ -733,84 +873,248 @@ impl App {
                     }
                 });
                 ui.add_space(6.0);
+                if !filtering && self.rail_returning {
+                    ui.scroll_to_cursor(Some(egui::Align::Max));
+                }
             });
-        // 回底滚动指令
-        if self.rail_scroll_to_bottom {
-            self.rail_scroll_to_bottom = false;
+        if self.data.messages.is_empty() && self.show_search { self.toggle_search(ui.ctx()); }
+        if filtering { return; }
+        let viewport = scroll.inner_rect;
+        let gap = (scroll.content_size.y - viewport.height()).max(0.0) - scroll.state.offset.y;
+        if gap <= 0.01 {
+            self.rail_returning = false;
+            self.rail_unread.clear();
+        }
+        let count = self.rail_unread.len();
+        let visible = !self.rail_returning && (gap > 48.0 || count > 0);
+        if Self::rail_button(ui, viewport, scroll.id, visible, count) {
+            self.rail_returning = true;
             ui.ctx().request_repaint();
-            let mut st = scroll.state;
-            st.offset.y = scroll.content_size.y;
-            st.store(ui.ctx(), scroll.id);
         }
+    }
 
-        // 检测是否显示回底浮动按钮
-        let inner_rect = scroll.inner_rect;
-        let visible_h = inner_rect.height();
-        let offset_y = scroll.state.offset.y;
-        let content_h = scroll.content_size.y;
-        let away_from_bottom = content_h > visible_h && offset_y + visible_h + 50.0 < content_h;
-
-        let msg_count = self.data.messages.len();
-        let has_new = msg_count > self.rail_last_msg_count;
-        self.rail_last_msg_count = msg_count;
-        // 新消息来了且用户本来就停在底部，自动回底
-        if has_new && !away_from_bottom {
-            let mut st = scroll.state;
-            st.offset.y = scroll.content_size.y;
-            st.store(ui.ctx(), scroll.id);
+    // Astryx ChatLayoutScrollButton：图标淡入，有新消息时展开为带计数的胶囊。
+    fn rail_button(ui: &mut egui::Ui, viewport: egui::Rect, id: egui::Id, visible: bool, count: usize) -> bool {
+        let fade = ui.ctx().animate_bool_with_time(id.with("visible"), visible, 0.16);
+        let expand = ui.ctx().animate_bool_with_time(id.with("label"), count > 0, 0.18);
+        if fade <= 0.01 || viewport.height() < 44.0 || viewport.width() < 40.0 { return false; }
+        let label = if count > 0 { format!("{count} 条新消息") } else { String::new() };
+        let galley = ui.painter().layout_no_wrap(label.clone(), FontId::proportional(13.0), T::CARD);
+        let extra = (galley.size().x + 10.0) * expand;
+        let width = if extra + 44.0 <= viewport.width() { 36.0 + extra } else { 36.0 };
+        let center = egui::pos2(viewport.center().x, viewport.bottom() - 28.0 + (1.0 - fade) * 4.0);
+        let rect = egui::Rect::from_center_size(center, egui::vec2(width, 36.0));
+        let mut lit = false;
+        let mut clicked = false;
+        if visible {
+            let r = ui.interact(rect, id.with("back_bottom"), egui::Sense::click());
+            let hint = if count == 0 { "回到最新消息".to_owned() } else { format!("{label}，回到底部") };
+            r.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), &hint));
+            lit = r.hovered() || r.has_focus();
+            clicked = r.clicked();
+            r.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(hint);
         }
+        let mut p = ui.painter().with_clip_rect(viewport);
+        p.set_opacity(fade);
+        let accent = if lit { T::ACCENT_HOVER } else { T::ACCENT };
+        let (bg, fg) = if count > 0 { (accent, T::CARD) } else { (T::CARD, accent) };
+        p.rect_filled(rect.translate(egui::vec2(0.0, 2.0)), 18.0, T::TEXT_PRIMARY.gamma_multiply(0.08));
+        p.rect(rect, 18.0, bg, Stroke::new(1.0_f32, if lit || count > 0 { accent } else { T::BORDER }));
+        let c = egui::pos2(rect.left() + 18.0, center.y);
+        let line = Stroke::new(1.8_f32, fg);
+        p.line_segment([c - egui::vec2(0.0, 6.0), c + egui::vec2(0.0, 6.0)], line);
+        for dx in [-5.5, 5.5] {
+            p.line_segment([c + egui::vec2(dx, 0.5), c + egui::vec2(0.0, 6.0)], line);
+        }
+        if count > 0 && width > 40.0 {
+            let mut text = p.with_clip_rect(rect.shrink(4.0));
+            text.set_opacity(fade * expand);
+            text.galley(egui::pos2(rect.left() + 33.0, center.y - galley.size().y * 0.5), galley, fg);
+        }
+        clicked
+    }
 
-        // 浮动回底按钮（弹簧动效）
-        let raw = ui.ctx().animate_bool_with_time(
-            egui::Id::new("rail_back_bottom"),
-            away_from_bottom,
-            0.45,
-        );
-        let spring = if raw < 0.01 { 0.0 } else {
-            let t = raw;
-            // 临界阻尼弹簧近似 → 轻微 overshoot 后收敛
-            1.0 - (-7.0 * t).exp() * (1.0 + 7.0 * t + 18.0 * t * t)
-        };
-        if spring > 0.01 {
-            let scale = 0.5 + 0.5 * spring;
-            let alpha = spring;
-            let size = 36.0 * scale;
-            let btn_rect = egui::Rect::from_min_size(
-                egui::pos2(inner_rect.right() - size - 8.0, inner_rect.bottom() - size - 8.0),
-                egui::vec2(size, size),
-            );
-            let bg = T::ACCENT;
-            let bg = Color32::from_rgba_premultiplied(
-                (bg.r() as f32 * alpha) as u8,
-                (bg.g() as f32 * alpha) as u8,
-                (bg.b() as f32 * alpha) as u8,
-                (bg.a() as f32 * alpha) as u8,
-            );
-            let fg = Color32::from_rgba_premultiplied(255, 255, 255, (255.0 * alpha) as u8);
-            let resp = ui.put(
-                btn_rect,
-                egui::Button::new(RichText::new("↓").size(18.0 * scale).color(fg))
-                    .fill(bg)
-                    .rounding(egui::Rounding::same(18.0 * scale))
-                    .min_size(egui::vec2(size, size)),
-            );
-            if resp.clicked() {
-                self.rail_scroll_to_bottom = true;
+    fn composer_height(&self, ui: &egui::Ui) -> f32 {
+        let base = if ui.ctx().screen_rect().height() < 540.0 { L::COMPOSER_COMPACT_H } else { L::COMPOSER_H };
+        base + if self.draft_quote.is_some() { Self::QUOTE_H + 6.0 } else { 0.0 }
+    }
+
+    const QUOTE_H: f32 = 44.0;
+
+    fn paint_quote(ui: &egui::Ui, rect: egui::Rect, quote: &ReplyQuote, dismissible: bool) {
+        let painter = ui.painter_at(rect);
+        painter.rect_filled(rect, T::RADIUS_SM, T::ACCENT_LIGHT);
+        let bar = egui::Rect::from_min_size(rect.left_top() + egui::vec2(4.0, 7.0), egui::vec2(2.0, rect.height() - 14.0));
+        painter.rect_filled(bar, 1.0, T::ACCENT);
+        let width = rect.width() - if dismissible { 43.0 } else { 22.0 };
+        let preview = Self::tier_text(ui, quote.preview.clone(), 12.0, T::TEXT_SECONDARY, width);
+        let author = Self::tier_text(ui, format!("回复 {}", quote.author), 11.0, T::ACCENT_HOVER, width);
+        painter.galley(rect.left_top() + egui::vec2(12.0, 5.0), author, T::ACCENT_HOVER);
+        painter.galley(rect.left_top() + egui::vec2(12.0, 22.0), preview, T::TEXT_SECONDARY);
+    }
+
+    fn tier_text(ui: &egui::Ui, text: String, size: f32, color: Color32, width: f32) -> std::sync::Arc<egui::Galley> {
+        let mut job = egui::text::LayoutJob::simple_singleline(text, egui::FontId::proportional(size), color);
+        job.wrap = egui::text::TextWrapping::truncate_at_width(width.max(1.0));
+        ui.painter().layout_job(job)
+    }
+
+    fn close_tier_menu(&mut self, ctx: &egui::Context, restore_focus: bool) {
+        self.tier_menu_open = false;
+        self.tier_menu_cursor = None;
+        if restore_focus {
+            ctx.memory_mut(|m| m.request_focus(egui::Id::new("composer_tier_trigger")));
+        }
+    }
+
+    fn handle_tier_menu_keys(&mut self, ctx: &egui::Context) {
+        use egui::{Key, Modifiers};
+        let choose = ctx.input_mut(|input| {
+            input.consume_key(Modifiers::NONE, Key::Enter) | input.consume_key(Modifiers::NONE, Key::Space)
+        });
+        let close = ctx.input_mut(|input| input.consume_key(Modifiers::NONE, Key::Escape));
+        if close {
+            self.close_tier_menu(ctx, true);
+            return;
+        }
+        if ctx.input(|input| input.key_pressed(Key::Tab)) {
+            self.close_tier_menu(ctx, false);
+            return;
+        }
+        let mov = ctx.input_mut(|input| {
+            if input.consume_key(Modifiers::NONE, Key::ArrowDown) { 1 }
+            else if input.consume_key(Modifiers::NONE, Key::ArrowUp) { -1 }
+            else { 0 }
+        });
+        if mov != 0 {
+            let models = self.tier_models();
+            let start = self.tier_menu_cursor.map_or(if mov > 0 { -1 } else { 3 }, |i| i as i32);
+            self.tier_menu_cursor = (1..=3).map(|step| (start + mov * step).rem_euclid(3) as usize)
+                .find(|&i| !models[i].is_empty());
+        }
+        if choose {
+            if let Some(i) = self.tier_menu_cursor {
+                self.switch_tier(i);
+                self.close_tier_menu(ctx, true);
             }
         }
     }
 
-    fn composer_height(ui: &egui::Ui) -> f32 {
-        if ui.ctx().screen_rect().height() < 540.0 { L::COMPOSER_COMPACT_H } else { L::COMPOSER_H }
+    // Astryx ChatComposer footer: ghost 触发器，整块为一个点击目标。
+    fn tier_selector(&mut self, ui: &mut egui::Ui, available: f32, compact: bool) {
+        if available < 28.0 || !ui.is_enabled() {
+            self.close_tier_menu(ui.ctx(), false);
+            if available < 28.0 { return; }
+        }
+        let icon_only = available < 82.0;
+        let text = Self::tier_text(ui, self.tier_caption(compact), 12.0, T::ACCENT_HOVER,
+            available.min(240.0) - 50.0);
+        let width = if icon_only { 28.0 } else { (text.size().x + 50.0).min(available) };
+        let (_, rect) = ui.allocate_space(egui::vec2(width, 30.0));
+        let trigger = ui.interact(rect, egui::Id::new("composer_tier_trigger"), egui::Sense::click());
+        let caption = self.tier_caption(false);
+        trigger.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), format!("模型档位：{caption}")));
+        let toggled = trigger.clicked();
+        if toggled {
+            if self.tier_menu_open {
+                self.close_tier_menu(ui.ctx(), true);
+            } else {
+                self.tier_menu_open = true;
+                self.tier_menu_cursor = self.current_tier()
+                    .or_else(|| self.tier_models().iter().position(|m| !m.is_empty()));
+                trigger.request_focus();
+            }
+        }
+        if self.tier_menu_open {
+            ui.memory_mut(|m| m.set_focus_lock_filter(trigger.id, egui::EventFilter {
+                vertical_arrows: true,
+                escape: true,
+                ..Default::default()
+            }));
+        }
+        if trigger.hovered() || trigger.has_focus() || self.tier_menu_open {
+            ui.painter().rect_filled(rect, T::RADIUS_SM, T::ACCENT_LIGHT);
+        }
+        let center = rect.left_center() + egui::vec2(14.0, 0.0);
+        Self::sparkles_icon(ui, egui::Rect::from_center_size(center, Vec2::splat(16.0)), T::ACCENT_HOVER);
+        if !icon_only {
+            ui.painter().galley(center + egui::vec2(12.0, -text.size().y / 2.0), text, T::ACCENT_HOVER);
+            let c = rect.right_center() - egui::vec2(12.0, 0.0);
+            let dy = if self.tier_menu_open { -1.8 } else { 1.8 };
+            ui.painter().add(egui::Shape::line(vec![c + egui::vec2(-3.6, -dy), c + egui::vec2(0.0, dy),
+                c + egui::vec2(3.6, -dy)], Stroke::new(1.4_f32, T::TEXT_SECONDARY)));
+        }
+        if !self.tier_menu_open {
+            trigger.on_hover_text(caption);
+            return;
+        }
+
+        const ROW: f32 = 44.0;
+        const HEIGHT: f32 = 3.0 * ROW + 10.0;
+        let screen = ui.ctx().screen_rect();
+        let width = 200.0_f32.min(screen.width() - 12.0);
+        let below = screen.bottom() - rect.bottom() >= HEIGHT + 8.0;
+        let y = if below { rect.bottom() + 4.0 } else { rect.top() - HEIGHT - 4.0 };
+        let pos = egui::pos2(rect.left().min(screen.right() - width - 6.0), y);
+        let current = self.current_tier();
+        let cursor = self.tier_menu_cursor;
+        let mut choice = None;
+        let area = egui::Area::new(egui::Id::new("composer_tier_menu"))
+            .order(egui::Order::Foreground).fixed_pos(pos).default_size(egui::vec2(width, HEIGHT))
+            .fade_in(true)
+            .show(ui.ctx(), |ui| {
+                egui::Frame::popup(ui.style()).fill(T::CARD).rounding(T::RADIUS_MD)
+                    .stroke(Stroke::new(1.0_f32, T::BORDER)).inner_margin(egui::Margin::same(4.0))
+                    .show(ui, |ui| {
+                        ui.set_width(width - 10.0);
+                        ui.spacing_mut().item_spacing.y = 0.0;
+                        for (i, model) in self.tier_models().into_iter().enumerate() {
+                            let enabled = !model.is_empty();
+                            let selected = current == Some(i);
+                            let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
+                            let (row, response) = ui.allocate_exact_size(egui::vec2(ui.available_width(), ROW), sense);
+                            let label = Self::TIERS[i];
+                            let desc = if enabled { model } else { "未配置，请在设置中指定模型" };
+                            response.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel,
+                                enabled, selected, format!("{label} · {desc}")));
+                            if enabled && response.clicked() { choice = Some(i); }
+                            let highlighted = cursor == Some(i);
+                            if selected || (enabled && (highlighted || response.hovered() || response.has_focus())) {
+                                ui.painter().rect_filled(row, T::RADIUS_SM, T::ACCENT_LIGHT);
+                            }
+                            if enabled && highlighted {
+                                ui.painter().rect_stroke(row.shrink(1.0), T::RADIUS_SM, Stroke::new(1.0_f32, T::ACCENT));
+                            }
+                            let color = if !enabled { T::TEXT_TERTIARY } else if selected { T::ACCENT_HOVER } else { T::TEXT_PRIMARY };
+                            let p = row.left_center() + egui::vec2(10.0, 0.0);
+                            ui.painter().text(p - egui::vec2(0.0, 8.0), egui::Align2::LEFT_CENTER, label,
+                                egui::FontId::proportional(13.0), color);
+                            let sub = Self::tier_text(ui, desc.into(), 11.0, T::TEXT_SECONDARY, row.width() - 36.0);
+                            if sub.elided { response.on_hover_text(desc); }
+                            ui.painter().galley(p + egui::vec2(0.0, 9.0 - sub.size().y / 2.0), sub, T::TEXT_SECONDARY);
+                            if selected {
+                                let c = row.right_center() - egui::vec2(15.0, 0.0);
+                                ui.painter().add(egui::Shape::line(vec![c + egui::vec2(-5., 0.), c + egui::vec2(-1., 4.),
+                                    c + egui::vec2(6., -4.)], Stroke::new(1.7_f32, T::ACCENT_HOVER)));
+                            }
+                        }
+                    });
+            });
+        if let Some(i) = choice {
+            self.switch_tier(i);
+            self.close_tier_menu(ui.ctx(), true);
+        } else if !toggled && area.response.clicked_elsewhere() {
+            self.close_tier_menu(ui.ctx(), false);
+        }
     }
 
     fn composer(&mut self, ui: &mut egui::Ui) {
         let id = egui::Id::new("composer_draft");
         let focused = ui.memory(|m| m.has_focus(id));
-        let entered = focused && !self.show_settings && !self.hotkeys_open && ui.input_mut(|i| {
+        let entered = focused && !self.show_settings && !self.hotkeys_open && !self.tier_menu_open && ui.input_mut(|i| {
             i.modifiers.is_none() && i.consume_key(egui::Modifiers::NONE, egui::Key::Enter)
         });
-        let size = egui::vec2(ui.available_width(), Self::composer_height(ui));
+        let size = egui::vec2(ui.available_width(), self.composer_height(ui));
         let (card, _) = ui.allocate_exact_size(size, egui::Sense::hover());
         let radius = Rounding::same(T::RADIUS_LG);
         ui.painter().rect_filled(card.translate(egui::vec2(0.0, 3.0)), radius, T::SHADOW_CARD);
@@ -818,6 +1122,23 @@ impl App {
         let inner = card.shrink2(egui::vec2(12.0, 10.0));
         let mut field = inner.shrink2(egui::vec2(3.0, 0.0));
         field.max.y -= 40.0;
+        if let Some(quote) = &self.draft_quote {
+            let preview = egui::Rect::from_min_size(field.min, egui::vec2(field.width(), Self::QUOTE_H));
+            Self::paint_quote(ui, preview, quote, true);
+            let close = egui::Rect::from_center_size(preview.right_center() - egui::vec2(17.0, 0.0), Vec2::splat(28.0));
+            let button = ui.interact(close, egui::Id::new("cancel_draft_quote"), egui::Sense::click());
+            button.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), "取消引用"));
+            if button.hovered() || button.has_focus() {
+                ui.painter().rect_filled(close, T::RADIUS_SM, T::CARD);
+            }
+            Self::close_icon(ui, close, T::TEXT_SECONDARY);
+            if button.on_hover_text("取消引用").clicked() {
+                self.draft_quote = None;
+                ui.memory_mut(|m| m.request_focus(id));
+                ui.ctx().request_repaint();
+            }
+            field.min.y += Self::QUOTE_H + 6.0;
+        }
         let mut editor = ui.child_ui(field, egui::Layout::top_down(egui::Align::Min), None);
         let hint = format!("和 {} 说点什么…", self.data.settings.agent_name);
         let response = egui::ScrollArea::vertical().id_source("draft_scroll").auto_shrink([false, false])
@@ -831,28 +1152,32 @@ impl App {
         let ui = &mut tools;
         let compact = bar.width() < 280.0;
         ui.spacing_mut().item_spacing.x = if compact { 3.0 } else { 8.0 };
-        let attach = egui::Button::new(if compact { "＋" } else { "＋ 附件" }).frame(false);
-        if ui.add(attach).on_hover_text("添加本地附件").clicked() && self.shot.is_none() {
+        let attach = egui::Button::new(RichText::new(if compact { "" } else { "附件" }).size(11.0).color(T::TEXT_SECONDARY))
+            .fill(T::ACCENT_LIGHT.gamma_multiply(0.58))
+            .rounding(Rounding::same(T::RADIUS_SM))
+            .min_size(egui::vec2(if compact { 28.0 } else { 66.0 }, 28.0));
+        let attach_response = ui.add(attach).on_hover_text("添加本地附件");
+        let attach_center = attach_response.rect.left_center() + egui::vec2(if compact { 14.0 } else { 13.0 }, 0.0);
+        let attach_stroke = Stroke::new(1.35_f32, T::TEXT_SECONDARY);
+        ui.painter().line_segment(
+            [attach_center + egui::vec2(-4.0, 0.0), attach_center + egui::vec2(4.0, 0.0)],
+            attach_stroke,
+        );
+        ui.painter().line_segment(
+            [attach_center + egui::vec2(0.0, -4.0), attach_center + egui::vec2(0.0, 4.0)],
+            attach_stroke,
+        );
+        if attach_response.clicked() && self.shot.is_none() {
             self.pick_attachment();
         }
-        if ui.button("灵感").clicked() {
-            self.draft = inspiration();
-            response.request_focus();
-        }
-        let current = self.current_tier();
-        egui::ComboBox::from_id_source("composer_tier").width(72.0)
-            .selected_text(self.tier_label(current)).show_ui(ui, |ui| {
-                for t in 0..3 {
-                    if ui.selectable_label(current == t, self.tier_label(t)).clicked() {
-                        self.switch_tier(t as u8);
-                    }
-                }
-            });
-        let ready = self.pending == Pending::Idle && !self.draft.trim().is_empty();
         let rect = egui::Rect::from_min_size(bar.right_top() - egui::vec2(34.0, 0.0), Vec2::splat(34.0));
+        let available = rect.left() - ui.next_widget_position().x - ui.spacing().item_spacing.x;
+        self.tier_selector(ui, available, compact);
+        let ready = self.pending == Pending::Idle && !self.draft.trim().is_empty();
         let fill = if !ready { T::TEXT_TERTIARY } else if ui.rect_contains_pointer(rect) { T::ACCENT_HOVER } else { T::ACCENT };
-        let send = ui.put(rect, egui::Button::new(RichText::new("↑").size(19.0).color(Color32::WHITE))
+        let send = ui.put(rect, egui::Button::new("")
             .fill(fill).rounding(Rounding::same(17.0)));
+        Self::send_icon(ui, send.rect.shrink(9.0), Color32::WHITE);
         let hint = if self.pending == Pending::Streaming { "正在生成回复，草稿将保留" } else { "Enter 发送，Shift+Enter 换行" };
         if (send.on_hover_text(hint).clicked() || entered) && ready {
             self.send();
@@ -920,34 +1245,71 @@ impl App {
     }
 
     fn chat_header(&mut self, ui: &mut egui::Ui) {
-        ui.add_space(10.0);
+        ui.add_space(9.0);
         ui.horizontal(|ui| {
             ui.add_space(16.0);
             let title = self.session_store.active()
                 .map(|s| s.title.clone())
                 .unwrap_or_else(|| "新对话".into());
-            ui.label(RichText::new(&title).size(15.0).strong());
-            ui.add_space(8.0);
-            let tier = self.tier_label(self.current_tier());
-            let model_short = {
-                let m = &self.data.settings.model;
-                if m.len() > 25 { format!("{}…", m.chars().take(25).collect::<String>()) } else { m.clone() }
-            };
-            ui.label(RichText::new(format!("{tier} · {model_short}"))
-                .size(11.0).color(T::TEXT_SECONDARY));
+            let room = ui.available_width();
+            let badge = room >= 360.0;
+            let title_w = (room - if badge { 252.0 } else { 88.0 }).max(36.0);
+            ui.allocate_ui_with_layout(egui::vec2(title_w, 28.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                ui.add(egui::Label::new(RichText::new(&title).size(15.0).strong().color(T::TEXT_PRIMARY)).truncate())
+                    .on_hover_text(&title);
+            });
+            if badge {
+                let caption = self.tier_caption(false);
+                egui::Frame::none().fill(T::CARD.gamma_multiply(0.76))
+                    .rounding(Rounding::same(10.0)).stroke(Stroke::new(1.0_f32, T::BORDER))
+                    .inner_margin(egui::Margin::symmetric(8.0, 3.0))
+                    .show(ui, |ui| {
+                        ui.set_max_width(136.0);
+                        ui.add(egui::Label::new(RichText::new(&caption)
+                            .size(11.0).color(T::ACCENT_HOVER)).truncate()).on_hover_text(&caption);
+                    });
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.add(egui::Button::new(RichText::new("⚙").size(16.0).color(T::TEXT_SECONDARY)).frame(false)).clicked() {
+                let settings = ui.allocate_response(egui::vec2(30.0, 28.0), egui::Sense::click())
+                    .on_hover_text("设置");
+                settings.widget_info(|| egui::WidgetInfo::labeled(
+                    egui::WidgetType::Button, ui.is_enabled(), "设置"));
+                let settings_lit = settings.hovered() || settings.has_focus();
+                if settings_lit {
+                    ui.painter().rect_filled(settings.rect, T::RADIUS_SM, T::ACCENT_LIGHT);
+                }
+                Self::gear_icon(ui, settings.rect.shrink(6.0),
+                    if settings_lit { T::ACCENT_HOVER } else { T::TEXT_SECONDARY });
+                if settings.clicked() {
                     self.begin_settings();
+                }
+                if !self.data.messages.is_empty() {
+                    let label = if self.show_search { "退出搜索 (Esc)" } else { "搜索消息 (Ctrl+F)" };
+                    let response = ui.add_sized([30.0, 28.0], egui::Button::new("")
+                        .frame(false)).on_hover_text(label);
+                    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label));
+                    let lit = self.show_search || response.hovered() || response.has_focus();
+                    if lit { ui.painter().rect_filled(response.rect, T::RADIUS_SM, T::ACCENT_LIGHT); }
+                    Self::magnifier(ui, response.rect, if lit { T::ACCENT_HOVER } else { T::TEXT_SECONDARY });
+                    if response.clicked() { self.toggle_search(ui.ctx()); }
                 }
             });
         });
-        ui.add_space(6.0);
-        ui.separator();
+        ui.add_space(8.0);
+        ui.painter().line_segment(
+            [egui::pos2(ui.min_rect().left() + 16.0, ui.cursor().top()), egui::pos2(ui.min_rect().right() - 16.0, ui.cursor().top())],
+            Stroke::new(1.0_f32, T::BORDER.linear_multiply(0.8)),
+        );
+        ui.add_space(1.0);
     }
 
     fn shortcuts(&mut self, ctx: &egui::Context) {
         use egui::Key;
         if self.onboarding || self.show_settings { return; }
+        if self.tier_menu_open {
+            self.handle_tier_menu_keys(ctx);
+            return;
+        }
         let key = ctx.input(|i| i.events.iter().find_map(|e| match e {
             egui::Event::Key { key, pressed: true, repeat: false, modifiers: m, .. }
                 if !m.alt && !m.shift && ((m.ctrl || m.command) || *key == Key::Escape) => Some(*key),
@@ -963,17 +1325,8 @@ impl App {
         match key {
             Key::N => self.open_session(None),
             _ if self.dashboard => return,
-            Key::F if !self.data.messages.is_empty() => {
-                self.show_search = !self.show_search;
-                self.search_query.clear();
-                if self.show_search { ctx.data_mut(|d| d.insert_temp(egui::Id::new("focus_find"), true)); }
-                else { ctx.memory_mut(|m| m.request_focus(egui::Id::new("composer_draft"))); }
-            }
-            Key::Escape if self.show_search => {
-                self.show_search = false;
-                self.search_query.clear();
-                ctx.memory_mut(|m| m.request_focus(egui::Id::new("composer_draft")));
-            }
+            Key::F if !self.data.messages.is_empty() => self.toggle_search(ctx),
+            Key::Escape if self.show_search => self.toggle_search(ctx),
             Key::Num1 => self.switch_tier(0),
             Key::Num2 => self.switch_tier(1),
             Key::Num3 => self.switch_tier(2),
@@ -1013,45 +1366,118 @@ impl App {
         let mut open = true;
         let mut apply = false;
         let mut cancel = ctx.input(|i| i.key_pressed(egui::Key::Escape));
-        let width = (ctx.screen_rect().width()-56.0).min(570.0);
-        let height = (ctx.screen_rect().height()-170.0).clamp(160.0,365.0);
-        egui::Window::new("设置").open(&mut open).collapsible(false).resizable(false)
-            .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
+        let screen = ctx.screen_rect();
+        let width = (screen.width() - 48.0).min(860.0).max(420.0);
+        let height = (screen.height() - 72.0).min(680.0).max(280.0);
+        egui::Window::new("设置")
+            .open(&mut open)
+            .collapsible(false)
+            .resizable(false)
+            .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
+            .show(ctx, |ui| {
                 ui.set_width(width);
-                ui.add(egui::TextEdit::singleline(&mut self.settings_search).hint_text("搜索设置，例如模型、托盘、导出").desired_width(f32::INFINITY));
-                let q = self.settings_search.trim().to_lowercase();
-                let items = [("API", "接口 地址 密钥 key 模型 连接 称呼"), ("档位", "模型 快速 默认 强力"),
-                    ("外观", "启动 开机 自启 托盘 关闭 窗口 最小化"), ("会话", "管理 新建 搜索 重命名 删除"), ("数据", "存储 目录 文件夹 清空 会话 导出 markdown")];
-                let hits: Vec<_> = items.iter().enumerate().filter(|(_, (label, keys))| format!("{label} {keys}").to_lowercase().contains(&q)).collect();
-                if !hits.iter().any(|(i,_)| *i == self.settings_tab as usize) {
-                    if let Some((idx,_)) = hits.first() { self.settings_tab = *idx as u8; }
-                }
-                ui.horizontal_top(|ui| {
-                    ui.allocate_ui(egui::vec2(100.0,height), |ui| {
-                        ui.set_min_height(height);
-                        for (i,(label,_)) in &hits {
-                            if ui.add_sized([94.0,28.0],egui::SelectableLabel::new(self.settings_tab == *i as u8,*label)).clicked() { self.settings_tab = *i as u8; }
-                        }
-                    });
-                    ui.separator();
-                    ui.vertical(|ui| {
-                        ui.set_width(ui.available_width());
-                        if self.settings_tab != 4 || hits.is_empty() { self.clear_session = None; }
-                        egui::ScrollArea::vertical().id_source(("prefs",self.settings_tab)).max_height(height).auto_shrink([false,false]).show(ui,|ui| {
-                            if hits.is_empty() { ui.label("没有匹配的设置"); return; }
-                            match self.settings_tab {
-                                0 => self.settings_tab_api(ui), 1 => self.settings_tab_tiers(ui),
-                                2 => self.settings_tab_appearance(ui), 3 => self.sessions_sidebar(ui),
-                                _ => self.settings_tab_data(ui),
-                            }
-                        });
+                ui.set_min_width(width);
+                ui.set_max_height(height);
+
+                // 搜索栏独立于内容滚动区，导航与面板共用同一可视高度。
+                let search_frame = egui::Frame::none()
+                    .fill(T::CARD)
+                    .rounding(Rounding::same(T::RADIUS_SM))
+                    .stroke(Stroke::new(1.0_f32, T::BORDER))
+                    .inner_margin(egui::Margin::symmetric(10.0, 5.0));
+                search_frame.show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.label(RichText::new("⌕").size(17.0).color(T::TEXT_TERTIARY));
+                        ui.add(egui::TextEdit::singleline(&mut self.settings_search)
+                            .frame(false)
+                            .hint_text("搜索设置，例如模型、托盘、导出")
+                            .desired_width(ui.available_width()));
                     });
                 });
+                ui.add_space(12.0);
+
+                let q = self.settings_search.trim().to_lowercase();
+                let items = [
+                    ("API", "接口 地址 密钥 key 模型 连接 称呼"),
+                    ("档位", "模型 快速 默认 强力"),
+                    ("外观", "启动 开机 自启 托盘 关闭 窗口 最小化"),
+                    ("会话", "管理 新建 搜索 重命名 删除"),
+                    ("数据", "存储 目录 文件夹 清空 会话 导出 markdown"),
+                ];
+                let hits: Vec<_> = items.iter().enumerate()
+                    .filter(|(_, (label, keys))| format!("{label} {keys}").to_lowercase().contains(&q))
+                    .collect();
+                if !hits.iter().any(|(i, _)| *i == self.settings_tab as usize) {
+                    if let Some((idx, _)) = hits.first() { self.settings_tab = *idx as u8; }
+                }
+
+                let nav_width = 156.0_f32.min((width * 0.30).max(112.0));
+                let body_width = (width - nav_width - 28.0).max(240.0);
+                let body_height = (height - 108.0).max(150.0);
+                ui.horizontal_top(|ui| {
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(nav_width, body_height),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            ui.label(RichText::new("偏好设置").size(11.0).strong().color(T::TEXT_TERTIARY));
+                            ui.add_space(8.0);
+                            for (i, (label, _)) in &hits {
+                                let selected = self.settings_tab == *i as u8;
+                                let response = ui.add_sized(
+                                    [nav_width, 36.0],
+                                    egui::SelectableLabel::new(selected, RichText::new(*label).size(13.0)),
+                                );
+                                if response.clicked() { self.settings_tab = *i as u8; }
+                            }
+                            if hits.is_empty() {
+                                ui.label(RichText::new("无匹配设置").size(12.0).color(T::TEXT_TERTIARY));
+                            }
+                        },
+                    );
+                    ui.add_space(12.0);
+                    ui.separator();
+                    ui.add_space(12.0);
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(body_width, body_height),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            if self.settings_tab != 4 || hits.is_empty() { self.clear_session = None; }
+                            egui::ScrollArea::vertical()
+                                .id_source(("prefs", self.settings_tab))
+                                .max_height(body_height)
+                                .auto_shrink([false, false])
+                                .show(ui, |ui| {
+                                    ui.set_width(body_width);
+                                    if hits.is_empty() {
+                                        ui.add_space(20.0);
+                                        ui.label(RichText::new("没有匹配的设置").color(T::TEXT_SECONDARY));
+                                        return;
+                                    }
+                                    match self.settings_tab {
+                                        0 => self.settings_tab_api(ui),
+                                        1 => self.settings_tab_tiers(ui),
+                                        2 => self.settings_tab_appearance(ui),
+                                        3 => self.sessions_sidebar(ui),
+                                        _ => self.settings_tab_data(ui),
+                                    }
+                                });
+                        },
+                    );
+                });
+                ui.add_space(8.0);
                 ui.separator();
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center),|ui| {
-                    apply = ui.add_sized([78.0,30.0],egui::Button::new(RichText::new("保存").color(Color32::WHITE)).fill(T::ACCENT)).clicked();
+                ui.add_space(4.0);
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    apply = ui.add_sized(
+                        [88.0, 32.0],
+                        egui::Button::new(RichText::new("保存设置").color(Color32::WHITE))
+                            .fill(T::ACCENT)
+                            .rounding(Rounding::same(T::RADIUS_SM)),
+                    ).clicked();
                     cancel |= ui.button("取消").clicked();
-                    if self.settings_tab >= 3 { ui.weak("会话与文件操作立即生效"); }
+                    if self.settings_tab >= 3 {
+                        ui.weak("会话与文件操作立即生效");
+                    }
                 });
             });
         if apply && open && !cancel {
@@ -1069,134 +1495,373 @@ impl App {
     }
 
     fn settings_tab_api(&mut self, ui: &mut egui::Ui) {
-        ui.label(RichText::new("第三方模型 API（OpenAI 兼容）").strong());
-        ui.label(RichText::new("获取模型和测试会联系接口。发送消息时会提交对话上下文。").size(12.0).color(T::TEXT_SECONDARY));
-        ui.add_space(6.0);
-        ui.label("接口地址");
-        let changed = ui.add(egui::TextEdit::singleline(&mut self.prefs.base_url).desired_width(f32::INFINITY)).changed();
-        ui.label("API Key");
-        if ui.add(egui::TextEdit::singleline(&mut self.prefs.api_key).password(true).desired_width(f32::INFINITY)).changed() || changed { self.reset_probe(); }
-        ui.label("模型名");
-        ui.add(egui::TextEdit::singleline(&mut self.prefs.model).desired_width(f32::INFINITY));
-        ui.add_space(6.0);
-        ui.horizontal(|ui| {
-            let loading = self.model_list_loading;
-            let btn_text = if loading { "获取中..." } else { "获取模型列表" };
-            if ui.add_enabled(!loading, egui::Button::new(btn_text).min_size(egui::vec2(120.0, 26.0))).clicked() {
-                self.start_probe(true);
-            }
-            if let Some(ref e) = self.model_list_error {
-                ui.label(RichText::new(e).size(12.0).color(Color32::RED));
-            }
+        ui.label(RichText::new("API 连接").size(20.0).strong().color(T::TEXT_PRIMARY));
+        ui.add_space(2.0);
+        ui.label(RichText::new("连接 OpenAI 兼容接口，配置后即可获取模型并开始对话。")
+            .size(12.0).color(T::TEXT_SECONDARY));
+        ui.add_space(14.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("连接配置").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("这些信息只保存在本机，用于访问你选择的模型服务。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(12.0);
+
+            ui.label(RichText::new("接口地址").size(12.0).strong());
+            ui.add_space(3.0);
+            let url_changed = ui.add_sized(
+                [ui.available_width(), 32.0],
+                egui::TextEdit::singleline(&mut self.prefs.base_url)
+                    .hint_text("https://api.openai.com/v1"),
+            ).changed();
+            ui.label(RichText::new("填写兼容 OpenAI Chat Completions 的服务地址。")
+                .size(11.0).color(T::TEXT_TERTIARY));
+            ui.add_space(9.0);
+
+            ui.label(RichText::new("API Key").size(12.0).strong());
+            ui.add_space(3.0);
+            let key_changed = ui.add_sized(
+                [ui.available_width(), 32.0],
+                egui::TextEdit::singleline(&mut self.prefs.api_key)
+                    .password(true)
+                    .hint_text("输入 API Key"),
+            ).changed();
+            ui.label(RichText::new("密钥不会显示在聊天内容中。")
+                .size(11.0).color(T::TEXT_TERTIARY));
+            if url_changed || key_changed { self.reset_probe(); }
         });
-        if !self.model_list.is_empty() {
-            ui.add_space(4.0);
-            ui.label(RichText::new(format!("可用模型（{} 个）：", self.model_list.len())).size(12.0).color(T::TEXT_SECONDARY));
-            egui::ScrollArea::vertical().max_height(120.0).show(ui, |ui| {
-                for m in &self.model_list.clone() {
-                    if ui.button(m.as_str()).clicked() { self.prefs.model = m.clone(); }
+        ui.add_space(12.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("模型选择").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("指定默认模型，也可以从接口返回的模型列表中直接选择。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(12.0);
+
+            ui.label(RichText::new("默认模型").size(12.0).strong());
+            ui.add_space(3.0);
+            ui.add_sized(
+                [ui.available_width(), 32.0],
+                egui::TextEdit::singleline(&mut self.prefs.model)
+                    .hint_text("例如 gpt-4o-mini"),
+            );
+            ui.add_space(9.0);
+            ui.horizontal(|ui| {
+                let loading = self.model_list_loading;
+                let btn_text = if loading { "获取中..." } else { "获取模型列表" };
+                if ui.add_enabled(
+                    !loading,
+                    egui::Button::new(btn_text)
+                        .min_size(egui::vec2(116.0, 30.0))
+                        .rounding(Rounding::same(T::RADIUS_SM)),
+                ).clicked() {
+                    self.start_probe(true);
+                }
+                if ui.add_enabled(
+                    !loading,
+                    egui::Button::new("测试连接")
+                        .min_size(egui::vec2(88.0, 30.0))
+                        .rounding(Rounding::same(T::RADIUS_SM)),
+                ).clicked() {
+                    self.start_probe(false);
                 }
             });
-        }
-        ui.add_space(6.0);
-        ui.horizontal(|ui| {
-            if ui.add_enabled(!self.model_list_loading, egui::Button::new("测试连接")).clicked() { self.start_probe(false); }
+            if let Some(ref e) = self.model_list_error {
+                ui.add_space(5.0);
+                ui.label(RichText::new(format!("获取失败：{e}"))
+                    .size(11.0).color(Color32::from_rgb(0xC9, 0x4A, 0x4A)));
+            }
             if let Some((ok, ref msg)) = self.test_conn {
-                ui.label(if ok {
-                    RichText::new(format!("● {}", msg)).color(Color32::GREEN)
-                } else {
-                    RichText::new(format!("● {}", msg)).color(Color32::RED)
-                }.size(12.0));
+                ui.add_space(5.0);
+                let color = if ok { Color32::from_rgb(0x36, 0x9B, 0x68) } else { Color32::from_rgb(0xC9, 0x4A, 0x4A) };
+                let error_prefix = if ok { "" } else { "错误：" };
+                ui.label(RichText::new(format!("{}{}", error_prefix, msg))
+                    .size(11.0).color(color));
+            }
+            if !self.model_list.is_empty() {
+                ui.add_space(10.0);
+                ui.label(RichText::new(format!("可用模型 · {} 个", self.model_list.len()))
+                    .size(11.0).strong().color(T::TEXT_SECONDARY));
+                ui.add_space(4.0);
+                egui::Frame::none()
+                    .fill(T::BG_PRIMARY)
+                    .rounding(Rounding::same(T::RADIUS_SM))
+                    .inner_margin(egui::Margin::symmetric(8.0, 6.0))
+                    .show(ui, |ui| {
+                        egui::ScrollArea::vertical().max_height(116.0).show(ui, |ui| {
+                            for m in &self.model_list.clone() {
+                                if ui.selectable_label(self.prefs.model == *m, m).clicked() {
+                                    self.prefs.model = m.clone();
+                                }
+                            }
+                        });
+                    });
             }
         });
-        ui.add_space(6.0);
-        ui.label("称呼");
-        ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut self.prefs.profile_name).desired_width(90.0));
-            ui.label("的我，和");
-            ui.add(egui::TextEdit::singleline(&mut self.prefs.agent_name).desired_width(90.0));
-            ui.label("这个助理");
+        ui.add_space(12.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("身份称呼").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("设置聊天中的称呼，让薛芝喵的回复更贴近你的习惯。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(12.0);
+            ui.horizontal(|ui| {
+                ui.vertical(|ui| {
+                    ui.label(RichText::new("称呼你").size(12.0).strong());
+                    ui.add_space(3.0);
+                    ui.add_sized(
+                        [((ui.available_width() - 12.0) / 2.0).max(90.0), 32.0],
+                        egui::TextEdit::singleline(&mut self.prefs.profile_name)
+                            .hint_text("我"),
+                    );
+                });
+                ui.add_space(12.0);
+                ui.vertical(|ui| {
+                    ui.label(RichText::new("助理名称").size(12.0).strong());
+                    ui.add_space(3.0);
+                    ui.add_sized(
+                        [((ui.available_width() - 12.0) / 2.0).max(90.0), 32.0],
+                        egui::TextEdit::singleline(&mut self.prefs.agent_name)
+                            .hint_text("薛芝喵"),
+                    );
+                });
+            });
+            ui.add_space(9.0);
+            ui.label(RichText::new(format!("配置文件：{}", store::config_path().display()))
+                .size(10.0).color(T::TEXT_TERTIARY));
         });
-        ui.label(RichText::new(format!("配置：{}", store::config_path().display())).size(11.0).color(T::TEXT_SECONDARY));
     }
 
     fn settings_tab_tiers(&mut self, ui: &mut egui::Ui) {
-        ui.label(RichText::new("模型档位").strong());
-        ui.label(RichText::new("不同档位用不同模型，聊天时快速切换。输入框旁下拉或 Ctrl+1/2/3 切换。").size(12.0).color(T::TEXT_SECONDARY));
-        ui.add_space(8.0);
-        if self.model_list.is_empty() { ui.weak("可手动输入模型名，也可先在 API 页获取列表。"); }
-        let s = &mut self.prefs;
-        for (title, model) in [("快速", &mut s.model_fast),("默认", &mut s.model_default),("强力", &mut s.model_pro)] {
-            ui.push_id(title,|ui| {
-                ui.label(title);
-                ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(model).desired_width(ui.available_width()-88.0).hint_text("未配置"));
-                    if !self.model_list.is_empty() {
-                        egui::ComboBox::from_id_source("pick").width(70.0).selected_text("选择").show_ui(ui, |ui| {
-                            for m in &self.model_list { ui.selectable_value(model,m.clone(),m); }
-                        });
-                    }
-                });
+        ui.label(RichText::new("模型档位").size(20.0).strong().color(T::TEXT_PRIMARY));
+        ui.add_space(2.0);
+        ui.label(RichText::new("为不同场景准备三套模型，聊天时可以快速切换。")
+            .size(12.0).color(T::TEXT_SECONDARY));
+        ui.add_space(14.0);
+
+        if self.model_list.is_empty() {
+            card(ui, |ui| {
+                ui.label(RichText::new("还没有模型列表").size(13.0).strong().color(T::TEXT_PRIMARY));
+                ui.add_space(3.0);
+                ui.label(RichText::new("可以手动输入模型名，也可以先到 API 连接页获取模型列表。")
+                    .size(11.0).color(T::TEXT_SECONDARY));
             });
+            ui.add_space(12.0);
         }
+
+        let models = self.model_list.clone();
+        let s = &mut self.prefs;
+        card(ui, |ui| {
+            ui.label(RichText::new("档位配置").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("每个档位都可以单独指定模型。保存后，聊天框下方的档位菜单会立即使用新配置。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(12.0);
+
+        let tiers: [(&str, &str, &mut String); 3] = [
+            ("快速", "响应更快，适合简单问答和日常处理", &mut s.model_fast),
+            ("默认", "平衡速度与效果，作为日常首选", &mut s.model_default),
+            ("强力", "推理能力更强，适合复杂任务", &mut s.model_pro),
+        ];
+        for (index, (title, description, model)) in tiers.into_iter().enumerate() {
+                ui.push_id(index, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.vertical(|ui| {
+                            ui.set_min_width(148.0);
+                            ui.label(RichText::new(title).size(12.0).strong().color(T::TEXT_PRIMARY));
+                            ui.add_space(2.0);
+                            ui.label(RichText::new(description).size(10.0).color(T::TEXT_TERTIARY));
+                        });
+                        ui.add_space(10.0);
+                        let combo_w = if models.is_empty() { 0.0 } else { 78.0 };
+                        let input_w = (ui.available_width() - combo_w - 8.0).max(120.0);
+                        ui.add_sized(
+                            [input_w, 32.0],
+                            egui::TextEdit::singleline(model).hint_text("输入模型名"),
+                        );
+                        if !models.is_empty() {
+                            egui::ComboBox::from_id_source("model_picker")
+                                .width(combo_w)
+                                .selected_text("选择")
+                                .show_ui(ui, |ui| {
+                                    for m in &models {
+                                        ui.selectable_value(model, m.clone(), m);
+                                    }
+                                });
+                        }
+                    });
+                });
+                if index < 2 {
+                    ui.add_space(12.0);
+                    ui.separator();
+                    ui.add_space(12.0);
+                }
+        }
+        });
     }
 
     fn settings_tab_appearance(&mut self, ui: &mut egui::Ui) {
-        ui.label(RichText::new("外观与行为").strong());
-        ui.add_space(8.0);
-        // 启动行为：三档统一入口
-        ui.label("启动行为：");
-        let behaviors = ["正常窗口启动", "启动后最小化到托盘", "开机自启"];
-        egui::ComboBox::new("startup_behavior", "")
-            .selected_text(behaviors[self.prefs.startup_behavior.min(2) as usize])
-            .width(200.0)
-            .show_ui(ui, |ui| {
-                for (i, label) in behaviors.iter().enumerate() {
-                    if ui.selectable_label(i as u8 == self.prefs.startup_behavior, *label).clicked() {
-                        self.prefs.startup_behavior = i as u8;
-                        if i == 2 { self.prefs.auto_start = true; }
+        ui.label(RichText::new("外观与行为").size(20.0).strong().color(T::TEXT_PRIMARY));
+        ui.add_space(2.0);
+        ui.label(RichText::new("控制 TodayCN 的启动方式和窗口关闭行为。")
+            .size(12.0).color(T::TEXT_SECONDARY));
+        ui.add_space(14.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("启动行为").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("选择打开 TodayCN 时的默认状态。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(12.0);
+            let behaviors = ["正常窗口启动", "启动后最小化到托盘", "开机自启"];
+            ui.horizontal(|ui| {
+                ui.label(RichText::new("启动方式").size(12.0).strong());
+                ui.add_space(14.0);
+                egui::ComboBox::new("startup_behavior", "")
+                    .selected_text(behaviors[self.prefs.startup_behavior.min(2) as usize])
+                    .width(210.0)
+                    .show_ui(ui, |ui| {
+                        for (i, label) in behaviors.iter().enumerate() {
+                            if ui.selectable_label(i as u8 == self.prefs.startup_behavior, *label).clicked() {
+                                self.prefs.startup_behavior = i as u8;
+                                self.prefs.auto_start = i == 2;
+                            }
+                        }
+                    });
+            });
+            ui.add_space(5.0);
+            ui.label(RichText::new("开机自启会在 Windows 登录后自动运行 TodayCN。")
+                .size(11.0).color(T::TEXT_TERTIARY));
+        });
+        ui.add_space(12.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("窗口行为").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("决定关闭窗口时是否继续在后台运行。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(12.0);
+            ui.horizontal(|ui| {
+                let response = ui.checkbox(&mut self.prefs.auto_start, "开机自启");
+                if response.changed() {
+                    if self.prefs.auto_start {
+                        self.prefs.startup_behavior = 2;
+                    } else if self.prefs.startup_behavior == 2 {
+                        self.prefs.startup_behavior = 0;
                     }
                 }
+                ui.label(RichText::new("随 Windows 启动自动打开 TodayCN")
+                    .size(11.0).color(T::TEXT_TERTIARY));
             });
-        ui.add_space(8.0);
-        if ui.checkbox(&mut self.prefs.auto_start, "开机自启（Windows 启动时自动运行）").changed() && !self.prefs.auto_start && self.prefs.startup_behavior == 2 {
-            self.prefs.startup_behavior = 0;
-        }
-        ui.label(RichText::new("开启后写入注册表启动项，关闭后自动清理。").size(11.0).color(T::TEXT_SECONDARY));
-        ui.add_space(8.0);
-        ui.checkbox(&mut self.prefs.minimize_to_tray, "关闭窗口时最小化到托盘");
-        ui.label(RichText::new("开启后点 [x] 不退出，右键托盘图标退出。").size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(9.0);
+            ui.horizontal(|ui| {
+                ui.checkbox(&mut self.prefs.minimize_to_tray, "关闭时最小化到托盘");
+                ui.label(RichText::new("点击窗口关闭按钮后继续在后台运行")
+                    .size(11.0).color(T::TEXT_TERTIARY));
+            });
+            ui.add_space(5.0);
+            ui.label(RichText::new("开启后可以从系统托盘菜单退出程序。")
+                .size(11.0).color(T::TEXT_TERTIARY));
+        });
     }
 
     fn settings_tab_data(&mut self, ui: &mut egui::Ui) {
-        ui.label(RichText::new("数据管理").strong());
-        ui.label(RichText::new("本地保存会话。发送消息时会向所选接口提交上下文。").size(12.0).color(T::TEXT_SECONDARY));
-        ui.add_space(8.0);
-        if ui.button("📤 导出当前会话（Markdown）").clicked() { self.export_chat_markdown(); }
-        ui.add_space(4.0);
-        if self.clear_session.as_ref() == Some(&self.session_store.active_id) {
-            ui.label("将永久删除当前会话的全部消息，无法撤销。");
-            ui.horizontal(|ui| {
-                if ui.button("取消清空").clicked() { self.clear_session = None; }
-                if ui.button(RichText::new("确认清空").color(Color32::DARK_RED)).clicked() {
-                    if self.active_reply().is_some() { self.cancel_reply(); }
-                    self.confirm_delete = None;
-                    self.clear_session = None;
-                    self.data.messages.clear();
-                    self.session_store.sync_now(&self.data.messages);
-                    self.data.save();
+        ui.label(RichText::new("数据管理").size(20.0).strong().color(T::TEXT_PRIMARY));
+        ui.add_space(2.0);
+        ui.label(RichText::new("管理本地会话记录、导出内容与配置文件目录。")
+            .size(12.0).color(T::TEXT_SECONDARY));
+        ui.add_space(14.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("导出会话").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("将当前会话保存为 Markdown 文件，方便备份或在其他工具中阅读。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(10.0);
+            if ui.add(
+                egui::Button::new("导出当前会话（Markdown）")
+                    .min_size(egui::vec2(190.0, 32.0))
+                    .rounding(Rounding::same(T::RADIUS_SM)),
+            ).clicked() {
+                self.export_chat_markdown();
+            }
+            ui.add_space(4.0);
+            ui.label(RichText::new(format!("当前会话共 {} 条消息。", self.data.messages.len()))
+                .size(10.0).color(T::TEXT_TERTIARY));
+        });
+        ui.add_space(12.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("清空当前会话").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("只删除当前会话中的消息，不影响其他会话。此操作无法撤销。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(10.0);
+            if self.clear_session.as_ref() == Some(&self.session_store.active_id) {
+                ui.label(RichText::new("确定永久删除当前会话的全部消息吗？")
+                    .size(12.0).color(Color32::from_rgb(0xB5, 0x55, 0x45)));
+                ui.add_space(6.0);
+                ui.horizontal(|ui| {
+                    if ui.add(
+                        egui::Button::new("取消")
+                            .min_size(egui::vec2(76.0, 30.0))
+                            .rounding(Rounding::same(T::RADIUS_SM)),
+                    ).clicked() {
+                        self.clear_session = None;
+                    }
+                    if ui.add(
+                        egui::Button::new(RichText::new("确认清空").color(Color32::WHITE))
+                            .fill(Color32::from_rgb(0xC9, 0x4A, 0x4A))
+                            .min_size(egui::vec2(92.0, 30.0))
+                            .rounding(Rounding::same(T::RADIUS_SM)),
+                    ).clicked() {
+                        if self.active_reply().is_some() { self.cancel_reply(); }
+                        self.confirm_delete = None;
+                        self.clear_session = None;
+                        self.data.messages.clear();
+                        self.draft_quote = None;
+                        self.rail_unread.clear();
+                        self.rail_returning = false;
+                        self.show_search = false;
+                        self.search_query.clear();
+                        self.session_store.sync_now(&self.data.messages);
+                        self.data.save();
+                    }
+                });
+            } else {
+                let clear_enabled = !self.data.messages.is_empty();
+                if ui.add_enabled(
+                    clear_enabled,
+                    egui::Button::new("清空当前会话消息")
+                        .min_size(egui::vec2(170.0, 32.0))
+                        .rounding(Rounding::same(T::RADIUS_SM)),
+                ).clicked() {
+                    self.clear_session = Some(self.session_store.active_id.clone());
                 }
-            });
-        } else if ui.add_enabled(!self.data.messages.is_empty(),egui::Button::new("清空当前会话消息")).clicked() {
-            self.clear_session = Some(self.session_store.active_id.clone());
-        }
-        ui.add_space(8.0);
-        ui.separator();
-        ui.label(RichText::new("数据目录：").strong());
-        ui.label(RichText::new(store::config_dir().to_string_lossy().as_ref()).size(12.0).color(T::TEXT_SECONDARY));
-        if ui.button("📂 打开文件夹").clicked() {
-            let _ = std::process::Command::new("explorer").arg(store::config_dir()).spawn();
-        }
+            }
+        });
+        ui.add_space(12.0);
+
+        card(ui, |ui| {
+            ui.label(RichText::new("数据目录").size(14.0).strong().color(T::TEXT_PRIMARY));
+            ui.add_space(3.0);
+            ui.label(RichText::new("会话和设置保存在本机此文件夹中。")
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(9.0);
+            ui.label(RichText::new(store::config_dir().to_string_lossy().as_ref())
+                .size(11.0).color(T::TEXT_SECONDARY));
+            ui.add_space(8.0);
+            if ui.add(
+                egui::Button::new("打开数据文件夹")
+                    .min_size(egui::vec2(150.0, 32.0))
+                    .rounding(Rounding::same(T::RADIUS_SM)),
+            ).clicked() {
+                let _ = std::process::Command::new("explorer").arg(store::config_dir()).spawn();
+            }
+        });
     }
 
     fn reset_probe(&mut self) {
@@ -1248,39 +1913,41 @@ impl App {
         let mut md = String::from("# 会话导出\n\n");
         for m in &self.data.messages {
             let who = match m.from { Sender::User => "我", Sender::Agent => "薛芝喵" };
-            md.push_str(&format!("**{}**：{}\n\n", who, m.text));
+            md.push_str(&format!("**{}**：{}\n\n", who, m.quoted_text()));
         }
         let _ = std::fs::write(store::config_dir().join("export_chat.md"), &md);
     }
 
-    fn switch_tier(&mut self, tier: u8) {
-        let m = match tier {
-            0 => &self.data.settings.model_fast,
-            1 => &self.data.settings.model_default,
-            2 => &self.data.settings.model_pro,
-            _ => return,
-        };
-        if !m.trim().is_empty() && self.data.settings.model != m.trim() {
-            self.data.settings.model = m.trim().to_owned();
-            self.data.save();
-        }
+    const TIERS: [&'static str; 3] = ["快速", "默认", "强力"];
+
+    fn tier_models(&self) -> [&str; 3] {
+        let s = &self.data.settings;
+        [s.model_fast.trim(), s.model_default.trim(), s.model_pro.trim()]
     }
 
-    /// 当前激活的是哪个档位：0 快速 / 1 默认 / 2 强力。无法匹配时返回 1。
-    fn current_tier(&self) -> usize {
-        let cur = &self.data.settings.model;
-        if !self.data.settings.model_fast.is_empty() && cur == &self.data.settings.model_fast { return 0; }
-        if !self.data.settings.model_pro.is_empty() && cur == &self.data.settings.model_pro { return 2; }
-        1
+    fn switch_tier(&mut self, tier: usize) {
+        let Some(&model) = self.tier_models().get(tier) else { return; };
+        let s = &self.data.settings;
+        if model.is_empty() || (s.model == model && s.preferred_tier == tier) { return; }
+        self.data.settings.model = model.to_owned();
+        self.data.settings.preferred_tier = tier;
+        self.data.save_settings();
     }
 
-    /// 档位显示名称
-    fn tier_label(&self, tier: usize) -> &str {
-        match tier {
-            0 => "⚡ 快速",
-            2 => "🚀 强力",
-            _ => "• 默认",
-        }
+    fn current_tier(&self) -> Option<usize> {
+        let s = &self.data.settings;
+        let model = s.model.trim();
+        if model.is_empty() { return None; }
+        let models = self.tier_models();
+        if models.get(s.preferred_tier) == Some(&model) { return Some(s.preferred_tier); }
+        models.iter().position(|&m| m == model)
+    }
+
+    fn tier_caption(&self, compact: bool) -> String {
+        let model = self.data.settings.model.trim();
+        if model.is_empty() { return "未配置".into(); }
+        let name = self.current_tier().map_or("自定义", |i| Self::TIERS[i]);
+        if compact { name.into() } else { format!("{name} · {model}") }
     }
 
     fn sync_auto_start(&mut self) {
@@ -1304,6 +1971,8 @@ impl App {
     /// 会话侧边栏（常驻左侧面板，替代原弹出框 sessions_ui）
     fn open_session(&mut self, existing: Option<&str>) {
         self.dashboard = false;
+        self.tier_menu_open = false;
+        self.tier_menu_cursor = None;
         self.session_store.stash(&self.data.messages);
         let id = existing.map(str::to_owned).unwrap_or_else(|| {
             self.session_search.clear();
@@ -1311,11 +1980,13 @@ impl App {
         });
         self.data.messages = self.session_store.switch(&id);
         self.draft.clear();
+        self.draft_quote = None;
         self.data.draft.clear();
         self.search_query.clear();
         self.show_search = false;
         self.confirm_delete = None;
-        self.rail_scroll_to_bottom = !self.data.messages.is_empty();
+        self.rail_unread.clear();
+        self.rail_returning = !self.data.messages.is_empty();
         self.session_store.save();
         self.data.save();
     }
@@ -1324,32 +1995,56 @@ impl App {
         let ids: Vec<String> = self.session_store.sessions.iter().map(|s| s.id.clone()).collect();
         let active = self.session_store.active_id.clone();
 
-        // 新建会话按钮
+        // 新建会话：侧栏唯一的新建入口，作为明确的主操作
         ui.add_space(8.0);
-        ui.horizontal(|ui| {
-            ui.allocate_space(egui::vec2(ui.available_width() - 100.0, 0.0));
-            if ui.add_sized([100.0, 28.0],
-                egui::Button::new(RichText::new("+ 新会话").color(Color32::WHITE))
-                    .fill(T::ACCENT).rounding(Rounding::same(8.0))
-            ).clicked() {
-                self.open_session(None);
-            }
-        });
-        ui.add_space(4.0);
+        let button_w = ui.available_width();
+        let new_session = ui.add_sized([button_w, 32.0],
+            egui::Button::new(RichText::new("新建会话").size(12.0).color(Color32::WHITE))
+                .fill(T::ACCENT).rounding(Rounding::same(T::RADIUS_SM))
+        );
+        let new_rect = new_session.rect;
+        ui.painter().line_segment(
+            [new_rect.left_center() + egui::vec2(15.0, 0.0), new_rect.left_center() + egui::vec2(23.0, 0.0)],
+            Stroke::new(1.35_f32, Color32::WHITE),
+        );
+        ui.painter().line_segment(
+            [new_rect.left_center() + egui::vec2(19.0, -4.0), new_rect.left_center() + egui::vec2(19.0, 4.0)],
+            Stroke::new(1.35_f32, Color32::WHITE),
+        );
+        if new_session.clicked() {
+            self.open_session(None);
+        }
+        ui.add_space(10.0);
 
-        // 搜索
+        // 搜索：放大镜由 egui 矢量绘制，不依赖字体字形
         let mut q = self.session_search.clone();
-        let resp = ui.add(egui::TextEdit::singleline(&mut q)
-            .hint_text("搜索…").desired_width(ui.available_width()));
+        let search_frame = egui::Frame::none()
+            .fill(T::CARD)
+            .rounding(Rounding::same(T::RADIUS_SM))
+            .stroke(Stroke::new(1.0_f32, T::BORDER))
+            .inner_margin(egui::Margin::symmetric(9.0, 3.0));
+        let resp = search_frame.show(ui, |ui| {
+            ui.horizontal(|ui| {
+                let (icon_rect, _) = ui.allocate_exact_size(egui::vec2(16.0, 18.0), egui::Sense::hover());
+                Self::magnifier(ui, icon_rect, T::TEXT_TERTIARY);
+                ui.add(egui::TextEdit::singleline(&mut q)
+                    .frame(false)
+                    .hint_text("搜索会话")
+                    .desired_width((ui.available_width() - 4.0).max(60.0)))
+            }).inner
+        }).inner;
         if resp.changed() { self.session_search = q; }
         let search_lower = self.session_search.to_lowercase();
-        ui.add_space(4.0);
+        ui.add_space(8.0);
 
         // 重命名内联
         if let Some((rid, mut draft)) = self.rename_session.clone() {
             ui.horizontal(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut draft).desired_width(120.0));
-                if ui.button("✓").clicked() {
+                let save_rename = ui.add_sized([24.0, 24.0], egui::Button::new("").frame(false))
+                    .on_hover_text("保存名称");
+                Self::check_icon(ui, save_rename.rect, T::ACCENT);
+                if save_rename.clicked() {
                     let name = draft.trim().to_string();
                     if !name.is_empty() {
                         if let Some(s) = self.session_store.sessions.iter_mut().find(|s| s.id == rid) {
@@ -1359,7 +2054,10 @@ impl App {
                     }
                     self.rename_session = None;
                 }
-                if ui.button("✕").clicked() { self.rename_session = None; }
+                let cancel_rename = ui.add_sized([24.0, 24.0], egui::Button::new("").frame(false))
+                    .on_hover_text("取消重命名");
+                Self::close_icon(ui, cancel_rename.rect, T::TEXT_SECONDARY);
+                if cancel_rename.clicked() { self.rename_session = None; }
             });
             ui.separator();
         }
@@ -1421,56 +2119,66 @@ impl App {
                         && p.y >= rect.top() && p.y <= rect.bottom() + 18.0))
                     .unwrap_or(false);
                 if hovering || is_active {
-                    let bg = if is_active { T::ACCENT_LIGHT } else { Color32::from_rgba_premultiplied(0, 0, 0, 12) };
-                    let r = if is_active { 8.0 } else { 6.0 };
-                    ui.painter().rect_filled(rect, Rounding::same(r), bg);
+                    let bg = if is_active { T::ACCENT_LIGHT } else { T::CARD.gamma_multiply(0.72) };
+                    let rounding = Rounding::same(if is_active { T::RADIUS_SM } else { 7.0 });
+                    ui.painter().rect_filled(rect, rounding, bg);
+                    if is_active {
+                        ui.painter().rect_stroke(rect, rounding, Stroke::new(1.0_f32, T::ACCENT.linear_multiply(0.26)));
+                    }
                 }
-                // 左侧指示线
+                // 左侧选中指示
                 if is_active {
-                    let line_x = rect.left() + 2.0;
+                    let line_x = rect.left() + 3.0;
                     ui.painter().rect_filled(
                         egui::Rect::from_min_max(
-                            egui::pos2(line_x, rect.top() + 6.0),
-                            egui::pos2(line_x + 3.0, rect.bottom() - 6.0),
+                            egui::pos2(line_x, rect.top() + 8.0),
+                            egui::pos2(line_x + 2.0, rect.bottom() - 8.0),
                         ),
-                        Rounding::same(1.5), T::ACCENT,
+                        Rounding::same(1.0), T::ACCENT,
                     );
                 }
-                // 文本：用 painter 直接绘制，不拦截点击
-                let _font_id = egui::FontId::proportional(13.0);
+                // 标题与预览使用明确的两级文字层次
                 ui.painter().text(
-                    egui::pos2(rect.left() + 12.0, rect.top() + 10.0),
+                    egui::pos2(rect.left() + 14.0, rect.top() + 9.0),
                     egui::Align2::LEFT_TOP,
                     &title,
                     egui::FontId::proportional(13.0),
-                    if is_active { T::TEXT_PRIMARY } else { T::TEXT_PRIMARY },
+                    T::TEXT_PRIMARY,
                 );
-                // 预览
                 let preview_text = if preview.is_empty() { "新会话".to_string() } else { preview };
                 ui.painter().text(
-                    egui::pos2(rect.left() + 12.0, rect.top() + 28.0),
+                    egui::pos2(rect.left() + 14.0, rect.top() + 28.0),
                     egui::Align2::LEFT_TOP,
                     &preview_text,
                     egui::FontId::proportional(11.0),
                     T::TEXT_SECONDARY,
                 );
-                // 消息计数
+                // 消息数作为弱化的辅助信息
                 ui.painter().text(
-                    egui::pos2(rect.right() - 8.0, rect.top() + 10.0),
+                    egui::pos2(rect.right() - 8.0, rect.top() + 9.0),
                     egui::Align2::RIGHT_TOP,
                     &format!("{msg_count}条"),
                     egui::FontId::proportional(10.0),
                     T::TEXT_TERTIARY,
                 );
-                // hover 操作按钮 — 改用 hover 变量（含按钮区）
+                // 悬浮时显示统一的轻量图标按钮
                 if hovering {
-                    let btn_y = rect.top() + 30.0;
-                    if ui.put(egui::Rect::from_min_size(egui::pos2(rect.right() - 56.0, btn_y), egui::vec2(24.0, 16.0)),
-                        egui::Button::new(RichText::new("改").size(10.0))).clicked() {
+                    let btn_y = rect.top() + 29.0;
+                    let button_style = |label: &str| egui::Button::new(RichText::new(label).size(11.0).color(T::TEXT_SECONDARY))
+                        .fill(T::CARD)
+                        .stroke(Stroke::new(1.0_f32, T::BORDER))
+                        .rounding(Rounding::same(5.0));
+                    let rename = ui.put(
+                        egui::Rect::from_min_size(egui::pos2(rect.right() - 54.0, btn_y), egui::vec2(22.0, 19.0)),
+                        button_style(""),
+                    ).on_hover_text("重命名会话");
+                    Self::pencil_icon(ui, rename.rect, T::TEXT_SECONDARY);
+                    if rename.clicked() {
                         self.rename_session = Some((id.clone(), title.clone()));
                     }
-                    if ui.put(egui::Rect::from_min_size(egui::pos2(rect.right() - 30.0, btn_y), egui::vec2(24.0, 16.0)),
-                        egui::Button::new(RichText::new("删").size(10.0))).clicked() {
+                    let remove = ui.put(egui::Rect::from_min_size(egui::pos2(rect.right() - 28.0, btn_y), egui::vec2(22.0, 19.0)), button_style(""));
+                    Self::close_icon(ui, remove.rect, T::TEXT_SECONDARY);
+                    if remove.on_hover_text("删除会话").clicked() {
                         let was_active = self.session_store.active_id == *id;
                         if self.session_store.remove(id) {
                             if self.stream_target.as_ref().is_some_and(|(sid, _)| sid == id) {
@@ -1519,19 +2227,33 @@ fn bubble_row(
     mine: bool,
     tex: Option<&egui::TextureHandle>,
     att: Option<&Attachment>,
+    quote: Option<&ReplyQuote>,
     confirm: bool,
     idx: usize,
     ops: &mut Vec<(usize, BubbleOp)>,
 ) {
     let max_w = (ui.available_width() * 0.88 - 30.0).max(150.0);
+    let bubble_color = if mine { T::BUBBLE_USER } else { T::CARD };
     let frame = egui::Frame::none()
-        .fill((if mine { T::BUBBLE_USER } else { T::CARD }).gamma_multiply(0.91))
-        .rounding(Rounding::same(T::RADIUS_LG))
-        .stroke(Stroke::new(0.5_f32, T::BORDER))
-        .inner_margin(egui::Margin::symmetric(14.0, 10.0));
+        .fill(bubble_color.gamma_multiply(0.94))
+        .rounding(Rounding::same(if mine { T::RADIUS_LG } else { T::RADIUS_MD }))
+        .stroke(Stroke::new(1.0_f32, if err { Color32::from_rgb(0xE8, 0xB4, 0xB4) } else { T::BORDER }))
+        .inner_margin(egui::Margin::symmetric(14.0, 10.0))
+        .shadow(egui::epaint::Shadow {
+            offset: Vec2::new(0.0, 2.0),
+            blur: 7.0,
+            spread: 0.0,
+            color: if mine { T::SHADOW_CARD } else { T::SHADOW_CARD.linear_multiply(0.72) },
+        });
     let bubble = frame.show(ui, |ui| {
         ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
         ui.set_max_width(max_w);
+        if let Some(quote) = quote {
+            let (rect, response) = ui.allocate_exact_size(egui::vec2(max_w.min(310.0), App::QUOTE_H), egui::Sense::hover());
+            App::paint_quote(ui, rect, quote, false);
+            response.on_hover_text(format!("{}：{}", quote.author, quote.preview));
+            ui.add_space(4.0);
+        }
         if let Some(tex) = tex {
             let size = tex.size_vec2();
             let scale = (max_w.min(220.0) / size.x).min(160.0 / size.y).min(1.0);
@@ -1581,9 +2303,11 @@ fn bubble_row(
         let ui=&mut actions;
             let tiny = |ui: &mut egui::Ui, label: &str| -> bool {
                 ui.add(
-                    egui::Button::new(RichText::new(label).size(11.0).color(T::TEXT_SECONDARY))
-                        .frame(false)
-                        .small(),
+                    egui::Button::new(RichText::new(label).size(10.0).color(T::TEXT_SECONDARY))
+                        .fill(T::CARD.gamma_multiply(0.86))
+                        .rounding(Rounding::same(7.0))
+                        .stroke(Stroke::new(1.0_f32, T::BORDER))
+                        .min_size(egui::vec2(36.0, 20.0)),
                 )
                 .clicked()
             };
@@ -1600,22 +2324,6 @@ fn bubble_row(
                 ops.push((idx, BubbleOp::Reply(idx)));
             }
     }
-}
-
-fn inspiration() -> String {
-    const POOL: [&str; 5] = [
-        "帮我把这周想做的事排个先后。",
-        "陪我复盘一下昨天，找出最该改的一点。",
-        "结合我最近在读的书，给我三个能马上用上的想法。",
-        "我有点卡住了，先问我三个问题帮我说清楚。",
-        "把这个月的目标拆成今天能做的一步。",
-    ];
-    let i = (std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0)
-        % POOL.len() as u64) as usize;
-    POOL[i].to_string()
 }
 
 fn switch(ui: &mut egui::Ui, on: &mut bool) -> egui::Response {
@@ -1859,6 +2567,9 @@ impl App {
             return;
         }
 
+        if self.tier_menu_open && (self.dashboard || self.show_settings || self.hotkeys_open) {
+            self.close_tier_menu(ctx, false);
+        }
         let modal = self.show_settings || self.hotkeys_open;
         // ── 左侧边栏：会话列表 ──
         if self.sidebar_collapsed {
@@ -1870,9 +2581,10 @@ impl App {
                     if modal { ui.disable(); }
                     ui.vertical_centered(|ui| {
                         ui.add_space(12.0);
-                        if ui.add_sized([24.0, 24.0], egui::Button::new(RichText::new("☰").size(14.0).color(T::TEXT_SECONDARY)).frame(false)).clicked() {
-                            self.sidebar_collapsed = false;
-                        }
+                        let expand = ui.add_sized([24.0, 24.0], egui::Button::new("").frame(false))
+                            .on_hover_text("展开会话栏");
+                        Self::menu_icon(ui, expand.rect, T::TEXT_SECONDARY);
+                        if expand.clicked() { self.sidebar_collapsed = false; }
                     });
                 });
         } else {
@@ -1885,17 +2597,16 @@ impl App {
                 .show(ctx, |ui| {
                     if modal { ui.disable(); }
                     ui.horizontal(|ui| {
-                        if ui.add_sized([24.0, 24.0], egui::Button::new(RichText::new("◀").size(12.0).color(T::TEXT_SECONDARY)).frame(false)).clicked() {
-                            self.sidebar_collapsed = true;
-                        }
-                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.add_sized([24.0, 24.0], egui::Button::new(RichText::new("+").size(16.0).color(T::ACCENT)).frame(false)).clicked() {
-                                self.open_session(None);
-                            }
-                        });
+                        let collapse = ui.add_sized([24.0, 24.0], egui::Button::new("").frame(false))
+                            .on_hover_text("收起会话栏");
+                        Self::collapse_icon(ui, collapse.rect, T::TEXT_SECONDARY);
+                        if collapse.clicked() { self.sidebar_collapsed = true; }
+                        ui.add_space(6.0);
+                        ui.label(RichText::new("会话").size(13.0).strong().color(T::TEXT_PRIMARY));
                     });
                     if ui.add_sized([ui.available_width(), 32.0], egui::SelectableLabel::new(self.dashboard, "今日概览")).clicked() {
                         self.dashboard = !self.dashboard;
+                        self.close_tier_menu(ctx, false);
                     }
                     ui.add_space(6.0);
                     self.sessions_sidebar(ui);
@@ -1912,34 +2623,78 @@ impl App {
             .show_animated(ctx, self.artifact_open && !self.dashboard, |ui| {
                 if modal { ui.disable(); }
                 ui.add_space(12.0);
-                ui.label(RichText::new("会话详情").size(13.0).strong());
-                ui.add_space(8.0);
                 let active = self.session_store.active();
                 let msg_count = active.map(|s| s.messages.len()).unwrap_or(0);
                 let last_ts = active.and_then(|s| s.messages.last().map(|m| m.timestamp)).unwrap_or(0);
-                ui.label(RichText::new(format!("消息数：{msg_count}")).size(12.0).color(T::TEXT_SECONDARY));
-                if last_ts > 0 {
-                    let local = chrono::Local::now().offset().clone();
-                    if let Some(dt) = chrono::DateTime::from_timestamp(last_ts as i64, 0) {
-                        ui.label(RichText::new(format!("最近活动：{}", dt.with_timezone(&local).format("%m/%d %H:%M")))
-                            .size(12.0).color(T::TEXT_TERTIARY));
-                    }
-                }
                 let model_short = {
                     let m = &self.data.settings.model;
                     if m.len() > 20 { format!("{}…", m.chars().take(20).collect::<String>()) } else { m.clone() }
                 };
-                ui.label(RichText::new(format!("模型：{model_short}")).size(12.0).color(T::TEXT_SECONDARY));
-                ui.add_space(12.0);
-                // 附件预览区
+
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new("会话详情").size(14.0).strong().color(T::TEXT_PRIMARY));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let close = ui.add_sized([26.0, 26.0], egui::Button::new("").frame(false))
+                            .on_hover_text("关闭会话详情");
+                        Self::close_icon(ui, close.rect, T::TEXT_SECONDARY);
+                        if close.clicked() { self.artifact_open = false; }
+                    });
+                });
+                ui.add_space(10.0);
+
+                // 摘要卡片：将会话统计和模型信息收纳为统一的轻表面组件
+                egui::Frame::none()
+                    .fill(T::CARD)
+                    .rounding(Rounding::same(T::RADIUS_MD))
+                    .stroke(Stroke::new(1.0_f32, T::BORDER))
+                    .inner_margin(egui::Margin::symmetric(12.0, 12.0))
+                    .show(ui, |ui| {
+                        ui.set_width(ui.available_width());
+                        ui.label(RichText::new("会话统计").size(11.0).strong().color(T::TEXT_TERTIARY));
+                        ui.add_space(8.0);
+                        egui::Grid::new("artifact_session_summary")
+                            .num_columns(2)
+                            .spacing(egui::vec2(12.0, 8.0))
+                            .show(ui, |ui| {
+                                ui.label(RichText::new("消息数").size(12.0).color(T::TEXT_SECONDARY));
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    ui.label(RichText::new(msg_count.to_string()).size(12.0).strong().color(T::TEXT_PRIMARY));
+                                });
+                                ui.end_row();
+
+                                ui.label(RichText::new("最近活动").size(12.0).color(T::TEXT_SECONDARY));
+                                let last_activity = if last_ts > 0 {
+                                    let local = chrono::Local::now().offset().clone();
+                                    chrono::DateTime::from_timestamp(last_ts as i64, 0)
+                                        .map(|dt| dt.with_timezone(&local).format("%m/%d %H:%M").to_string())
+                                        .unwrap_or_else(|| "—".to_string())
+                                } else { "暂无".to_string() };
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    ui.label(RichText::new(last_activity).size(11.0).color(T::TEXT_PRIMARY));
+                                });
+                                ui.end_row();
+
+                                ui.label(RichText::new("模型").size(12.0).color(T::TEXT_SECONDARY));
+                                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                    ui.label(RichText::new(model_short).size(11.0).color(T::TEXT_PRIMARY));
+                                });
+                                ui.end_row();
+                            });
+                    });
+
+                ui.add_space(10.0);
                 let has_image = active.map(|s| s.messages.iter().any(|m| m.image.is_some())).unwrap_or(false);
                 if has_image {
-                    ui.label(RichText::new("📎 包含图片").size(12.0).color(T::ACCENT));
+                    egui::Frame::none()
+                        .fill(T::ACCENT_LIGHT)
+                        .rounding(Rounding::same(T::RADIUS_SM))
+                        .inner_margin(egui::Margin::symmetric(10.0, 8.0))
+                        .show(ui, |ui| {
+                            ui.label(RichText::new("📎  包含图片附件").size(12.0).color(T::ACCENT_HOVER));
+                        });
+                } else {
+                    ui.label(RichText::new("此会话没有图片附件").size(11.0).color(T::TEXT_TERTIARY));
                 }
-                // 底部关闭按钮
-                ui.with_layout(egui::Layout::bottom_up(egui::Align::Center), |ui| {
-                    if ui.button("✕ 关闭").clicked() { self.artifact_open = false; }
-                });
             });
 
         // 先分配两侧面板，输入卡片与消息共享剩余区域。
@@ -1955,7 +2710,7 @@ impl App {
             if self.data.messages.is_empty() {
                 self.chat_landing(&mut chat);
             } else {
-                let h = Self::composer_height(&chat);
+                let h = self.composer_height(&chat);
                 let mut list = column;
                 list.max.y -= h + 12.0;
                 let mut messages = chat.child_ui(list, *chat.layout(), None);
@@ -1985,19 +2740,16 @@ impl App {
 // which is what App::new picks anyway.
 
 // ── 产品图标（TASK-04 / DEF-03，R11 交付）────────────────────────────
-// today.ico（E-010：372,526B，SHA256=E02C…A6AA54，由 gen_today_icon.py 生成，
-// 含 16/24/32/48/64/128/256 七档 32bpp BGRA DIB，256 档在目录项中以 0 表示）。
-// egui 0.28 的 ViewportBuilder 只收 IconData（RGBA 非预乘像素），eframe 的
-// from_png_bytes 只解 PNG，ICO 无现成解码路径，故此处手写最小 ICO 容器解析：
-// ICONDIR(6) + ICONDIRENTRY×n(16) + 图像块(BITMAPINFOHEADER(40) + BGRA 自底向上
-// + AND mask)。选最大档（256px）转 RGBA。include_bytes! 把图标编进 exe，
-// 部署无需随包携带 .ico，满足 TASK-08「干净目录启动」。解析失败返回 None，
-// 调用方保持默认图标，不阻塞启动。
+// 当前 ICO 的 16–64px 档是 32bpp BGRA DIB，128/256px 档是 PNG。
+// 内嵌资源，部署时不需要单独的 .ico 文件；解析失败则沿用默认图标。
 const TODAY_ICO: &[u8] = include_bytes!("../assets/today.ico");
 
-/// 解析内嵌 today.ico 的最大一档 32bpp BGRA DIB，转为 egui::IconData（RGBA）。
 fn product_icon() -> Option<egui::IconData> {
-    let ico = TODAY_ICO;
+    decode_ico(TODAY_ICO)
+}
+
+/// 选择最大帧，将 PNG 或自底向上的 BGRA DIB 转成 egui 所需的非预乘 RGBA。
+fn decode_ico(ico: &[u8]) -> Option<egui::IconData> {
     if ico.len() < 6 {
         return None;
     }
@@ -2022,11 +2774,33 @@ fn product_icon() -> Option<egui::IconData> {
         }
     }
     let (_, off, len) = best?;
-    if off + len > ico.len() || len < 40 {
+    if off.checked_add(len)? > ico.len() || len < 8 {
         return None;
     }
     let block = &ico[off..off + len];
-    // BITMAPINFOHEADER；32bpp ICO 的 biHeight 含 AND mask 行，故 = 2×实际高。
+    // 新版 ICO 的大尺寸帧可能直接嵌入 PNG；egui 需要 RGBA 非预乘像素。
+    const PNG_SIGNATURE: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
+    if block.starts_with(PNG_SIGNATURE) {
+        let decoder = png::Decoder::new(std::io::Cursor::new(block));
+        let mut reader = decoder.read_info().ok()?;
+        let mut decoded = vec![0; reader.output_buffer_size()];
+        let info = reader.next_frame(&mut decoded).ok()?;
+        let rgba = match info.color_type {
+            png::ColorType::Rgba => decoded[..info.buffer_size()].to_vec(),
+            png::ColorType::Rgb => {
+                let mut rgba = Vec::with_capacity(info.width as usize * info.height as usize * 4);
+                for pixel in decoded[..info.buffer_size()].chunks_exact(3) {
+                    rgba.extend_from_slice(&[pixel[0], pixel[1], pixel[2], 255]);
+                }
+                rgba
+            }
+            _ => return None,
+        };
+        return Some(egui::IconData { rgba, width: info.width, height: info.height });
+    }
+    if len < 40 {
+        return None;
+    }
     let bi_size = u32::from_le_bytes(block[0..4].try_into().ok()?) as usize;
     let w = i32::from_le_bytes(block[4..8].try_into().ok()?);
     let h2 = i32::from_le_bytes(block[8..12].try_into().ok()?);
@@ -2073,13 +2847,20 @@ fn product_icon() -> Option<egui::IconData> {
 
 fn main() {
     let mut shot: Option<String> = None;
+    let mut open_tier_menu = false;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
-        if a == "--screenshot" {
+        if a == "--screenshot-tier-menu" {
+            open_tier_menu = true;
+        } else if a == "--screenshot" {
             shot = args.next();
         } else if let Some(rest) = a.strip_prefix("--screenshot=") {
             shot = Some(rest.to_string());
         }
+    }
+    // 截图参数缺少输出路径时，不能误入普通窗口启动流程。
+    if (open_tier_menu && shot.is_none()) || shot.as_deref() == Some("") {
+        std::process::exit(2);
     }
 
     // ADR-0017 方案 A（R06 签字）：--screenshot 走应用内离屏渲染（offscreen 模块），
@@ -2101,7 +2882,7 @@ fn main() {
             last_window.inner_size[0].max(900.0),
             last_window.inner_size[1].max(600.0),
         );
-        let code = offscreen::render_screenshot(&path, &launch, [shot_w, shot_h]);
+        let code = offscreen::render_screenshot(&path, &launch, [shot_w, shot_h], open_tier_menu);
         std::process::exit(code);
     }
 
@@ -2357,32 +3138,118 @@ fn save_png(path: &str, img: &egui::ColorImage) -> bool {
 }
 
 #[cfg(test)]
+mod tier_tests {
+    use super::*;
+
+    #[test]
+    fn tier_menu_routes_keyboard_and_preserves_draft() {
+        // App::new and selection persist state. Never run this test against real app data.
+        let safe = std::env::temp_dir().join(format!("todaycn-tier-test-{}", store::launch_id()));
+        std::fs::create_dir(&safe).unwrap();
+        let previous = std::env::var_os("LOCALAPPDATA");
+        struct Restore(std::path::PathBuf, Option<std::ffi::OsString>);
+        impl Drop for Restore {
+            fn drop(&mut self) {
+                if let Some(value) = self.1.as_ref() { std::env::set_var("LOCALAPPDATA", value); }
+                else { std::env::remove_var("LOCALAPPDATA"); }
+                let _ = std::fs::remove_dir_all(&self.0);
+            }
+        }
+        let _restore = Restore(safe.clone(), previous);
+        std::env::set_var("LOCALAPPDATA", &safe);
+        let ctx = egui::Context::default();
+        let mut app = App::new(&ctx);
+        app.onboarding = false;
+        app.data.settings.base_url = "http://127.0.0.1:1/v1".into();
+        app.data.settings.model_fast = "fast".into();
+        app.data.settings.model_default.clear();
+        app.data.settings.model_pro = "provider/very-long-strong-model-name".repeat(3);
+        app.data.settings.model = "fast".into();
+        app.draft = "未发送的草稿".into();
+        let trigger = egui::Id::new("composer_tier_trigger");
+        let frame = |app: &mut App, key: Option<egui::Key>| {
+            let events = key.into_iter().map(|key| egui::Event::Key {
+                key, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE,
+            }).collect();
+            let _ = ctx.run(egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(216.0, 480.0))),
+                events,
+                ..Default::default()
+            }, |ctx| {
+                app.shortcuts(ctx);
+                egui::CentralPanel::default().show(ctx, |ui| app.composer(ui));
+            });
+        };
+        frame(&mut app, None);
+        ctx.memory_mut(|m| m.request_focus(trigger));
+        frame(&mut app, Some(egui::Key::Enter));
+        assert!(app.tier_menu_open);
+        assert_eq!(app.tier_menu_cursor, Some(0));
+        frame(&mut app, None);
+        frame(&mut app, Some(egui::Key::ArrowDown));
+        assert_eq!(app.tier_menu_cursor, Some(2), "箭头应跳过未配置选项");
+        frame(&mut app, Some(egui::Key::Enter));
+        assert!(!app.tier_menu_open);
+        assert_eq!(app.current_tier(), Some(2));
+        assert_eq!(Data::load().settings.model, app.data.settings.model_pro);
+        assert!(ctx.memory(|m| m.has_focus(trigger)));
+        assert!(app.data.messages.is_empty());
+        assert_eq!(app.draft, "未发送的草稿");
+
+        app.show_search = true;
+        frame(&mut app, Some(egui::Key::Space));
+        assert!(app.tier_menu_open);
+        frame(&mut app, Some(egui::Key::ArrowDown));
+        assert_eq!(app.tier_menu_cursor, Some(0), "从末项应循环到首项");
+        frame(&mut app, Some(egui::Key::Escape));
+        assert!(!app.tier_menu_open);
+        assert!(app.show_search, "Esc 只关闭顶层菜单");
+        assert_eq!(app.current_tier(), Some(2));
+
+        app.data.settings.model_fast.clear();
+        app.data.settings.model_pro.clear();
+        frame(&mut app, Some(egui::Key::Space));
+        assert!(app.tier_menu_open);
+        assert_eq!(app.tier_menu_cursor, None);
+        frame(&mut app, Some(egui::Key::Enter));
+        assert!(app.tier_menu_open, "不可选择未配置的项目");
+        assert!(app.data.messages.is_empty());
+    }
+}
+
+#[cfg(test)]
 mod icon_tests {
     use super::*;
 
-    // TASK-04：today.ico 内嵌为 32bpp BGRA DIB，解析后应得到 256×256 RGBA，
-    // 且 BGRA→RGBA 的字节交换确实发生（取一个不透明像素断言 B/R 通道区别）。
     #[test]
-    fn product_icon_parses_256_bgra_as_rgba() {
+    fn product_icon_decodes_largest_png_as_rgba() {
         let icon = product_icon().expect("today.ico should parse");
         assert_eq!((icon.width, icon.height), (256, 256));
         assert_eq!(icon.rgba.len(), 256 * 256 * 4);
-        // 图标底部是深紫（BG_BOT=(126,95,222)），底部中心像素应 opacity=255。
-        // 取 (cx=128, y≈223) 处：紫色渐变区，round 角仍覆盖得到。
-        let (x, y) = (128, 223);
-        let i = (y * 256 + x) * 4;
-        let (r, g, b, a) = (
-            icon.rgba[i],
-            icon.rgba[i + 1],
-            icon.rgba[i + 2],
-            icon.rgba[i + 3],
-        );
-        assert_eq!(a, 255, "底部紫色区应不透明");
-        assert!(
-            b > r,
-            "BGRA→RGBA 转换后蓝色通道值应大于红色（原 BGRA 中蓝色在前）"
-        );
-        assert!(g > 50 && g < 200, "绿色通道应在渐变范围内");
-        let _ = (r, g);
+        // 用 Pillow 独立读取的上下两个样本，能识别通道交换和垂直翻转。
+        for (y, expected) in [(32, [177, 137, 221, 255]), (223, [62, 62, 58, 255])] {
+            let i = (y * 256 + 128) * 4;
+            assert_eq!(&icon.rgba[i..i + 4], &expected, "pixel (128, {y})");
+        }
+        assert_eq!(icon.rgba[3], 0, "左上角应透明");
+    }
+
+    #[test]
+    fn ico_dib_flips_rows_and_converts_bgra_to_rgba() {
+        // 单帧 1×2 ICO：40 字节 DIB 头、两行 BGRA、两行对齐的 AND 掩码。
+        let mut ico = vec![0, 0, 1, 0, 1, 0];
+        ico.extend_from_slice(&[1, 2, 0, 0, 1, 0, 32, 0, 56, 0, 0, 0, 22, 0, 0, 0]);
+        ico.extend_from_slice(&40u32.to_le_bytes());
+        ico.extend_from_slice(&1i32.to_le_bytes());
+        ico.extend_from_slice(&4i32.to_le_bytes()); // 高度包含掩码
+        ico.extend_from_slice(&[1, 0, 32, 0]);
+        ico.extend_from_slice(&[0; 24]);
+        ico.extend_from_slice(&[30, 20, 10, 255, 60, 50, 40, 128]);
+        ico.extend_from_slice(&[0; 8]);
+
+        let icon = decode_ico(&ico).expect("32bpp DIB should parse");
+        assert_eq!((icon.width, icon.height), (1, 2));
+        assert_eq!(icon.rgba, [40, 50, 60, 128, 10, 20, 30, 255]);
+        assert!(decode_ico(&ico[..ico.len() - 1]).is_none());
     }
 }

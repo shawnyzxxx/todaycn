@@ -53,6 +53,24 @@ pub struct Message {
     /// 错误消息标记（API 异常等），UI 用红色文本区分。
     #[serde(default)]
     pub error: bool,
+    /// 已发送引用的快照；不依赖原消息的列表索引，删除原消息后仍可读。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quote: Option<ReplyQuote>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReplyQuote {
+    pub author: String,
+    pub preview: String,
+}
+
+impl Message {
+    pub fn quoted_text(&self) -> std::borrow::Cow<'_, str> {
+        match &self.quote {
+            Some(quote) => format!("> {}：{}\n\n{}", quote.author, quote.preview, self.text).into(),
+            None => self.text.as_str().into(),
+        }
+    }
 }
 
 impl Default for Message {
@@ -65,6 +83,7 @@ impl Default for Message {
             attachment: None,
             image: None,
             error: false,
+            quote: None,
         }
     }
 }
@@ -116,6 +135,8 @@ pub struct Settings {
     pub model_fast: String,
     pub model_default: String,
     pub model_pro: String,
+    /// 多个档位共用同一模型时，优先恢复用户的选择。
+    pub preferred_tier: usize,
     pub profile_name: String,
     pub agent_name: String,
     /// 启动行为：0=正常窗口 1=最小化到托盘 2=开机自启
@@ -138,6 +159,7 @@ impl Default for Settings {
             model_fast: String::new(),
             model_default: String::new(),
             model_pro: String::new(),
+            preferred_tier: 1,
             profile_name: "我".to_string(),
             agent_name: "薛芝喵".to_string(),
             auto_start: false,
@@ -404,6 +426,8 @@ impl Data {
         s.model_fast = ini_get(text,"model","model_fast").unwrap_or_default();
         s.model_default = ini_get(text,"model","model_default").unwrap_or_default();
         s.model_pro = ini_get(text,"model","model_pro").unwrap_or_default();
+        s.preferred_tier = ini_get(text, "model", "preferred_tier")
+            .and_then(|v| v.parse().ok()).filter(|v| *v < 3).unwrap_or(1);
         s.startup_behavior = ini_get(text,"window","startup_behavior").and_then(|v|v.parse().ok()).filter(|v|*v <= 2).unwrap_or(0);
         let flag = |key| ini_get(text,"window",key).is_some_and(|v|v == "1" || v.eq_ignore_ascii_case("true"));
         s.auto_start = flag("auto_start") || s.startup_behavior == 2;
@@ -431,6 +455,7 @@ impl Data {
         for (key,value) in [("model_fast",&s.model_fast),("model_default",&s.model_default),("model_pro",&s.model_pro)] {
             text = set_ini(&text,"model",key,value);
         }
+        text = set_ini(&text, "model", "preferred_tier", &s.preferred_tier.to_string());
         text = set_ini(&text,"window","startup_behavior",&s.startup_behavior.to_string());
         text = set_ini(&text,"window","auto_start",&s.auto_start.to_string());
         text = set_ini(&text,"window","minimize_to_tray",&s.minimize_to_tray.to_string());
@@ -665,7 +690,7 @@ mod tests {
                 size: 1024,
                 path: r"C:\data\笔记.txt".into(),
             }),
-            image: None,
+            ..Default::default()
         };
         let json = serde_json::to_string(&m2).unwrap();
         let back: Message = serde_json::from_str(&json).unwrap();

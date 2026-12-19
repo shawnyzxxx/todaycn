@@ -12,21 +12,7 @@ pub enum StreamChunk {
 /// Build the request body for an OpenAI-compatible chat completion (non-streaming, kept as reference).
 #[allow(dead_code)]
 pub fn request_body(settings: &Settings, history: &[Message], profile_about: &str) -> String {
-    let system = format!(
-        "你是 {}，一个住在用户电脑里的私人助理。称呼用户为「{}」。用简体中文、简短、具体、像朋友一样说话。用户的资料：{}",
-        settings.agent_name, settings.profile_name, profile_about
-    );
-    let mut msgs: Vec<serde_json::Value> = vec![serde_json::json!({
-        "role": "system",
-        "content": system,
-    })];
-    for m in history {
-        let role = match m.from {
-            Sender::User => "user",
-            Sender::Agent => "assistant",
-        };
-        msgs.push(serde_json::json!({ "role": role, "content": m.text }));
-    }
+    let msgs = request_messages(settings, history, profile_about);
     serde_json::json!({
         "model": settings.model,
         "messages": msgs,
@@ -212,7 +198,7 @@ fn request_messages(settings: &Settings, history: &[Message], profile_about: &st
             Sender::User => "user",
             Sender::Agent => "assistant",
         };
-        msgs.push(serde_json::json!({ "role": role, "content": m.text }));
+        msgs.push(serde_json::json!({ "role": role, "content": m.quoted_text() }));
     }
     msgs
 }
