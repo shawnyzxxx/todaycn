@@ -36,8 +36,9 @@ impl SessionStore {
     /// 首次运行：把 data.messages 作为默认会话的种子。
     pub fn load_or_seed(seed: &[Message]) -> Self {
         if let Ok(text) = std::fs::read_to_string(path()) {
-            if let Ok(st) = serde_json::from_str::<SessionStore>(&text) {
+            if let Ok(mut st) = serde_json::from_str::<SessionStore>(&text) {
                 if !st.sessions.is_empty() {
+                    st.ensure_active();
                     return st;
                 }
             }
@@ -50,6 +51,13 @@ impl SessionStore {
                 messages: seed.to_vec(),
             }],
             active_id: id,
+        }
+    }
+
+    /// 保证 active_id 指向存在的会话。旧版或手工损坏的 JSON 可能保留无效 id。
+    fn ensure_active(&mut self) {
+        if !self.sessions.iter().any(|session| session.id == self.active_id) {
+            self.active_id = self.sessions[0].id.clone();
         }
     }
 
@@ -67,13 +75,14 @@ impl SessionStore {
         }
     }
 
-    /// 切到目标会话，返回它的消息副本。
+    /// 切到目标会话；未知 id 不改动当前会话。
     pub fn switch(&mut self, id: &str) -> Vec<Message> {
+        if !self.sessions.iter().any(|session| session.id == id) {
+            return self.active().map(|s| s.messages.clone()).unwrap_or_default();
+        }
         // 调用方在换 id 前已 stash(&data.messages)；这里只做切换。
         self.active_id = id.to_string();
-        self.sessions
-            .iter()
-            .find(|s| s.id == id)
+        self.active()
             .map(|s| s.messages.clone())
             .unwrap_or_default()
     }
@@ -110,5 +119,33 @@ impl SessionStore {
 
     pub fn active(&self) -> Option<&Session> {
         self.sessions.iter().find(|s| s.id == self.active_id)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn invalid_active_id_recovers_and_unknown_switch_is_ignored() {
+        let _restore = crate::isolated_app_data();
+        let mut store = SessionStore::load_or_seed(&[]);
+        let first_id = store.sessions[0].id.clone();
+        let second_id = store.add(&[]);
+        store.active_id = "missing-session".into();
+        store.save();
+
+        let mut loaded = SessionStore::load_or_seed(&[]);
+        assert_eq!(loaded.active_id, first_id);
+        assert!(loaded.active().is_some());
+
+        let before = loaded.active_id.clone();
+        let messages = loaded.switch("missing-session");
+        assert_eq!(loaded.active_id, before);
+        assert!(messages.is_empty());
+
+        loaded.active_id = second_id;
+        assert!(loaded.remove(&loaded.active_id.clone()));
+        assert!(loaded.active().is_some());
     }
 }

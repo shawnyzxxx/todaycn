@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "base_url": "http://127.0.0.1:1/v1",
+    "api_key": "offline-preview",
+    "model": "gpt-4o-mini",
+    "model_fast": "preview-fast",
+    "model_default": "",
+    "model_pro": "",
+    "preferred_tier": 1,
+    "profile_name": "我",
+    "agent_name": "薛芝喵",
+    "startup_behavior": 0,
+    "auto_start": false,
+    "minimize_to_tray": false
+  },
+  "messages": [],
+  "tasks": [
+    {
+      "title": "陪你每个月读完一本书",
+      "detail": "想一想这个月想读哪本书，读完有人一起聊，也更容易坚持。",
+      "schedule": "每天 14:36",
+      "enabled": false
+    },
+    {
+      "title": "一起深入研究一个行业",
+      "detail": "从你关注的那一点切入，每周研究一个具体问题，逐渐建立起判断。",
+      "schedule": "每天 14:36",
+      "enabled": false
+    },
+    {
+      "title": "找到适合你的自媒体方向",
+      "detail": "找到愿意表达的东西，从一件小作品开始试。",
+      "schedule": "每天 14:36",
+      "enabled": false
+    }
+  ],
+  "memories": [],
+  "profile_about": "",
+  "window": {
+    "inner_size": [
+      600.0,
+      400.0
+    ],
+    "outer_pos": null
+  }
+}

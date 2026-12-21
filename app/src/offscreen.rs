@@ -129,9 +129,34 @@ fn render_impl(path: &str, launch: &str, size: [f32; 2], open_tier_menu: bool) -
 
     // ── 6. egui 上下文 + App（共享 paint_ui） ──
     let egui_ctx = egui::Context::default();
-    // shot=Some(path)：与原生 --screenshot 一致（隐藏附件按钮、att_w=0），
-    // load_img_cache 照常执行；make_app 内部会 remember_launch + data.save()（TASK-11 sidecar）。
+    // 截图仍绘制附件入口，但禁用文件选择。页面预置仅改变内存中的显示状态。
     let mut app = make_app(&egui_ctx, Some(path.to_string()), launch.to_string());
+    let page = std::env::var("TODAY_SCREENSHOT_PAGE").unwrap_or_default();
+    // 明确指定应用内页面时等同于点击“稍后设置”。默认截图仍展示首次配置。
+    if app.onboarding && matches!(page.as_str(), "landing" | "dashboard" | "artifact" | "search" | "collapsed" | "settings" | "settings-detail"
+        | "settings-tiers" | "settings-appearance" | "settings-data") {
+        app.prefs = crate::store::Settings::default();
+        app.reset_probe();
+        app.onboarding = false;
+    }
+    match page.as_str() {
+        "dashboard" => app.dashboard = true,
+        "artifact" => app.artifact_open = true,
+        "search" => app.show_search = true,
+        "collapsed" => app.sidebar_collapsed = true,
+        "settings" => app.begin_settings(),
+        "settings-detail" | "settings-tiers" | "settings-appearance" | "settings-data" => {
+            app.begin_settings();
+            app.settings_tab = match page.as_str() {
+                "settings-tiers" => 1,
+                "settings-appearance" => 2,
+                "settings-data" => 3,
+                _ => 0,
+            };
+            app.settings_detail = true;
+        }
+        _ => {}
+    }
 
     // 仅供离屏验收：预置档位菜单开关，避免注入鼠标事件触发发送链路。
     if open_tier_menu {
@@ -147,6 +172,11 @@ fn render_impl(path: &str, launch: &str, size: [f32; 2], open_tier_menu: bool) -
     // ── 7. 手动驱动 N 帧：布局收敛 + 纹理就绪后绘到 FBO ──
     let ppp = 1.0_f32; // 逻辑点 = 物理像素，FBO 尺寸即截图尺寸
     for frame in 0..RENDER_FRAMES {
+        // 菜单和设置浮窗用模拟时间走完淡入，前两帧保留布局预热。
+        let mut time = frame as f64 / 60.0;
+        if (open_tier_menu || app.show_settings) && frame + 1 == RENDER_FRAMES {
+            time += f64::from(egui_ctx.style().animation_time);
+        }
         // egui 0.28：pixels_per_point 不再在 RawInput 顶层，而是通过根 viewport 的
         // ViewportInfo.native_pixels_per_point 传递（zoom=1 → ppp=1.0）。
         let mut raw_input = egui::RawInput {
@@ -154,7 +184,7 @@ fn render_impl(path: &str, launch: &str, size: [f32; 2], open_tier_menu: bool) -
                 egui::Pos2::ZERO,
                 egui::vec2(sw as f32, sh as f32),
             )),
-            time: Some(frame as f64 / 60.0),
+            time: Some(time),
             ..Default::default()
         };
         raw_input.viewports.insert(
