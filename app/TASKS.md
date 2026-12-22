@@ -1,0 +1,36 @@
+# TodayCN 全局 UI 重设计 · 当前执行清单
+
+## 边界与基线
+- 2026-12-20 接续用户交接；仓库根 TASKS.md 已只读核对（历史记录至 E-099，尚无本轮全局重设计条目）。本文件作为本轮增量清单，所有写入只落 app；不覆盖仓库根历史账本。
+- 启动已有未提交改动：ENVIRONMENT.md、src/main.rs、src/offscreen.rs、src/sessions.rs；保留，不重置。main.rs 实测 3747 行，已有引用/档位菜单/托盘实现，不能沿用旧交接行号或称其尚未实现。
+- 基线备份：ui-redesign/baseline/*.rs.txt。只读本机 Astryx CLI 0.7.17 / Core 0.7.17，不联网采集，不修改 Astryx。
+- 隔离 LOCALAPPDATA、仅离屏渲染和无网络测试；不启动普通窗口、不发真实 API 请求、不访问真实聊天数据。
+- 保留复制、删除、重发、赞踩、粘贴图片、文件选择；基线 BubbleOp/操作行已缺失 Like，需随消息区恢复。
+- 文件选择：用户交接明确已人工验收，本次补记为用户既有验收结论，不冒充本轮重新实测。
+
+## 执行顺序
+- [x] R0 读取实际源码/历史清单，核实本机 CLI，备份现有 UI 源码。
+- [x] R1 采集组件/模板/主题/状态，建立映射与全局 token；全局表面/背景构建。Astryx neutral token、全局背景/表面/文字/状态/圆角/阴影已落地，隔离 release 构建 EXIT=0。
+- [x] R2 品牌栏、伸缩导航、新建/概览、底部设置，修正透明 token 线性预乘；隔离 release EXIT=0。
+- [x] R3 顶栏标题截断、消息搜索及详情入口；隔离 release EXIT=0，无警告。
+- [x] R4 搜索清空、活动消息匹配、本地日期分组、两行截断、计数和操作区分离、修复重命名草稿；隔离 release EXIT=0，无警告。
+- [x] R5 用户填充气泡、助手透明气泡、操作行与赞踩互斥持久化、消息淡入和回底动效；隔离 release EXIT=0，无警告。
+- [x] R6 720 内容列、居中欢迎页与 280 自适应建议卡、附件及档位工具栏、停止接收并保留部分回复；隔离 release EXIT=0，无警告。
+- [x] R7 Artifact 自适应双栏/整页详情、实时统计及关闭与搜索切换；隔离 release EXIT=0，无警告。
+- [x] R8 设置页/首次配置页；桌面双栏、窄屏分步、关键词过滤及清除、首次配置小尺寸自适应；隔离 release 构建 EXIT=0。
+- [x] R9 Tasks Dashboard；Astryx dashboard 模板语义落地为响应式指标卡、提醒控制列表、个人资料/记忆分区与近期日记；隔离 release 构建 EXIT=0（25.31s）。
+- [ ] R10 隔离离屏多尺寸/状态验证、功能回归测试与警告清点。
+  - [x] R10a 独立启动记录、INI、首次配置 PNG 确认落入 ui-redesign/isolated/r10-1220；离屏支持 600×400 与页面预置，缺失输出路径直接退出。release EXIT=0（29.47s）。
+  - [ ] R10b 检查窄屏、桌面、菜单及引用截图，修正布局问题，复核 release 警告。功能测试按用户要求暂缓。
+
+## 后续独立事项
+- [ ] 已有 Composer 档位菜单与引用实现补验（不重复实现）。
+- [ ] 托盘既有代码审查，不新增托盘或快捷键能力。
+- [ ] HTTPS Unknown Scheme / native-tls 实际调用链独立排查（本轮不发真实请求）。
+- [ ] warning 清理与测试覆盖，按本轮实测数量登记。
+
+## 证据与缺口
+- 本机模板：ai-chat、ai-chat-landing、shell-side-nav、settings-sidebar、dashboard 已采集到 ui-redesign/template-*.txt。
+- 组件文档：ui-redesign/components.txt；状态：states.txt；主题目录：themes.json；基础参数：color/spacing/shape/elevation/motion/typography/icons 与 tokens-*.txt。
+- 图标检索 CLI 当前没有安装独立 icon set，search 返回无结果；Core 自带语义图标和模板图标仍可只读核实。不可宣称独立图标包可用，不安装替代库。
+- 构建结果逐项记录；仅做隔离离屏及静态核验。按用户要求不新增、不运行测试，以下涉及测试的旧条目单列为暂缓。

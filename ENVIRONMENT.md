@@ -21,10 +21,21 @@
 `.cargo\bin` 下所有 rustup 代理（cargo/rustc/rustfmt 等 13 个 exe）曾为 **0 字节**，导致 `cargo check`、`.\build.cmd` 全部不可用。
 修复方式：删除 0 字节文件后，从工具链真实目录复制真实二进制回 `.cargo\bin`（含 `rustc_driver-*.dll`、`libgcc_s_seh-1.dll`、`libwinpthread-1.dll`）。
 
+### 历史故障 2（2026-12-20）：sysroot 指向 .cargo 导致 E0463「找不到 core/std」
+**现象**：`cargo test` 报 `error[E0463]: can't find crate for core` / `std`，提示"target may not be installed"。
+**真相**：不是缺 target（`x86_64-pc-windows-gnu` 已装、标准库文件齐全），而是把真实 `rustc.exe` 复制到 `~\.cargo\bin` 后，rustc 依据自身 exe 位置推断 sysroot = `C:\Users\28446\.cargo`，在 `~\.cargo\lib\rustlib\x86_64-pc-windows-gnu\lib` 找不到 libstd/libcore。之前 `cargo check` 秒过只是命中增量缓存，`cargo test` 真正重新编译才暴露。
+**修复方式**：在 `~\.cargo\lib\rustlib\x86_64-pc-windows-gnu` 创建 **Junction**，指向真实工具链标准库目录：
+```powershell
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.cargo\lib\rustlib\x86_64-pc-windows-gnu" -Target "$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\lib\rustlib\x86_64-pc-windows-gnu"
+```
+**验证**：`cargo test` 21/21 通过（0.75s）；`.\build.cmd` release 构建 2.48s，EXIT=0。
+**注意**：环境变量 `RUSTC_SYSROOT` 无效（rustc 不读取），不要用；junction 是正解。
+
 ### 注意事项（避免复发）
 1. 不要再用 `rustup toolchain install --force` —— 会卡在 rustup 自更新，且不重建 0 字节代理。
 2. 若再次发现 0 字节：先 `Get-ChildItem $env:USERPROFILE\.cargo\bin | Where Length -eq 0`，删除后按上文从工具链目录复制真实文件。
 3. 构建命令用 `<cargo路径> build --release` 还是 `.\build.cmd` 均可，`build.cmd` 已正常。
+4. 若 `cargo test` 报 E0463（找不到 core/std）：不要怀疑缺 target，检查 `~\.cargo\lib\rustlib\x86_64-pc-windows-gnu` junction 是否还在，重建即可。
 
 ## 二、Git 元数据（已修复 ✅）
 
