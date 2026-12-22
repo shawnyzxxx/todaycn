@@ -26,10 +26,10 @@ pub fn capture(args:&[String])->Result<()> {
     if !(600..=4096).contains(&w)||!(400..=4096).contains(&h){return Err("截图尺寸超出范围".into())}
     let page=env::var("TODAY_SCREENSHOT_PAGE").unwrap_or_default();
     let mut app=TodayApp::default();
-    app.first_run=page=="welcome";
+    app.db.onboarded=page!="welcome";
     app.settings_open=page=="settings";
-    app.artifact_open=w>=1080||page=="artifact";
-    app.sidebar_open=page!="collapsed";
+    app.narrow_panel=w<1080&&page=="artifact";
+    app.db.hide_nav=page=="collapsed";
     app.compact_sidebar_open=page=="compact-sidebar";
     let ctx=egui::Context::default();
     theme::apply(&ctx);
@@ -72,3 +72,4 @@ pub fn capture(args:&[String])->Result<()> {
         write_png(path,w,h,&pixels)
     }
 }
+

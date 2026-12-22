@@ -113,6 +113,17 @@ pub fn apply(ctx: &egui::Context) {
     style.text_styles.insert(TextStyle::Button, FontId::proportional(type_scale::LABEL));
     style.text_styles.insert(TextStyle::Small, FontId::proportional(type_scale::SUPPORTING));
     style.text_styles.insert(TextStyle::Monospace, FontId::monospace(type_scale::CODE));
+        for v in [&mut style.visuals.widgets.inactive,&mut style.visuals.widgets.hovered,&mut style.visuals.widgets.active,&mut style.visuals.widgets.open]{
+        v.rounding=rounding(radius::ELEMENT);v.bg_stroke=Stroke::NONE;v.expansion=0.;
+    }
+    style.visuals.widgets.inactive.weak_bg_fill=color::BACKGROUND_MUTED;
+    style.visuals.widgets.hovered.weak_bg_fill=color::OVERLAY_PRESSED;
+    style.visuals.widgets.active.weak_bg_fill=color::ACCENT_MUTED;
+    style.visuals.widgets.open.weak_bg_fill=color::BACKGROUND_MUTED;
+    style.visuals.window_shadow=shadow();style.visuals.popup_shadow=shadow();
+    style.visuals.window_rounding=rounding(radius::CONTAINER);
+    style.visuals.button_frame=true;
+    style.spacing.button_padding=egui::vec2(9.,4.);
     style.animation_time=0.18;
     ctx.set_style(style);
     let mut fonts=egui::FontDefinitions::default();
@@ -146,3 +157,5 @@ pub fn label(text: impl Into<String>) -> egui::RichText {
 
 
 
+
+pub fn shadow()->egui::epaint::Shadow{egui::epaint::Shadow{offset:egui::vec2(0.,3.),blur:14.,spread:0.,color:color::SHADOW}}
