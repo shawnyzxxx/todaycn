@@ -27,7 +27,7 @@ pub fn capture(args:&[String])->Result<()> {
     let page=env::var("TODAY_SCREENSHOT_PAGE").unwrap_or_default();
     let mut app=TodayApp::default();
     app.db.onboarded=page!="welcome";
-    app.settings_open=page=="settings";
+    app.settings_open=matches!(page.as_str(),"settings"|"api"|"privacy");app.prefs.tab=match page.as_str(){"api"=>1,"privacy"=>2,_=>0};
     app.narrow_panel=w<1080&&page=="artifact";
     app.db.hide_nav=page=="collapsed";
     app.compact_sidebar_open=page=="compact-sidebar";
@@ -73,5 +73,6 @@ pub fn capture(args:&[String])->Result<()> {
         write_png(path,w,h,&pixels)
     }
 }
+
 
 

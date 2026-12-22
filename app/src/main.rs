@@ -3,7 +3,7 @@ mod data; mod desk;
 mod theme;
 mod offscreen;
 mod dialogue; mod attachments;
-mod navigation;
+mod navigation; mod settings;
 use data::{Data,Storage};
 use egui::{self,*,Frame};
 use std::time::{Instant,Duration};
@@ -13,7 +13,7 @@ const TIERS:[&str;3]=["平衡","快速","深入"];
 enum Workspace {#[default] Chat,Dashboard,Tasks,Journal,Memory}
 impl Workspace {fn label(self)->&'static str{match self{Self::Chat=>"对话",Self::Dashboard=>"今日概览",Self::Tasks=>"任务与提醒",Self::Journal=>"日记",Self::Memory=>"记忆"}}}
 #[derive(Default)]
-struct TodayApp {
+struct TodayApp { prefs: settings::Preferences,
  editors:[desk::Editor;3],selected:Option<(u64,usize)>,db:Data, store:Storage,workspace:Workspace,compact_sidebar_open:bool, narrow_panel:bool,settings_open:bool,
  search_open:bool,search:String,focus_search:bool,focus_draft:bool, rename:Option<(usize,String)>,delete:Option<usize>,jump:Option<usize>,
  status:String,notice:Option<Instant>,
@@ -46,15 +46,6 @@ impl TodayApp {
  if Self::icon_button(ui,"＋","新建对话 · Ctrl+N").clicked(){self.new_chat()}
  if Self::icon_button(ui,"⚙","设置 · Ctrl+,").clicked(){self.settings_open=true;}
  });});
- }
- fn preferences(&mut self,ui:&mut Ui){
- let intro=!self.db.onboarded;
- let ui=&mut centered(ui,620.);
- ui.add_space(if intro{(ui.available_height()*0.19).min(140.)}else{10.});
- ui.horizontal(|ui|{if !intro && Self::icon_button(ui,"←","返回 · Esc").clicked(){self.settings_open=false;}ui.heading(if intro{"欢迎使用 Today 私人版"}else{"设置"});});
- ui.add_space(16.);ui.label("对话、任务和笔记保存在本机，不连接模型服务。");
- if ui.checkbox(&mut self.db.ctrl_enter,"使用 Ctrl+Enter 保存消息").changed(){self.store.dirty()}
- if primary(ui,if intro{"进入工作区"}else{"完成"},true){self.db.onboarded=true;self.settings_open=false;self.store.dirty();}
  }
  fn paint(&mut self,ctx:&Context){
  let w=ctx.screen_rect().width();let compact=w<760.;let wide=w>=1080.;
@@ -96,5 +87,6 @@ fn main()->eframe::Result<()>{
  let options=eframe::NativeOptions{viewport:ViewportBuilder::default().with_title("Today 私人版").with_inner_size(db.size).with_min_inner_size([600.,400.]),..Default::default()};
  eframe::run_native("Today 私人版",options,Box::new(move|cc|{theme::apply(&cc.egui_ctx);Ok(Box::new(TodayApp{db,store,..Default::default()}))}))
 }
+
 
 
