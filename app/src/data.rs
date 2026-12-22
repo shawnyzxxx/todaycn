@@ -28,10 +28,10 @@ impl Conversation {
 #[derive(Serialize,Deserialize)]
 #[serde(default)]
 pub struct Data {
- pub chats:Vec<Conversation>,pub active:usize,pub sequence:u64,pub model:usize,pub onboarded:bool,pub size:[f32;2],pub ctrl_enter:bool,pub hide_nav:bool,pub hide_panel:bool,
+ pub lists:[Vec<crate::desk::Entry>;3], pub chats:Vec<Conversation>,pub active:usize,pub sequence:u64,pub model:usize,pub onboarded:bool,pub size:[f32;2],pub ctrl_enter:bool,pub hide_nav:bool,pub hide_panel:bool,
 }
 impl Default for Data {
- fn default()->Self{Self{chats:vec![Conversation::default()],active:0,sequence:0,model:0,onboarded:false,size:[1195.,799.],ctrl_enter:false,hide_nav:false,hide_panel:false}}
+ fn default()->Self{Self{lists:Default::default(),chats:vec![Conversation::default()],active:0,sequence:0,model:0,onboarded:false,size:[1195.,799.],ctrl_enter:false,hide_nav:false,hide_panel:false}}
 }
 impl Data {
  pub fn current(&self)->&Conversation{&self.chats[self.active]}
@@ -75,5 +75,6 @@ impl Storage {
  }
  pub fn waiting(&self)->bool{self.pending.is_some()}
 }
+
 
 

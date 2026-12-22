@@ -1,5 +1,5 @@
 #![windows_subsystem="windows"]
-mod data;
+mod data; mod desk;
 mod theme;
 mod offscreen;
 mod dialogue; mod attachments;
@@ -14,7 +14,7 @@ enum Workspace {#[default] Chat,Dashboard,Tasks,Journal,Memory}
 impl Workspace {fn label(self)->&'static str{match self{Self::Chat=>"对话",Self::Dashboard=>"今日概览",Self::Tasks=>"任务与提醒",Self::Journal=>"日记",Self::Memory=>"记忆"}}}
 #[derive(Default)]
 struct TodayApp {
- db:Data, store:Storage,workspace:Workspace,compact_sidebar_open:bool, narrow_panel:bool,settings_open:bool,
+ editors:[desk::Editor;3],selected:Option<(u64,usize)>,db:Data, store:Storage,workspace:Workspace,compact_sidebar_open:bool, narrow_panel:bool,settings_open:bool,
  search_open:bool,search:String,focus_search:bool,focus_draft:bool, rename:Option<(usize,String)>,delete:Option<usize>,jump:Option<usize>,
  status:String,notice:Option<Instant>,
 }
@@ -81,80 +81,12 @@ impl TodayApp {
  if self.workspace==Workspace::Chat {self.chat(ui);}else{self.workspace_page(ui);}
  });
  }
-    fn artifact(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(if self.workspace == Workspace::Dashboard {"今日概览"} else {"工作面板"}).size(14.0).strong().color(theme::color::TEXT_PRIMARY));
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| if Self::icon_button(ui, "×", "关闭工作面板").clicked() { self.close_panel(); });
-        });
-        let compact = ui.available_height() < 560.0;
-        ui.add_space(8.0);
-        ui.label(RichText::new("本机工作区").size(11.0).strong().color(theme::color::TEXT_SECONDARY));
-        ui.add_space(6.0);
-        let card_height = if compact { 62.0 } else { 82.0 };
-        let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), card_height), Sense::hover());
-        ui.painter().rect_filled(rect, theme::rounding(theme::radius::CONTAINER), theme::color::BACKGROUND_MUTED);
-        ui.painter().text(rect.left_top()+Vec2::new(13.0,if compact { 15.0 } else { 19.0 }), Align2::LEFT_CENTER, "当前会话", FontId::proportional(11.0), theme::color::TEXT_SECONDARY);
-        ui.painter().text(rect.left_top()+Vec2::new(13.0,if compact { 40.0 } else { 46.0 }), Align2::LEFT_CENTER, format!("{:02} 条本地草稿", self.db.current().messages.len()), FontId::proportional(17.0), theme::color::TEXT_PRIMARY);
-        ui.add_space(if compact { 8.0 } else { 20.0 });
-        ui.label(RichText::new("快捷入口").size(11.0).strong().color(theme::color::TEXT_SECONDARY));
-        ui.add_space(4.0);
-        for (label, target) in [("任务与提醒", Workspace::Tasks), ("日记", Workspace::Journal), ("记忆", Workspace::Memory)] {
-            let r = ui.add_sized([ui.available_width(), if compact { 30.0 } else { 38.0 }], egui::Button::new(RichText::new(format!("{}    ›", label)).size(12.5).color(theme::color::TEXT_PRIMARY)).frame(false));
-            if r.clicked() { self.go(target); }
-        }
-        if compact {
-            ui.add_space(4.0);
-            let r = ui.add_sized([ui.available_width(), 32.0], egui::Button::new(RichText::new("打开设置  ›").size(12.0).color(theme::color::TEXT_ACCENT)).frame(false));
-            if r.clicked() { self.settings_open = true; self.close_panel(); }
-            return;
-        }
-        ui.add_space(15.0);
-        ui.separator(); ui.add_space(12.0);
-        ui.label(RichText::new("离线状态").size(11.0).strong().color(theme::color::TEXT_SECONDARY));
-        ui.add_space(8.0);
-        ui.label(RichText::new("未配置模型服务").size(13.0).strong().color(theme::color::TEXT_PRIMARY));
-        ui.add_space(4.0);
-        ui.label(RichText::new("Today 当前仅提供本地草稿与工作区界面。可在设置中查看本地配置入口。 ").size(11.5).color(theme::color::TEXT_SECONDARY));
-        ui.add_space(10.0);
-        if ui.button(RichText::new("打开设置").size(12.0).color(theme::color::TEXT_ACCENT)).clicked() { self.settings_open = true; }
-        ui.with_layout(Layout::bottom_up(Align::Min), |ui| { ui.label(RichText::new("数据仅保存在此设备").size(10.5).color(theme::color::TEXT_DISABLED)); });
-    }
-
-    fn workspace_page(&mut self, ui: &mut egui::Ui) {
-        let (title, desc, action) = match self.workspace {
-            Workspace::Dashboard => ("今日概览", "从本机开始整理你的工作，不依赖网络。", "新建一条任务"),
-            Workspace::Tasks => ("任务与提醒", "任务尚未创建。先写下下一步，后续可补充时间与提醒。", "创建任务"),
-            Workspace::Journal => ("日记", "今天还没有日记。记录一件具体的小事，作为本地日记的第一条。", "写今天的日记"),
-            Workspace::Memory => ("记忆", "记忆库为空。你可以先添加一条希望 Today 在本机记住的偏好。", "添加记忆"),
-            _ => ("Today", "开始一个新的本地工作区。", "新建对话"),
-        };
-        ui.add_space(20.0);
-        ui.horizontal(|ui| { if Self::icon_button(ui, "☰", "收起或展开侧栏").clicked() { self.toggle_nav(ui.ctx()); } ui.label(RichText::new(title).size(16.0).strong()); });
-        ui.separator();
-        ui.vertical_centered(|ui| {
-            ui.add_space((ui.available_height()*0.27).max(55.0));
-            ui.label(RichText::new(title).size(25.0).strong().color(theme::color::TEXT_PRIMARY));
-            ui.add_space(10.0);
-            ui.label(RichText::new(desc).size(13.0).color(theme::color::TEXT_SECONDARY));
-            ui.add_space(22.0);
-            if ui.add_sized([170.0, 38.0], egui::Button::new(RichText::new(action).color(theme::color::ON_ACCENT)).fill(theme::color::ACCENT)).clicked() {
-                if self.workspace == Workspace::Dashboard || self.workspace == Workspace::Tasks { self.status = "已打开任务草稿入口；任务存储尚未配置".into(); }
-                else if self.workspace == Workspace::Journal { self.workspace = Workspace::Chat; self.db.edit().draft = "今天的日记：".into(); }
-                else if self.workspace == Workspace::Memory { self.status = "记忆草稿入口已准备；不会自动保存账户信息".into(); }
-                else { self.new_chat(); }
-            }
-            ui.add_space(12.0);
-            ui.label(RichText::new("当前数据仅保存在本机 · 未连接外部服务").size(11.0).color(theme::color::TEXT_DISABLED));
-        });
-    }
-
-
 }
 impl eframe::App for TodayApp {
  fn update(&mut self,ctx:&Context,_:&mut eframe::Frame){
  let size=ctx.screen_rect().size();if size.x>=600.&&size.y>=400.&&!ctx.input(|i|i.viewport().maximized.unwrap_or(false)||i.viewport().minimized.unwrap_or(false)) && self.db.size!=[size.x,size.y]{self.db.size=[size.x,size.y];self.store.dirty()}
  if !self.store.error.is_empty(){TopBottomPanel::top("storage_error").show(ctx,|ui|{ui.colored_label(c::ERROR,&self.store.error);});}
- self.paint(ctx);self.store.save(&self.db,false);if self.store.waiting(){ctx.request_repaint_after(Duration::from_millis(330));}
+ self.reminders(ctx);self.paint(ctx);self.store.save(&self.db,false);if self.store.waiting(){ctx.request_repaint_after(Duration::from_millis(330));}
  }
  fn on_exit(&mut self,_:Option<&glow::Context>){self.store.save(&self.db,true)}
 }
@@ -164,4 +96,5 @@ fn main()->eframe::Result<()>{
  let options=eframe::NativeOptions{viewport:ViewportBuilder::default().with_title("Today 私人版").with_inner_size(db.size).with_min_inner_size([600.,400.]),..Default::default()};
  eframe::run_native("Today 私人版",options,Box::new(move|cc|{theme::apply(&cc.egui_ctx);Ok(Box::new(TodayApp{db,store,..Default::default()}))}))
 }
+
 

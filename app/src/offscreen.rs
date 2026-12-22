@@ -31,6 +31,7 @@ pub fn capture(args:&[String])->Result<()> {
     app.narrow_panel=w<1080&&page=="artifact";
     app.db.hide_nav=page=="collapsed";
     app.compact_sidebar_open=page=="compact-sidebar";
+    use crate::Workspace::*; app.workspace=match page.as_str(){"tasks"=>Tasks,"journal"=>Journal,"memory"=>Memory,"dashboard"=>Dashboard,_=>Chat};if page=="search"{app.open_search(w<760);}
     let ctx=egui::Context::default();
     theme::apply(&ctx);
     let events=winit::event_loop::EventLoop::new()?;
@@ -72,4 +73,5 @@ pub fn capture(args:&[String])->Result<()> {
         write_png(path,w,h,&pixels)
     }
 }
+
 
