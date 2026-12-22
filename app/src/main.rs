@@ -2,7 +2,7 @@
 mod data;
 mod theme;
 mod offscreen;
-mod dialogue;
+mod dialogue; mod attachments;
 mod navigation;
 use data::{Data,Storage};
 use egui::{self,*,Frame};
@@ -164,3 +164,4 @@ fn main()->eframe::Result<()>{
  let options=eframe::NativeOptions{viewport:ViewportBuilder::default().with_title("Today 私人版").with_inner_size(db.size).with_min_inner_size([600.,400.]),..Default::default()};
  eframe::run_native("Today 私人版",options,Box::new(move|cc|{theme::apply(&cc.egui_ctx);Ok(Box::new(TodayApp{db,store,..Default::default()}))}))
 }
+

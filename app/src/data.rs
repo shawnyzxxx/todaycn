@@ -6,7 +6,7 @@ use std::{fs,io::{self,Write},path::PathBuf,time::{Duration,Instant}};
 pub struct Message {
  pub text:String, pub attachment:Option<PathBuf>, pub tier:usize, pub vote:i8, pub stamp:String,
 }
-impl Message {
+impl Message { pub fn content(&self)->String{match &self.attachment{Some(p)=>format!("{}\n[附件] {}",self.text,p.file_name().unwrap_or_default().to_string_lossy()).trim().to_owned(),None=>self.text.clone()}}
  pub fn label(&self)->String {
  if self.text.is_empty(){self.attachment.as_ref().and_then(|p|p.file_name()).unwrap_or_default().to_string_lossy().into_owned()}
  else {self.text.lines().next().unwrap_or_default().chars().take(64).collect()}
@@ -75,4 +75,5 @@ impl Storage {
  }
  pub fn waiting(&self)->bool{self.pending.is_some()}
 }
+
 

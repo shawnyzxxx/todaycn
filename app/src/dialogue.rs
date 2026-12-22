@@ -9,7 +9,7 @@ impl TodayApp{
  let r=rect;let y=r.bottom()-if r.height()>132.{75.}else{45.};
  let p=ui.painter();p.text(pos2(r.center().x,y),Align2::CENTER_CENTER,"今天，想先处理什么？",FontId::proportional(if r.height()>132.{28.}else{23.}),c::TEXT_PRIMARY);
  p.text(pos2(r.center().x,y+34.),Align2::CENTER_CENTER,"写下一个想法，或从本机工作区开始。",FontId::proportional(13.),c::TEXT_SECONDARY);
- if footer-composer.bottom()>46.{let mut quick=child(ui,Rect::from_min_max(composer.left_bottom()+vec2(0.,10.),pos2(rect.right(),footer)),"quick");quick.horizontal_centered(|ui|{ui.add_space(((ui.available_width()-278.)*0.5).max(0.));for (label,w) in [("整理任务",Workspace::Tasks),("写日记",Workspace::Journal),("回顾今天",Workspace::Dashboard)]{if ui.add_sized([84.,34.],Button::new(label).rounding(8.)).clicked(){self.go(w)}}});}
+ if footer-composer.bottom()>46.{let mut quick=child(ui,Rect::from_min_max(composer.left_bottom()+vec2(0.,10.),pos2(rect.right(),footer)),"quick");quick.horizontal(|ui|{ui.add_space(((ui.available_width()-278.)*0.5).max(0.));for (label,w) in [("整理任务",Workspace::Tasks),("写日记",Workspace::Journal),("回顾今天",Workspace::Dashboard)]{if ui.add_sized([84.,34.],Button::new(label).rounding(8.)).clicked(){self.go(w)}}});}
  }else{
  ScrollArea::vertical().id_source(("history",id)).stick_to_bottom(true).auto_shrink([false,false]).show(&mut child(ui,rect,"history"),|ui|{
  let mut del=None;let mut again=None;
@@ -28,8 +28,8 @@ impl TodayApp{
  if Self::icon_button(ui,"×","删除消息").clicked(){del=Some(k)}
  for (v,g,t) in [(-1,"−","踩"),(1,"+","赞")]{if ui.add(Button::new(RichText::new(g).size(16.).color(if vote==v{c::ACCENT}else{c::TEXT_SECONDARY})).min_size(Vec2::splat(32.)).frame(vote==v)).on_hover_text(t).clicked(){self.db.edit().messages[k].vote=if vote==v{0}else{v};self.store.dirty()}}
  if Self::icon_button(ui,"↻","按原档位在本机重发").clicked(){again=Some(k)}
- if Self::icon_button(ui,"↩","引用到输入框").clicked(){let quote=self.db.current().messages[k].text.replace('\n',"\n> ");self.db.edit().draft.insert_str(0,&format!("> {quote}\n\n"));self.focus_draft=true;self.store.dirty();}
- if Self::icon_button(ui,"⧉","复制消息").clicked(){ui.ctx().copy_text(self.db.current().messages[k].text.clone());self.tell("已复制消息");}
+ if Self::icon_button(ui,"↩","引用到输入框").clicked(){let quote=self.db.current().messages[k].content().replace('\n',"\n> ");self.db.edit().draft.insert_str(0,&format!("> {quote}\n\n"));self.focus_draft=true;self.store.dirty();}
+ if Self::icon_button(ui,"⧉","复制消息").clicked(){ui.ctx().copy_text(self.db.current().messages[k].content());self.tell("已复制消息");}
  ui.label(muted(stamp));});ui.add_space(12.);
  }
  if let Some(k)=del{self.db.edit().messages.remove(k);self.store.dirty();}
@@ -47,10 +47,11 @@ impl TodayApp{
  let mut tools=composer.shrink2(vec2(10.,9.));tools.min.y=tools.bottom()-36.;
  child(ui,tools,"tools").horizontal(|ui|{
  egui::ComboBox::from_id_source("tier").width(92.).selected_text(TIERS[self.db.model]).show_ui(ui,|ui|{for (k,name) in TIERS.iter().enumerate(){if ui.selectable_value(&mut self.db.model,k,*name).changed(){self.store.dirty();}}}).response.on_hover_text("档位随消息记录，不调用模型");
- ui.with_layout(Layout::right_to_left(Align::Center),|ui|{let ok=!self.db.current().draft.trim().is_empty()||self.db.current().attachment.is_some();
+ self.attachments(ui,focused);ui.with_layout(Layout::right_to_left(Align::Center),|ui|{let ok=!self.db.current().draft.trim().is_empty()||self.db.current().attachment.is_some();
  submit|=ui.add_enabled(ok,Button::new(RichText::new("↑").color(c::ON_ACCENT).size(19.)).min_size(Vec2::splat(36.)).fill(if ok{c::ACCENT}else{c::TEXT_DISABLED}).rounding(10.)).on_hover_text(if self.db.ctrl_enter{"本地发送 · Ctrl+Enter"}else{"本地发送 · Enter，Shift+Enter 换行"}).on_disabled_hover_text("先输入消息或添加附件").clicked();});});
  if submit{self.db.send();self.store.dirty();self.focus_draft=true;}
  let note=if self.notice.is_some_and(|t|t.elapsed()<Duration::from_secs(3)){ui.ctx().request_repaint_after(Duration::from_secs(3));self.status.as_str()}else{"仅保存在此设备 · 未连接模型"};
  let mut info=ui.available_rect_before_wrap();info.min.y=footer;child(ui,info,"note").vertical_centered(|ui|{ui.add(Label::new(muted(note)).truncate()).on_hover_text(note);});
  }
 }
+
