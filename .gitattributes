@@ -1,0 +1,13 @@
+# Keep git archive source bundles separate from the internal development workspace.
+/* export-ignore
+/README.md -export-ignore
+/LICENSE -export-ignore
+/THIRD_PARTY_NOTICES.md -export-ignore
+/app -export-ignore
+/app/* export-ignore
+/app/Cargo.lock -export-ignore
+/app/Cargo.toml -export-ignore
+/app/src -export-ignore
+/app/ui-redesign -export-ignore
+/app/ui-redesign/* export-ignore
+/app/ui-redesign/screenshots -export-ignore
