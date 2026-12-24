@@ -2,6 +2,7 @@
 name = "todaycn"
 version = "0.1.0"
 edition = "2021"
+build = "src/build_icon.rs"
 
 [dependencies]
 eframe = "0.28"
@@ -19,7 +20,6 @@ winit = "0.29"
 glow = "0.13"
 # glutin 0.31 使用 raw-window-handle 0.5 接口取 HWND（winit 0.29 同时实现 0.5/0.6 两版 trait）。
 rwh_05 = { package = "raw-window-handle", version = "0.5", features = ["std"] }
-winreg = "0.56.0"
 tray-icon = "0.19"
 chrono = "0.4"
 

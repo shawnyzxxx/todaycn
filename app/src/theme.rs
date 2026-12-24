@@ -108,54 +108,162 @@ pub fn apply(ctx: &egui::Context) {
     style.spacing.item_spacing = egui::vec2(space::XS, space::XS);
     style.spacing.button_padding = egui::vec2(space::SM, 0.0);
     style.spacing.interact_size = egui::vec2(size::MEDIUM, size::MEDIUM);
-    style.text_styles.insert(TextStyle::Heading, FontId::proportional(type_scale::H1));
-    style.text_styles.insert(TextStyle::Body, FontId::proportional(type_scale::BODY));
-    style.text_styles.insert(TextStyle::Button, FontId::proportional(type_scale::LABEL));
-    style.text_styles.insert(TextStyle::Small, FontId::proportional(type_scale::SUPPORTING));
-    style.text_styles.insert(TextStyle::Monospace, FontId::monospace(type_scale::CODE));
-        for v in [&mut style.visuals.widgets.inactive,&mut style.visuals.widgets.hovered,&mut style.visuals.widgets.active,&mut style.visuals.widgets.open]{
-        v.rounding=rounding(radius::ELEMENT);v.bg_stroke=Stroke::NONE;v.expansion=0.;
+    style
+        .text_styles
+        .insert(TextStyle::Heading, FontId::proportional(type_scale::H1));
+    style
+        .text_styles
+        .insert(TextStyle::Body, FontId::proportional(type_scale::BODY));
+    style
+        .text_styles
+        .insert(TextStyle::Button, FontId::proportional(type_scale::LABEL));
+    style.text_styles.insert(
+        TextStyle::Small,
+        FontId::proportional(type_scale::SUPPORTING),
+    );
+    style
+        .text_styles
+        .insert(TextStyle::Monospace, FontId::monospace(type_scale::CODE));
+    for v in [
+        &mut style.visuals.widgets.inactive,
+        &mut style.visuals.widgets.hovered,
+        &mut style.visuals.widgets.active,
+        &mut style.visuals.widgets.open,
+    ] {
+        v.rounding = rounding(radius::ELEMENT);
+        v.bg_stroke = Stroke::NONE;
+        v.expansion = 0.;
     }
-    style.visuals.widgets.inactive.weak_bg_fill=color::BACKGROUND_MUTED;
-    style.visuals.widgets.hovered.weak_bg_fill=color::OVERLAY_PRESSED;
-    style.visuals.widgets.active.weak_bg_fill=color::ACCENT_MUTED;
-    style.visuals.widgets.open.weak_bg_fill=color::BACKGROUND_MUTED;
-    style.visuals.window_shadow=shadow();style.visuals.popup_shadow=shadow();
-    style.visuals.window_rounding=rounding(radius::CONTAINER);
-    style.visuals.button_frame=true;
-    style.spacing.button_padding=egui::vec2(9.,4.);
-    style.animation_time=0.18;
+    style.visuals.widgets.inactive.weak_bg_fill = color::BACKGROUND_MUTED;
+    style.visuals.widgets.hovered.weak_bg_fill = color::OVERLAY_PRESSED;
+    style.visuals.widgets.active.weak_bg_fill = color::ACCENT_MUTED;
+    style.visuals.widgets.open.weak_bg_fill = color::BACKGROUND_MUTED;
+    style.visuals.window_shadow = shadow();
+    style.visuals.popup_shadow = shadow();
+    style.visuals.window_rounding = rounding(radius::CONTAINER);
+    style.visuals.button_frame = true;
+    style.spacing.button_padding = egui::vec2(9., 4.);
+    style.animation_time = 0.18;
     ctx.set_style(style);
-    let mut fonts=egui::FontDefinitions::default();
-    for file in [r"C:\Windows\Fonts\msyh.ttc",r"C:\Windows\Fonts\simsun.ttc"] {
-        if let Ok(data)=std::fs::read(file){
-            fonts.font_data.insert("zh".into(),egui::FontData::from_owned(data));
-            for family in fonts.families.values_mut(){family.push("zh".into());}
+    let mut fonts = egui::FontDefinitions::default();
+    for file in [r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simsun.ttc"] {
+        if let Ok(data) = std::fs::read(file) {
+            fonts
+                .font_data
+                .insert("zh".into(), egui::FontData::from_owned(data));
+            for family in fonts.families.values_mut() {
+                family.push("zh".into());
+            }
             break;
         }
     }
     ctx.set_fonts(fonts);
 }
 
-pub fn stroke() -> Stroke { Stroke::new(1.0_f32, color::BORDER) }
-pub fn emphasized_stroke() -> Stroke { Stroke::new(1.0_f32, color::BORDER_EMPHASIZED) }
-pub fn rounding(value: u8) -> Rounding { Rounding::same(value as f32) }
+pub fn stroke() -> Stroke {
+    Stroke::new(1.0_f32, color::BORDER)
+}
+
+pub fn action(ui: &mut egui::Ui, icon: crate::Glyph, label: &str, width: f32) -> egui::Response {
+    use egui::*;
+    let (rect, r) = ui.allocate_exact_size(vec2(width, size::LARGE), Sense::click());
+    r.widget_info(|| WidgetInfo::labeled(WidgetType::Button, ui.is_enabled(), label));
+    let p = ui.painter();
+    let hot = r.hovered() || r.has_focus();
+    let t = ui.ctx().animate_bool_with_time_and_easing(
+        r.id.with("hot"),
+        hot,
+        ui.style().animation_time,
+        |v| 1. - (1. - v).powi(3),
+    );
+    let corners = rounding(radius::ELEMENT);
+    p.rect_filled(rect, corners, color::BACKGROUND_SURFACE);
+    p.rect_filled(
+        rect,
+        corners,
+        if r.is_pointer_button_down_on() {
+            color::OVERLAY_PRESSED
+        } else {
+            color::OVERLAY_HOVER.gamma_multiply(t)
+        },
+    );
+    p.rect_stroke(
+        rect.shrink(0.5),
+        corners,
+        if r.has_focus() {
+            Stroke::new(1.0_f32, color::ACCENT)
+        } else {
+            stroke()
+        },
+    );
+    let text = p.layout_no_wrap(
+        label.to_owned(),
+        FontId::proportional(type_scale::LABEL),
+        color::TEXT_PRIMARY,
+    );
+    let x = rect.center().x - (text.size().x + 24.) * 0.5;
+    icon.paint(
+        p,
+        pos2(x + 8., rect.center().y),
+        if hot {
+            color::ACCENT
+        } else {
+            color::ICON_SECONDARY
+        },
+    );
+    p.galley(
+        pos2(x + 24., rect.center().y - text.size().y * 0.5),
+        text,
+        color::TEXT_PRIMARY,
+    );
+    r.on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(label)
+}
+pub fn emphasized_stroke() -> Stroke {
+    Stroke::new(1.0_f32, color::BORDER_EMPHASIZED)
+}
+pub fn rounding(value: u8) -> Rounding {
+    Rounding::same(value as f32)
+}
 
 #[allow(dead_code)]
 pub fn text_primary(text: impl Into<String>) -> egui::RichText {
-    egui::RichText::new(text).size(type_scale::BODY).color(color::TEXT_PRIMARY)
+    egui::RichText::new(text)
+        .size(type_scale::BODY)
+        .color(color::TEXT_PRIMARY)
 }
 #[allow(dead_code)]
 pub fn text_secondary(text: impl Into<String>) -> egui::RichText {
-    egui::RichText::new(text).size(type_scale::SUPPORTING).color(color::TEXT_SECONDARY)
+    egui::RichText::new(text)
+        .size(type_scale::SUPPORTING)
+        .color(color::TEXT_SECONDARY)
 }
 #[allow(dead_code)]
 pub fn label(text: impl Into<String>) -> egui::RichText {
-    egui::RichText::new(text).size(type_scale::LABEL).color(color::TEXT_PRIMARY)
+    egui::RichText::new(text)
+        .size(type_scale::LABEL)
+        .color(color::TEXT_PRIMARY)
 }
 
+pub fn shadow() -> egui::epaint::Shadow {
+    egui::epaint::Shadow {
+        offset: egui::vec2(0., 3.),
+        blur: 14.,
+        spread: 0.,
+        color: color::SHADOW,
+    }
+}
 
-
-
-
-pub fn shadow()->egui::epaint::Shadow{egui::epaint::Shadow{offset:egui::vec2(0.,3.),blur:14.,spread:0.,color:color::SHADOW}}
+/// Only native check/radio marks need a resting outline; ghost buttons stay borderless.
+pub fn choice_style(ui: &mut egui::Ui) {
+    let widgets = &mut ui.visuals_mut().widgets;
+    widgets.inactive.rounding = rounding(radius::INNER);
+    widgets.inactive.bg_stroke = Stroke::new(1.0_f32, color::TEXT_SECONDARY);
+    widgets.inactive.fg_stroke = Stroke::new(1.8_f32, color::ACCENT);
+    for v in [&mut widgets.hovered, &mut widgets.active, &mut widgets.open] {
+        v.rounding = rounding(radius::INNER);
+        v.bg_stroke = Stroke::new(1.5_f32, color::ACCENT);
+        v.fg_stroke = Stroke::new(1.8_f32, color::ACCENT);
+        v.bg_fill = color::ACCENT_MUTED;
+    }
+}
