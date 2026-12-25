@@ -427,14 +427,14 @@ fn main() -> eframe::Result<()> {
     let (store, db) = Storage::open();
     let options = eframe::NativeOptions {
         viewport: ViewportBuilder::default()
-            .with_title("Today 私人版")
+            .with_title("靴芝喵")
             .with_icon(app_icon())
             .with_inner_size(db.size)
             .with_min_inner_size([600., 400.]),
         ..Default::default()
     };
     eframe::run_native(
-        "Today 私人版",
+        "靴芝喵",
         options,
         Box::new(move |cc| {
             theme::apply(&cc.egui_ctx);
@@ -481,7 +481,7 @@ fn main() -> eframe::Result<()> {
 
 fn create_tray() -> Result<TrayIcon, Box<dyn std::error::Error>> {
     let menu = Menu::new();
-    let show = MenuItem::with_id("today.show", "显示 Today 私人版", true, None);
+    let show = MenuItem::with_id("today.show", "显示靴芝喵", true, None);
     let quit = MenuItem::with_id("today.quit", "退出", true, None);
     menu.append(&show)?;
     menu.append(&quit)?;
@@ -489,7 +489,7 @@ fn create_tray() -> Result<TrayIcon, Box<dyn std::error::Error>> {
     let tray = TrayIconBuilder::new()
         .with_menu(Box::new(menu))
         .with_icon(icon)
-        .with_tooltip("Today 私人版")
+        .with_tooltip("靴芝喵")
         .build()?;
     Ok(tray)
 }

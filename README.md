@@ -1,11 +1,11 @@
-<p align="center"><img src="app/src/today.png" width="88" height="88" alt="TodayCN 温润蓝应用图标"></p>
-<h1 align="center">Today 私人版</h1>
+<p align="center"><img src="app/src/today.png" width="88" height="88" alt="靴芝喵 温润蓝应用图标"></p>
+<h1 align="center">靴芝喵</h1>
 <p align="center">在自己的电脑上，记下想法、安排任务、回看今天。</p>
 <p align="center"><strong>Windows x64 · v0.1.0</strong>　|　Rust + egui　|　仅限个人本地学习</p>
 
-![Today 对话工作区：左侧切换会话，中间记录想法，右侧查看任务、日记和记忆](app/ui-redesign/screenshots/chat-1195x799.png)
+![靴芝喵 对话工作区：左侧切换会话，中间记录想法，右侧查看任务、日记和记忆](app/ui-redesign/screenshots/chat-1195x799.png)
 
-TodayCN 把会话、任务、日记和记忆放在同一个 Windows 桌面工作区。用 `Ctrl+N` 开始一条新记录，用 `Ctrl+K` 找回之前的会话。窗口缩小时，侧栏和工作面板可以收起，输入区仍然可用。
+靴芝喵 把会话、任务、日记和记忆放在同一个 Windows 桌面工作区。用 `Ctrl+N` 开始一条新记录，用 `Ctrl+K` 找回之前的会话。窗口缩小时，侧栏和工作面板可以收起，输入区仍然可用。
 
 > **v0.1.0 是本地记录工具，不提供 AI 回复。** 发送和重发只会把消息写入本地会话。档位随消息保存；API 设置仅在本机校验地址与模型标识，不请求模型服务，也不需要密钥。
 

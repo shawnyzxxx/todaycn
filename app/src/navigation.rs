@@ -90,8 +90,7 @@ impl TodayApp {
         let compact = self.compact_sidebar_open;
         ui.horizontal(|ui| {
             self.show_brand(ui);
-            ui.label(RichText::new("Today").size(20.).strong());
-            ui.label(muted("私人版"));
+            ui.label(RichText::new("靴芝喵").size(20.).strong());
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 if (if compact {
                     Glyph::Close

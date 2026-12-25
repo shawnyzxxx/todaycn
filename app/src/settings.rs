@@ -169,7 +169,7 @@ impl TodayApp {
             ui.add_space(((ui.available_height() - 300.) * 0.43).max(0.));
             ui.horizontal(|ui| {
                 self.show_brand(ui);
-                ui.label(RichText::new("Today   /   私人版").size(15.).strong());
+                ui.label(RichText::new("靴芝喵").size(15.).strong());
             });
             ui.add_space(8.);
             ui.heading("从你的第一条记录开始");
