@@ -394,7 +394,7 @@ impl eframe::App for TodayApp {
 }
 fn app_icon() -> IconData {
     eframe::icon_data::from_png_bytes(include_bytes!("today.png"))
-        .expect("invalid bundled TodayCN icon")
+        .expect("invalid bundled 靴芝喵 icon")
 }
 
 impl TodayApp {

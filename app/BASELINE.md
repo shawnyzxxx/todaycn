@@ -36,7 +36,7 @@
 ## 复现命令
 
 ```
-cd C:\Users\28446\Documents\Craft Anything\todaycn\app
+cd C:\Users\28446\Documents\Craft Anything\xuezhimiao\app
 python compare.py
 ```
 

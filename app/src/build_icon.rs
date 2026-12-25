@@ -20,6 +20,6 @@ fn main() {
             .status()
     }
     .expect("Windows resource compiler not found (MinGW windres or Windows SDK rc.exe)");
-    assert!(status.success(), "Failed to compile TodayCN icon");
-    println!("cargo:rustc-link-arg-bin=todaycn={}", artifact.display());
+    assert!(status.success(), "Failed to compile 靴芝喵 icon");
+    println!("cargo:rustc-link-arg-bin=xuezhimiao={}", artifact.display());
 }

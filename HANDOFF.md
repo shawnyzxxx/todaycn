@@ -1,4 +1,4 @@
-# HANDOFF — Today 私人版桌面应用
+# HANDOFF — 靴芝喵桌面应用
 
 > **这是自包含交接文档。** 接手方看不到上一轮的对话，所有需要的信息都在这里。
 > 首次生成：2026-12-11 14:20　｜　**TASK-10 R22 定稿更新：2026-12-17**　｜　最后构建：2026-12-17 15:00（EXIT=0，0 warning，E-061/E-074）
@@ -23,12 +23,12 @@
 
 | 项 | 值 |
 |---|---|
-| 项目根 | `C:\Users\28446\Documents\Craft Anything\todaycn` |
+| 项目根 | `C:\Users\28446\Documents\Craft Anything\xuezhimiao` |
 | 源码 | `app\src\` |
-| 产物 | `app\target\release\todaycn.exe`（16,162,909 bytes，2026-12-17 14:44:22，SHA256=AF1E0A37…1291B，E-074/E-081） |
-| 回滚归档 | `release-archive\todaycn-20261217-AF1E0A37.exe`（与当前产物同哈希，E-081） |
+| 产物 | `app\target\release\xuezhimiao.exe`（16,162,909 bytes，2026-12-17 14:44:22，SHA256=AF1E0A37…1291B，E-074/E-081） |
+| 回滚归档 | `release-archive\xuezhimiao-20261217-AF1E0A37.exe`（与当前产物同哈希，E-081） |
 | 数据目录 | `%LOCALAPPDATA%\Today\`（INI 设置 + launch-*.json 会话内容 + sessions.json 多会话） |
-| 桌面快捷方式 | `C:\Users\28446\Desktop\Today 私人版.lnk` |
+| 桌面快捷方式 | `C:\Users\28446\Desktop\靴芝喵.lnk` |
 | 回滚文档 | `ROLLBACK.md`（交付池同级，E-084） |
 | 卸载文档 | `app\UNINSTALL.md`（E-084） |
 
@@ -163,7 +163,7 @@ app/
 ## 六、验证命令（照抄即可）
 
 ```powershell
-cd "C:\Users\28446\Documents\Craft Anything\todaycn\app"
+cd "C:\Users\28446\Documents\Craft Anything\xuezhimiao\app"
 
 # 构建（release）
 cmd /c build.cmd
@@ -226,7 +226,7 @@ powershell -File "app\task11-verify\m0-zero-window-probe.ps1" -Loop 30 -Interval
 ## 十、给接手方的第一件事
 
 ```powershell
-cd "C:\Users\28446\Documents\Craft Anything\todaycn\app"
+cd "C:\Users\28446\Documents\Craft Anything\xuezhimiao\app"
 cmd /c build.cmd ; Get-Content build_out.txt -Tail 3
 cmd /c shoot.cmd ; Get-Content shots\run122.txt | Select-String real_exitcode
 python compare.py

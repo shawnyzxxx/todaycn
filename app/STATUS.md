@@ -148,7 +148,7 @@ mechanics.json: values=159, estimated=10, with_source=155
 17. **B-1 六项复核（R13 签字）**：TC1 复制 ✅（E-068）、TC2 赞踩 ✅（E-069）、TC3 删除 ✅（E-070）、TC4 重发 ✅（E-071）、TC5 图片粘贴 ✅（E-072 + T-5 运行时补证 E-089/E-090）、TC6 附件文件选择 ⏳ 退回人工验证（E-073/E-091，Windows IFileDialog 自动化不可达）。T-3 门禁处置：TC6 待补，D4 前置维持「TC1-4 ✅ + TC5 ✅ + TC6 ⏳」。
 18. **D4 质量放行（R13 否决权签字）**：除 DEF-05 后置外全项通过——独立构建 EXIT=0/0 warning（E-074）、四页面离屏截图 4/4 唯一（E-075）、设置保存回归（E-076）、多会话四操作（E-077）、`cargo test --release` 12 passed/0 failed（E-078）、DEF 清单盘点（E-079）。**D4 有条件签署：DEF-05 后置**（2026-12-17）。
 19. **D5 安全放行（R17 否决权签字）**：API key 存储安全 ✅（INI 本地明文唯一路径+password 掩码+无日志泄漏，E-085）、无外发遥测/硬编码密钥/明文上传 ✅（grep 全量 0 命中，唯一出站 api.rs POST Bearer，E-086）、数据目录 ACL ✅（当前用户 F / CodexSandboxUsers 仅 RX，E-087）、依赖安全 ✅（12 直接依赖 RustSec 无高危/严重，E-088）。**D5 签署通过，0 缺陷退回**（2026-12-17）。
-20. **D6 部署回滚（R15 DevOps 否决权签字）**：①独立运行 ✅（clean 目录单文件、离屏 191811B/1195×799、零窗口 20/20、进程无残留，E-082）；②回滚方案 ✅（新增 `ROLLBACK.md` + 归档 `release-archive\todaycn-20261217-AF1E0A37.exe`，E-081/E-084）；③无黑框 ✅（`windows_subsystem="windows"` + PE Subsystem=2，E-083）；④卸载/清理路径 ✅（`app\UNINSTALL.md`，清 exe+数据目录+桌面快捷方式，原版组件排除，E-084）。**D6 四项验收全部通过签署**（2026-12-17）。
+20. **D6 部署回滚（R15 DevOps 否决权签字）**：①独立运行 ✅（clean 目录单文件、离屏 191811B/1195×799、零窗口 20/20、进程无残留，E-082）；②回滚方案 ✅（新增 `ROLLBACK.md` + 归档 `release-archive\xuezhimiao-20261217-AF1E0A37.exe`，E-081/E-084）；③无黑框 ✅（`windows_subsystem="windows"` + PE Subsystem=2，E-083）；④卸载/清理路径 ✅（`app\UNINSTALL.md`，清 exe+数据目录+桌面快捷方式，原版组件排除，E-084）。**D6 四项验收全部通过签署**（2026-12-17）。
 21. **D5/D6 证据 ID 冲突处置（M0 流程核查）**：附录 C 补登 E-085~E-088（D5 专属证据）、修正 L293 引用、附录 B D5 行对齐。签署结论均有效。
 
 ### 遗留项（截至 2026-12-17，自查用）

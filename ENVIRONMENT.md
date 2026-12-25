@@ -1,4 +1,4 @@
-# 开发环境档案（ENVIRONMENT）——TodayCN 项目
+# 开发环境档案（ENVIRONMENT）——靴芝喵 项目
 
 > 最后更新：2026-12-19（由 Lobe AI 修复后建立）
 > 此文件用于开发助手快速确认本机工具链状态，**不要删除**。
@@ -41,7 +41,7 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.cargo\lib\rustlib\x86_64-pc
 
 | 项目 | 状态 |
 |---|---|
-| 仓库根 | `C:\Users\28446\Documents\Craft Anything\todaycn` |
+| 仓库根 | `C:\Users\28446\Documents\Craft Anything\xuezhimiao` |
 | 首次提交 | `bb57a51 chore: baseline snapshot for todaycn dev`（2026-12-19 建立基线） |
 | .gitignore | 已忽略 `target/`、`release-archive/`、`*.log`、`*.txt` 等 |
 | git 用户 | shawny / 2844684764@qq.com |

@@ -165,7 +165,7 @@ impl Storage {
                 dir.into()
             } else {
                 PathBuf::from(std::env::var_os("LOCALAPPDATA").ok_or(io::ErrorKind::NotFound)?)
-                    .join("TodayCN")
+                    .join("靴芝喵")
                     .join("Private")
             };
             fs::create_dir_all(&s.root)?;

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Today 私人版 · 产品图标生成脚本 (R11 UI设计师)
+靴芝喵 · 产品图标生成脚本 (R11 UI设计师)
 设计：紫色渐变圆角底 + 拟人日历卡（豆豆眼/腮红/微笑）+ 薄荷绿对勾
 风格：萌系（圆润、拟人、柔和）
 输出：today.ico（16/24/32/48/64/128/256 共 7 档）+ preview_256.png
@@ -164,7 +164,7 @@ def build_ico(sizes):
     return struct.pack("<HHH", 0, 1, count) + entries + blob
 
 def main():
-    out_dir = r"C:\Users\28446\Documents\Craft Anything\todaycn\app\assets"
+    out_dir = r"C:\Users\28446\Documents\Craft Anything\xuezhimiao\app\assets"
     os.makedirs(out_dir, exist_ok=True)
     ico_path = os.path.join(out_dir, "today.ico")
     png_path = r"C:\Users\28446\AppData\Local\Temp\today_ref\preview_256.png"

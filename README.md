@@ -11,8 +11,8 @@
 
 ## 开始使用
 
-1. 从 [Releases](https://github.com/shawnyzxxx/todaycn/releases) 选择 `TodayCN-v0.1.0-windows-x64.zip` 和 `SHA256SUMS.txt`。在下载目录用 PowerShell 运行 `Get-FileHash .\TodayCN-v0.1.0-windows-x64.zip -Algorithm SHA256`，与清单中同名条目比对。
-2. 解压到本机目录，运行 `todaycn.exe`。首次打开时选择发送方式，点击「进入工作区」。本版本未做代码签名，请确认来源后再运行。
+1. 从 [Releases](https://github.com/shawnyzxxx/xuezhimiao/releases) 选择 `xuezhimiao-v0.1.0-windows-x64.zip` 和 `SHA256SUMS.txt`。在下载目录用 PowerShell 运行 `Get-FileHash .\xuezhimiao-v0.1.0-windows-x64.zip -Algorithm SHA256`，与清单中同名条目比对。
+2. 解压到本机目录，运行 `xuezhimiao.exe`。首次打开时选择发送方式，点击「进入工作区」。本版本未做代码签名，请确认来源后再运行。
 3. 关闭窗口会收起至托盘。双击托盘图标可恢复窗口；需要完全退出时，使用托盘菜单中的「退出」。任务提醒依赖程序运行，请勿用它承担关键提醒。
 
 ## 工作区
@@ -28,7 +28,7 @@
 
 ## 数据在哪里？
 
-默认工作区是 `%LOCALAPPDATA%\TodayCN\Private`，可在启动前设置 `TODAY_WORKDIR` 指向独立的本机目录。会话与设置写入 `desktop-v1.json`，粘贴的图片保存在 `images` 下。选择已有文件时保留的是本地路径，备份工作区不会替你备份原文件。
+默认工作区是 `%LOCALAPPDATA%\靴芝喵\Private`，可在启动前设置 `TODAY_WORKDIR` 指向独立的本机目录。会话与设置写入 `desktop-v1.json`，粘贴的图片保存在 `images` 下。选择已有文件时保留的是本地路径，备份工作区不会替你备份原文件。
 
 本地保存不等于加密。请避免将工作区放进同步盘，也不要把它提交到 Git。备份前从托盘完全退出，再复制整个工作区以及需要保留的原附件。
 

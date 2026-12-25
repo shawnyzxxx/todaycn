@@ -1,4 +1,4 @@
-# TodayCN v0.1.0 — Third-party notices
+# 靴芝喵 v0.1.0 — Third-party notices
 
 Windows x64 · Cargo normal dependency graph (including transitive and procedural macro crates). Each package remains under its own license terms. License expressions come from crate metadata. Common license texts are grouped; for packages without a bundled text, the corresponding standard Apache 2.0 or Boost 1.0 text is included. The four font notices are from epaint 0.28.1.
 

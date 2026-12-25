@@ -3792,26 +3792,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "todaycn"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "eframe",
- "egui",
- "egui_glow",
- "glow",
- "glutin",
- "glutin-winit",
- "png 0.17.16",
- "raw-window-handle 0.5.2",
- "serde",
- "serde_json",
- "tray-icon",
- "ureq",
- "winit",
-]
-
-[[package]]
 name = "tokio"
 version = "1.54.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4973,6 +4953,26 @@ name = "xml-rs"
 version = "0.8.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
+
+[[package]]
+name = "xuezhimiao"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "eframe",
+ "egui",
+ "egui_glow",
+ "glow",
+ "glutin",
+ "glutin-winit",
+ "png 0.17.16",
+ "raw-window-handle 0.5.2",
+ "serde",
+ "serde_json",
+ "tray-icon",
+ "ureq",
+ "winit",
+]
 
 [[package]]
 name = "yoke"

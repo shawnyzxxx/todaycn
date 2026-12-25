@@ -1,45 +1,45 @@
-# todaycn 卸载 / 清理说明
+# xuezhimiao 卸载 / 清理说明
 
 > TASK-08（D6）验收标准 4 交付物，R15 撰写，2026-12-17 签字核对。
 > 本文回答一个问题：把应用**干净地**从本机移除，需要动哪些东西、按什么顺序。
 
 ## 清理范围清单
 
-本应用（`todaycn`，Rust/eframe 重建版）在本机留下的痕迹共四类：
+本应用（`xuezhimiao`，Rust/eframe 重建版）在本机留下的痕迹共四类：
 
 | # | 位置 | 内容 | 是否必须清理 |
 |---|---|---|---|
-| 1 | exe 文件 | `app\target\release\todaycn.exe`（及 `release-archive\` 归档） | 是 |
+| 1 | exe 文件 | `app\target\release\xuezhimiao.exe`（及 `release-archive\` 归档） | 是 |
 | 2 | 数据目录 | `%LOCALAPPDATA%\Today\`（launch-*.json / sessions.json / Today CN.ini） | 是（含用户数据与 API key，敏感） |
-| 3 | 桌面快捷方式 | `C:\Users\28446\Desktop\Today 私人版.lnk` | 是（如存在） |
+| 3 | 桌面快捷方式 | `C:\Users\28446\Desktop\靴芝喵.lnk` | 是（如存在） |
 | 4 | 原版 Today CN 目录 | `%LOCALAPPDATA%\Programs\Today CN\`、`%LOCALAPPDATA%\today-desktop-cn-updater\` 等 | **否**——这是原版 Electron 应用的安装目录，与重建版无关，清理时会误伤原版，一律不动 |
 
-> **重要区分**：桌面还有 `Today.lnk` 指向 `%LOCALAPPDATA%\Programs\Today CN\TodayCN.exe`（原版），不是本应用，**不要删**。本应用对应的是 `Today 私人版.lnk`。
+> **重要区分**：桌面还有 `Today.lnk` 指向 `%LOCALAPPDATA%\Programs\Today CN\TodayCN.exe`（原版），不是本应用，**不要删**。本应用对应的是 `靴芝喵.lnk`。
 
 ## 完整卸载步骤（PowerShell）
 
 ### 第 1 步：结束进程
 
 ```powershell
-Get-Process todaycn -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process xuezhimiao -ErrorAction SilentlyContinue | Stop-Process -Force
 ```
 
 ### 第 2 步：删除桌面快捷方式（如存在）
 
 ```powershell
-$lnk = "$env:USERPROFILE\Desktop\Today 私人版.lnk"
+$lnk = "$env:USERPROFILE\Desktop\靴芝喵.lnk"
 if (Test-Path $lnk) { Remove-Item $lnk -Force }
 # 验证：不应再有指向重建版 exe 的快捷方式
 Get-ChildItem "$env:USERPROFILE\Desktop" -Filter "*.lnk" |
-  Where-Object { $_.Name -match '私人版|todaycn' }   # 应无输出
+  Where-Object { $_.Name -match '私人版|xuezhimiao' }   # 应无输出
 ```
 
 ### 第 3 步：删除 exe 与归档
 
 ```powershell
-$app = 'C:\Users\28446\Documents\Craft Anything\todaycn\app'
-Remove-Item "$app\target\release\todaycn.exe" -Force
-Remove-Item "$env:USERPROFILE\..\Documents\Craft Anything\todaycn\release-archive" -Recurse -Force -ErrorAction SilentlyContinue
+$app = 'C:\Users\28446\Documents\Craft Anything\xuezhimiao\app'
+Remove-Item "$app\target\release\xuezhimiao.exe" -Force
+Remove-Item "$env:USERPROFILE\..\Documents\Craft Anything\xuezhimiao\release-archive" -Recurse -Force -ErrorAction SilentlyContinue
 # 注意：release-archive 含回滚基线与数据备份，清前务必确认不再需要
 ```
 
@@ -60,11 +60,11 @@ Test-Path $data   # 应为 False
 
 ```powershell
 # 1) 进程无残留
-Get-Process todaycn -ErrorAction SilentlyContinue          # 无
+Get-Process xuezhimiao -ErrorAction SilentlyContinue          # 无
 # 2) 快捷方式无残留
-Test-Path "$env:USERPROFILE\Desktop\Today 私人版.lnk"       # False
+Test-Path "$env:USERPROFILE\Desktop\靴芝喵.lnk"       # False
 # 3) exe 无残留
-Test-Path 'C:\Users\28446\Documents\Craft Anything\todaycn\app\target\release\todaycn.exe'  # False
+Test-Path 'C:\Users\28446\Documents\Craft Anything\xuezhimiao\app\target\release\xuezhimiao.exe'  # False
 # 4) 数据目录无残留（若选择了全删）
 Test-Path "$env:LOCALAPPDATA\Today"                          # False
 ```
@@ -73,4 +73,4 @@ Test-Path "$env:LOCALAPPDATA\Today"                          # False
 
 - 本应用**不写注册表**（无 Run 键、无 CLSID）、**不装服务**、**不写系统目录**（除 LOCALAPPDATA 外零系统足迹），因此第 1~4 步已覆盖全部痕迹。
 - 卸载是可逆操作：步骤 4 前保留数据备份即可随时还原（步骤与方法见 `ROLLBACK.md`）。
-- 交叉验证（R15 实查 2026-12-17）：桌面快捷方式目录中仅 `Today.lnk`（原版）与 `Today 私人版.lnk`（本应用）存在，无其他 todaycn 相关 `.lnk`；`%LOCALAPPDATA%` 下 `Today*` 目录 4 个（Today / today-desktop-cn-updater / TodaySetup / TodayStartupFunnel-cn），其中后 3 个属原版组件，不在清理范围。
+- 交叉验证（R15 实查 2026-12-17）：桌面快捷方式目录中仅 `Today.lnk`（原版）与 `靴芝喵.lnk`（本应用）存在，无其他 xuezhimiao 相关 `.lnk`；`%LOCALAPPDATA%` 下 `Today*` 目录 4 个（Today / today-desktop-cn-updater / TodaySetup / TodayStartupFunnel-cn），其中后 3 个属原版组件，不在清理范围。
