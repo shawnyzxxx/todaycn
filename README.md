@@ -1,4 +1,4 @@
-<p align="center"><img src="app/src/today.png" width="88" height="88" alt="靴芝喵 温润蓝应用图标"></p>
+<p align="center"><img src="app/src/today.png" width="88" height="88" alt="靴芝喵应用图标：深色底上的奶白猫形剪影"></p>
 <h1 align="center">靴芝喵</h1>
 <p align="center">在自己的电脑上，记下想法、安排任务、回看今天。</p>
 <p align="center"><strong>Windows x64 · v0.1.0</strong>　|　Rust + egui　|　仅限个人本地学习</p>
